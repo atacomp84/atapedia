@@ -9,4 +9,10 @@
     <image:image><image:loc>https://atapedia.com/img/avci.jpg</image:loc></image:image>
     <image:image><image:loc>https://atapedia.com/img/takashi.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://atapedia.com/packet-tracer/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
