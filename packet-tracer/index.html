@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ovMWwC1u6S5m6qSfEbluB9BE3B4Vxoj8Aczf63G75GM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xaEM2j+Df1u3dVvyWBqkNN4Lor5az9dXlE8+DPEqsOg=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -440,7 +440,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 24</span></p></aside>
+  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 25</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -980,7 +980,7 @@ function accPage(){
   if(ACC.user){
     var h='<header class="lhead"><h1>Hesabım</h1></header><div class="auth">';
     h+='<div class="stat"><div><b>'+esc(p?p.full_name||'—':'—')+'</b><small>'+esc(p?'@'+p.username:'')+'</small></div><div><b style="font-size:17px">'+esc(p?roleName(p.role):'')+'</b><small>rol</small></div><div><b style="font-size:17px">'+esc(ACC.cls?ACC.cls.name:'—')+'</b><small>sınıf</small></div></div>';
-    if(p&&p.role==='pending') h+='<p class="hint">Öğretmen hesabın onay bekliyor. Süper admin onayladığında “Sınıflarım” sayfası açılır.</p>';
+    if(p&&p.role==='pending') h+='<div class="cls"><h3>Öğretmen hesabınız onay bekliyor</h3><p>Kaydın alındı. Süper admin hesabını onayladığında “Sınıflarım” sayfası açılır ve sınıf oluşturabilirsin. Bu sırada kitabı öğrenci gibi kullanabilirsin; onaydan sonra bu sayfayı yenile.</p></div>';
     if(p&&p.role==='student') h+='<form id="fJoin"><label>'+(ACC.cls?'Başka bir sınıfa geç':'Sınıfa katıl')+' — katılım kodu<input id="jCode" placeholder="ABC123" autocapitalize="characters" maxlength="8"></label><div class="err" id="jErr"></div><div class="pbtns"><button class="pri" type="submit">Katıl</button></div></form>';
     h+='<form id="fName" style="margin-top:18px"><label>Ad soyad<input id="nName" value="'+esc(p?p.full_name:'')+'" maxlength="60"></label><div class="pbtns"><button type="submit">Adımı güncelle</button></div></form>';
     h+='<p class="hint" style="margin-top:16px">İlerlemen: '+Object.keys(ST.done).length+' ders, '+Object.keys(ST.foy).length+' föy tamamlandı · '+(PROG.on?'bulutla eşitleniyor':'yalnızca bu cihazda')+'</p></div>';
@@ -994,7 +994,7 @@ function accPage(){
    [['in','Öğrenci girişi'],['up','Öğrenci kaydı'],['t','Öğretmen']].map(function(t){return '<button role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   if(tab==='in') h+='<form id="fIn"><label>Kullanıcı adı<input id="iUser" autocomplete="username" autocapitalize="none" placeholder="ali.yilmaz"></label><label>Şifre<input id="iPass" type="password" autocomplete="current-password"></label><div class="err" id="iErr"></div><div class="pbtns"><button class="pri" type="submit">Giriş yap</button></div><p class="hint">Hesabın yoksa “Öğrenci kaydı” sekmesinden öğretmeninin verdiği katılım koduyla kaydol. Şifreni unuttuysan öğretmenine söyle.</p></form>';
   if(tab==='up') h+='<form id="fUp"><label>Ad soyad<input id="uName" maxlength="60" placeholder="Ali Yılmaz"></label><label>Kullanıcı adı<input id="uUser" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="ali.yilmaz"></label><p class="hint">3–20 karakter; yalnızca İngilizce küçük harf, rakam, nokta ve alt çizgi (ş, ğ, ı, ö, ü, ç kullanma).</p><label>Şifre (en az 6 karakter)<input id="uPass" type="password" autocomplete="new-password"></label><label>Katılım kodu (öğretmeninden)<input id="uCode" autocapitalize="characters" maxlength="8" placeholder="ABC123"></label><div class="err" id="uErr"></div><div class="pbtns"><button class="pri" type="submit">Kaydol</button></div></form>';
-  if(tab==='t') h+='<form id="fT"><label>E-posta<input id="tMail" type="email" autocomplete="username" placeholder="ad.soyad@okul.k12.tr"></label><label>Şifre<input id="tPass" type="password" autocomplete="current-password"></label><label>Ad soyad (yalnızca ilk kayıtta)<input id="tName" maxlength="60"></label><div class="err" id="tErr"></div><div class="pbtns"><button class="pri" type="submit" data-k="in">Giriş yap</button><button type="submit" data-k="up">Öğretmen olarak kaydol</button></div><p class="hint">Öğretmen olarak kaydolunca hemen “Sınıflarım” sayfasından sınıf açabilirsin. Süper admin de bu sekmeden giriş yapar.</p></form>';
+  if(tab==='t') h+='<form id="fT"><label>E-posta<input id="tMail" type="email" autocomplete="username" placeholder="ad.soyad@okul.k12.tr"></label><label>Şifre<input id="tPass" type="password" autocomplete="current-password"></label><label>Ad soyad (yalnızca ilk kayıtta)<input id="tName" maxlength="60"></label><div class="err" id="tErr"></div><div class="pbtns"><button class="pri" type="submit" data-k="in">Giriş yap</button><button type="submit" data-k="up">Öğretmen olarak kaydol</button></div><p class="hint">Öğretmen kaydı süper admin onayından sonra etkinleşir; onaylanınca “Sınıflarım” sayfasından sınıf açabilirsin. Süper admin de bu sekmeden giriş yapar.</p></form>';
   h+='</div>'; view.innerHTML=h; view.className='view';
   $$('.tabs2 button',view).forEach(function(b){b.addEventListener('click',function(){accPage.tab=this.dataset.t; accPage()})});
   var fin=$('#fIn'); if(fin) fin.addEventListener('submit',async function(e){e.preventDefault(); var u=$('#iUser').value.trim().toLowerCase(), pw=$('#iPass').value; $('#iErr').textContent='';
@@ -1016,7 +1016,10 @@ function accPage(){
     else r=await ACC.sb.auth.signInWithPassword({email:em,password:pw});
     if(r.error){E.textContent=errTr(r.error); return}
     if(!r.data.session){E.textContent='Kayıt oluştu ama oturum açılmadı: Supabase’de “Confirm email” kapatılmalı'; return}
-    await accLoad(); toast(k==='up'?'Öğretmen hesabın açıldı; şimdi sınıfını oluştur':'Hoş geldin'); location.hash=(ACC.profile&&(ACC.profile.role==='teacher'||ACC.profile.role==='admin'))?'sinifim':'ana-sayfa' }) }
+    await accLoad(); var rl=ACC.profile&&ACC.profile.role;
+    toast(rl==='pending'?'Kaydın alındı; öğretmen hesabın onay bekliyor':k==='up'?'Öğretmen hesabın açıldı; şimdi sınıfını oluştur':'Hoş geldin');
+    if(rl==='pending'){ if(location.hash==='#hesap') accPage(); else location.hash='hesap'; return }
+    location.hash=(rl==='teacher'||rl==='admin')?'sinifim':'ana-sayfa' }) }
 }
 /* ---------- ilerleme eşitleme ---------- */
 var PROG={on:false,synced:{},t:null,busy:false};
@@ -1067,6 +1070,7 @@ var NLESS=0;
 async function classesPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım']]);
   var p=ACC.profile;
+  if(ACC.user&&p&&p.role==='pending'){ view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header>'+'<div class="cls"><h3>Öğretmen hesabınız onay bekliyor</h3><p>Kaydın alındı. Süper admin hesabını onayladığında “Sınıflarım” sayfası açılır ve sınıf oluşturabilirsin. Bu sırada kitabı öğrenci gibi kullanabilirsin; onaydan sonra bu sayfayı yenile.</p></div>'; view.className='view'; return }
   if(!ACC.user||!p||(p.role!=='teacher'&&p.role!=='admin')){ view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; view.className='view'; return }
   view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header><p style="color:var(--muted)">Yükleniyor…</p>'; view.className='view';
   var r=await ACC.sb.from('classes').select('id,name,school,join_code,created_at').eq('teacher_id',ACC.user.id).order('created_at');
