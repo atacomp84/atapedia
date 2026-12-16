@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com https://atapedia.com; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atakan Üçler (AÜ) | Bilişim Teknolojileri Uzman Öğretmeni – Atapedia</title>
 <meta name="description" content="Atakan Üçler (AÜ), Bilişim Teknolojileri Uzman Öğretmeni. Robotik projeler, yarışma dereceleri ve öğrenciler için dijital kitaplar: PT Usta – Packet Tracer.">
@@ -13,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="https://atapedia.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://atapedia.com/">
 <meta name="theme-color" content="#081226">
-<script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/tema.js"></script>
 <meta name="application-name" content="Atapedia">
 <meta name="apple-mobile-web-app-title" content="Atapedia">
 <meta name="format-detection" content="telephone=no">
@@ -614,37 +616,6 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
   </div>
 </footer>
 
-<script>
-{
-const t=document.getElementById('top'),f=()=>t.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f();
-}
-{
-const tb=document.getElementById('theme'),r=document.documentElement;
-const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-const lbl=()=>tb.setAttribute('aria-label',cur()==='dark'?'Gündüz moduna geç':'Gece moduna geç');lbl();
-tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}lbl()});
-}
-{
-const f=document.getElementById('cform'),n=document.getElementById('cnote');
-if(f){
-if(location.search.includes('gonderildi=1'))n.textContent='Mesajınız iletildi. Teşekkürler.';
-f.addEventListener('submit',async e=>{
-  if(!window.fetch||f.dataset.native)return;e.preventDefault();
-  if(f.botcheck&&f.botcheck.checked)return;
-  const b=f.querySelector('button');b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
-  try{
-    const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.success)throw 0;
-    f.reset();n.textContent='Mesajınız iletildi. En kısa sürede dönüş yapılacaktır.';
-    b.disabled=false;
-  }catch(_){
-    /* arka planda gönderilemezse form klasik yolla gönderilir; Web3Forms siteye geri yönlendirir */
-    f.dataset.native=1;f.submit();
-  }
-});
-}
-}
-</script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
