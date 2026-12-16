@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="tr" href="https://atapedia.com/">
 <link rel="alternate" hreflang="x-default" href="https://atapedia.com/">
 <meta name="theme-color" content="#081226">
+<script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="application-name" content="Atapedia">
 <meta name="apple-mobile-web-app-title" content="Atapedia">
 <meta name="format-detection" content="telephone=no">
@@ -47,7 +48,9 @@
 <style>
 /* Atapedia v5 — konuşmacı sitesi düzeni. Koyu sahne girişi, açık içerik bölümleri, koyu davet bölümü.
    Renkler logodan: lacivert #15315c, mavi #2553a1, turkuaz #0bc9c2, alev #e8962a */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
 --bg:light-dark(#ffffff,#0b1426);--bg2:light-dark(#f2f5f9,#101c33);--ink:light-dark(#111c30,#e6ebf4);--mute:light-dark(#5a6579,#9ba7be);--rule:light-dark(#e1e6ee,#1f2d4a);
 --navy:light-dark(#15315c,#e3eaf7);--blue:light-dark(#2553a1,#7ea6f2);--teal:light-dark(#0a8f8a,#3fd8d0);--flame:#e8962a;--night:#081226;
 --grad:linear-gradient(90deg,#2553a1,#0bc9c2 72%,#e8962a)}
@@ -79,6 +82,12 @@ p{margin:0 0 1em}
 .top nav a{color:rgba(255,255,255,.78);text-decoration:none}.top nav a:hover{color:#fff}
 .top .inv{padding:9px 18px;border-radius:999px;background:#fff;color:#0d1d3a;font-weight:600;font-size:14px;text-decoration:none}
 .top .inv:hover{background:#0bc9c2}
+.theme{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;padding:0;flex:none}
+.theme:hover{border-color:#0bc9c2;color:#7fe3de}
+.theme svg{width:18px;height:18px}
+.theme .i-sun{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .i-sun{display:block}:root:not([data-theme=light]) .theme .i-moon{display:none}}
+:root[data-theme=dark] .theme .i-sun{display:block}:root[data-theme=dark] .theme .i-moon{display:none}
 /* hero */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;min-height:min(92vh,860px);display:flex;align-items:center;isolation:isolate}
 .hero-media{position:absolute;top:0;right:0;bottom:0;width:58%;z-index:-1}
@@ -266,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(max-width:1080px){.top nav a:not(.inv){display:none}.topics{grid-template-columns:1fr 1fr}.topics li:nth-child(3){padding-left:0;border-left:0}.topics li:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:1080px){.top nav a:not(.inv){display:none}.top nav{gap:12px}.topics{grid-template-columns:1fr 1fr}.topics li:nth-child(3){padding-left:0;border-left:0}.topics li:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:960px){.about,.feat{grid-template-columns:1fr}.cards,.pgrid{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:820px){
  .hero{min-height:auto;align-items:flex-end}
@@ -294,6 +303,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <a href="#projeler">Projeler</a>
       <a href="#dereceler">Dereceler</a>
       <a href="#iletisim">İletişim</a>
+      <button class="theme" id="theme" type="button" aria-label="Gece / gündüz modu"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="inv" href="#iletisim">Davet et</a>
     </nav>
   </div>
@@ -431,6 +441,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <article class="app">
         <div class="app-h"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1e293b"/><circle cx="32" cy="34" r="17" fill="none" stroke="#34d399" stroke-width="4"/><path d="M32 22c-6 4-8 10-6 16 6-1 10-5 11-12" fill="#34d399"/><path d="M27 41l9-12" stroke="#1e293b" stroke-width="2"/></svg></span><div><h3>FitUp</h3><small>Web uygulaması (PWA)</small></div></div>
         <div class="ptags"><span class="tag o">TÜBİTAK’a sunuldu</span><span class="tag">Sağlık</span></div>
+        <div class="shots"><img src="img/fitup-1.jpg" alt="FitUp kişisel makro planı ekranı" width="540" height="960" loading="lazy" decoding="async"><img src="img/fitup-2.jpg" alt="FitUp market ve öğün oluşturma ekranı" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="al">Kişisel makro hedeflerine göre öğün planlayan sağlıklı beslenme asistanı.</p>
         <ul class="feats"><li>Mifflin-St Jeor formülüyle kişisel makro hesaplama</li><li>Dinlenme ve antrenman günü modları</li><li>Reyonlara ayrılmış besin marketi ve sepetle öğün oluşturma</li><li>Öğünlerin beslenme ilkelerine göre A+ ile F arasında puanlanması</li><li>Yapay zekâ ile sesli öğün ekleme</li></ul>
         <p class="tech">React · TypeScript · Gemini</p>
@@ -438,6 +449,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <article class="app">
         <div class="app-h"><span class="ico"><img src="img/app-idman.png" alt="" width="56" height="56"></span><div><h3>İdman · Sakin Kuvvet</h3><small>Web uygulaması (PWA)</small></div></div>
         <div class="ptags"><span class="tag">Spor</span></div>
+        <div class="shots"><img src="img/idman-1.jpg" alt="İdman ana ekranı ve haftalık program" width="540" height="960" loading="lazy" decoding="async"><img src="img/idman-2.jpg" alt="İdman hareket kartı ve set takibi" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="al">Günlere bölünmüş programla çalışan kişisel antrenman takip uygulaması.</p>
         <ul class="feats"><li>Günlük antrenman programı ve hareket görselleri</li><li>Set işaretleme ve dinlenme sayacı</li><li>Antrenman geçmişi</li><li>Ana ekrana eklenir, çevrimdışı çalışır</li></ul>
         <p class="tech">HTML · JavaScript · PWA</p>
@@ -445,6 +457,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <article class="app">
         <div class="app-h"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e8962a"/><path d="M14 24h36l-4 22a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#fff"/><path d="M24 24l6-10M40 24l-6-10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M26 32v10M32 32v10M38 32v10" stroke="#e8962a" stroke-width="3" stroke-linecap="round"/></svg></span><div><h3>Alver</h3><small>Web uygulaması (PWA)</small></div></div>
         <div class="ptags"><span class="tag">Günlük yaşam</span></div>
+        <div class="shots"><img src="img/alver-1.jpg" alt="Alver reyon ve ürün seçimi ekranı" width="540" height="960" loading="lazy" decoding="async"><img src="img/alver-2.jpg" alt="Alver alışveriş listesi ekranı" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="al">Türk marketlerinin reyon düzenine göre hazırlanmış alışveriş listesi uygulaması.</p>
         <ul class="feats"><li>Kategorilere göre ürün gezme ve Türkçe karakter duyarlı arama</li><li>Kilogram ve litre için ondalıklı miktar girişi</li><li>Sık eklenen ürünler ve katalog dışı ürün ekleme</li><li>Listeyi bağlantıyla paylaşma, gece modu, çevrimdışı kullanım</li></ul>
         <p class="tech">React · TypeScript · PWA</p>
@@ -592,6 +605,12 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
 <script>
 {
 const t=document.getElementById('top'),f=()=>t.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+}
+{
+const tb=document.getElementById('theme'),r=document.documentElement;
+const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const lbl=()=>tb.setAttribute('aria-label',cur()==='dark'?'Gündüz moduna geç':'Gece moduna geç');lbl();
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}lbl()});
 }
 {
 const f=document.getElementById('cform'),n=document.getElementById('cnote');
