@@ -7,13 +7,13 @@ var T=EN?{
   sent:'Your message has been sent. You will receive a reply soon.',sentShort:'Your message has been sent. Thank you.',
   sending:'Sending…',wait:'Please wait a minute before sending another message.',
   daily:'The daily message limit has been reached. Please write by email.',links:'Please remove the links from your message.',
-  short:'Please write a slightly longer message.'
+  short:'Please write a slightly longer message.',captcha:'Please complete the “I am human” check.'
 }:{
   light:'Gündüz moduna geç',dark:'Gece moduna geç',
   sent:'Mesajınız iletildi. En kısa sürede dönüş yapılacaktır.',sentShort:'Mesajınız iletildi. Teşekkürler.',
   sending:'Gönderiliyor…',wait:'Yeni bir mesaj için lütfen bir dakika bekleyiniz.',
   daily:'Günlük mesaj sınırına ulaşıldı. Lütfen e-posta ile yazınız.',links:'Lütfen mesajdaki bağlantıları kaldırınız.',
-  short:'Lütfen biraz daha ayrıntılı bir mesaj yazınız.'
+  short:'Lütfen biraz daha ayrıntılı bir mesaj yazınız.',captcha:'Lütfen “İnsanım” doğrulamasını tamamlayınız.'
 };
 
 /* Sayfanın başka bir sitede çerçeve içinde açılmasını engelle (tıklama tuzağı koruması) */
@@ -51,11 +51,14 @@ form.addEventListener('submit',function(e){
   if(log.d!==day)log={d:day,n:0,t:0};
   if(now-log.t<60000){say(T.wait,true);return}
   if(log.n>=5){say(T.daily,true);return}
+  /* insan doğrulaması (hCaptcha): yüklendiyse çözülmeden gönderilmez */
+  var tok=form.querySelector('[name="h-captcha-response"]');
+  if(window.hcaptcha&&(!tok||!tok.value)){say(T.captcha,true);return}
   if(!window.fetch){form.dataset.native=1;form.submit();return}
   b.disabled=true;say(T.sending);
   fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
     .then(function(res){return res.json().catch(function(){return{}}).then(function(j){if(!res.ok||!j.success)throw 0})})
-    .then(function(){log.n++;log.t=Date.now();store.set('form-gonderim',log);form.reset();say(T.sent);b.disabled=false})
+    .then(function(){log.n++;log.t=Date.now();store.set('form-gonderim',log);form.reset();if(window.hcaptcha)try{hcaptcha.reset()}catch(e){}say(T.sent);b.disabled=false})
     .catch(function(){log.n++;log.t=Date.now();store.set('form-gonderim',log);form.dataset.native=1;form.submit()});
 });
 })();

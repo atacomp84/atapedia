@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com https://atapedia.com; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://hcaptcha.com https://*.hcaptcha.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com https://atapedia.com; base-uri 'none'; object-src 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atakan Üçler | ICT Teacher, Speaker and Robotics Mentor – Atapedia</title>
@@ -276,6 +276,10 @@ td small{display:block;color:var(--mute);font-size:14px}
 .cform button{justify-self:start;border:0;cursor:pointer;font-family:inherit}
 .cform button[disabled]{opacity:.6;cursor:wait}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.h-captcha{min-height:78px}
+.h-captcha{max-width:100%}
+@media(max-width:380px){.h-captcha{transform:scale(.9);transform-origin:0 0;min-height:72px}}
+@media(max-width:340px){.h-captcha{transform:scale(.76);min-height:60px}}
 .cnote{margin:0;font-size:15px;color:#7fe3de}.cnote:empty{display:none}
 .cnote.err{color:#ffb38a}
 @media(max-width:900px){.inv-grid{grid-template-columns:1fr}}
@@ -603,6 +607,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
         </select>
       </label>
       <label>Message<textarea name="Mesaj" required rows="5" maxlength="3000"></textarea></label>
+      <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark"></div>
       <button class="btn btn-p" type="submit">Send<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="cnote" id="cnote" role="status" aria-live="polite"></p>
     </form>
@@ -619,5 +624,6 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
 </footer>
 
 <script src="../js/site.js" defer></script>
+<script src="https://js.hcaptcha.com/1/api.js?recaptchacompat=off&amp;hl=en" async defer></script>
 </body>
 </html>
