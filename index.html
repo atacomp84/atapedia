@@ -192,6 +192,9 @@ p{margin:0 0 1em}
 .feats li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--teal)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;max-width:320px}
 .shots img{width:100%;border-radius:14px;border:1px solid var(--rule)}
+.shots.one{grid-template-columns:1fr;max-width:200px}
+.shots.wide-shot{max-width:420px}
+.shots.one img{max-height:300px;object-fit:cover;object-position:top}
 .tech{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--blue)}
 .app.wide{grid-column:1/-1;flex-direction:row;gap:48px;align-items:stretch}
 .app.wide .app-txt{display:flex;flex-direction:column;flex:1}
@@ -465,6 +468,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <article class="app">
         <div class="app-h"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2553a1"/><path d="M14 18h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H30l-9 7v-7h-7a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#fff"/><text x="32" y="37" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="15" fill="#2553a1">EN</text></svg></span><div><h3>İngilizce Mikro</h3><small>Android uygulaması</small></div></div>
         <div class="ptags"><span class="tag">Eğitim</span></div>
+        <div class="shots one wide-shot"><img src="img/ingilizce-widget.jpg" alt="İngilizce Mikro ana ekran widget’ı: kalıp, Türkçe anlamı, okunuşu ve Bildim / Bilemedim düğmeleri" width="1118" height="560" loading="lazy" decoding="async"></div>
         <p class="al">Ana ekran widget’ı üzerinden günlük İngilizce kalıp çalışmayı sağlayan, aralıklı tekrar yöntemine dayalı öğrenme uygulaması.</p>
         <ul class="feats"><li>Widget üzerinden soru ve cevap kartları</li><li>Aralıklı tekrar: bilinen kalıp 4 saatten 21 güne uzanan aralıklarla yeniden sorulur</li><li>Okunuş yazımı ve sesli telaffuz</li><li>İsteğe bağlı sessiz bildirimler, Rahatsız Etmeyin moduyla uyum</li><li>İnternet gerektirmez, veriler cihazda kalır</li></ul>
         <p class="tech">Kotlin · Jetpack Compose · WorkManager</p>
@@ -472,6 +476,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       <article class="app">
         <div class="app-h"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f9d75"/><rect x="50" y="14" width="5" height="36" rx="2.5" fill="#bff3e2"/><path d="M22 16c2 0 3 4 4 7s-2 4-2 6 5 9 9 11c2 1 3-2 5-2s7 2 7 5c0 2-3 6-7 6-11 0-24-14-24-25 0-4 4-8 8-8z" fill="#fff"/></svg></span><div><h3>Tek Tuşla Arama</h3><small>Android kenar paneli</small></div></div>
         <div class="ptags"><span class="tag">Mobil</span></div>
+        <div class="shots one"><img src="img/tektus-ayarlar.jpg" alt="Tek Tuşla Arama ayarlar ekranı: arama öncesi bekleme, panel rengi, opaklık ve genişlik" width="540" height="1082" loading="lazy" decoding="async"></div>
         <p class="al">Ekran kenarından açılan bir panelle kayıtlı kişileri tek dokunuşla aramayı sağlayan kenar paneli uygulaması.</p>
         <ul class="feats"><li>Kenardan kaydırılarak açılan kişi paneli, en fazla sekiz sekme</li><li>Yanlış aramayı önleyen geri sayım ve iptal seçeneği</li><li>Basılı tutunca kişinin WhatsApp sohbetini açma</li><li>İşlem önceliği ve KDV hesabı yapan hesap makinesi paneli</li><li>Renk, genişlik, konum ve saydamlık ayarları</li></ul>
         <p class="tech">Kotlin · Android</p>
