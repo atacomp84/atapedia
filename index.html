@@ -137,6 +137,10 @@ p{margin:0 0 1em}
 .card .num{font-family:Montserrat,sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--navy);padding:28px 22px 0;letter-spacing:-.03em}
 .tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:3px 10px;border-radius:99px}
 .tag.o{color:#8a5208;background:color-mix(in srgb,var(--flame) 18%,transparent)}
+.tlist{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
+.tlist li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.tlist b{display:block;color:var(--navy);font-weight:600}
+.tlist span{color:var(--mute);font-size:14px}
 /* topics */
 .topics{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
 .topics li{padding:26px 24px 8px 0}
@@ -321,8 +325,14 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
         <div class="cb"><span class="tag">Medya</span><h3>TRT Genç belgesel çekimi</h3><p>Avcı insansız su aracı hakkında TRT Genç tarafından laboratuvarda, sınıfta ve test havuzunda belgesel çekimi yapılmıştır. Yayın tarihi henüz açıklanmamıştır.</p></div>
       </article>
       <article class="card">
-        <div class="num">4</div>
-        <div class="cb"><span class="tag">Araştırma</span><h3>TÜBİTAK proje başvuruları</h3><p>Öğrencileriyle birlikte hazırladığı dört araştırma projesini TÜBİTAK’a sunmuştur.</p></div>
+        <div class="num">4<small style="font-size:15px;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:10px">proje</small></div>
+        <div class="cb"><span class="tag">Araştırma</span><h3>TÜBİTAK proje başvuruları</h3><p>Öğrencileriyle birlikte hazırladığı dört projeyi TÜBİTAK’a sunmuştur.</p>
+          <ul class="tlist">
+            <li><b>FitUp</b><span>Sağlıklı beslenme asistanı</span></li>
+            <li><b>SyncMind</b><span>Ücretsiz yapay zekâ dershanesi</span></li>
+            <li><b>Otomatik Yazı Tahtası</b><span>Kendi kendine çizim yapabilen tahta</span></li>
+            <li><b>Takashi</b><span>Bomba imha robotu</span></li>
+          </ul></div>
       </article>
     </div>
     <p class="tlabel">Konuşma ve atölye konuları</p>
@@ -369,7 +379,7 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       </article>
       <article class="pcard">
         <div class="pimg"><img src="img/takashi.jpg" alt="Takashi bomba imha robotu" style="object-position:50% 68%" width="591" height="1050" loading="lazy" decoding="async"></div>
-        <div class="pbody"><span class="tag">2018</span><h3>Takashi Bomba İmha Robotu</h3><p>Riskli alanlarda uzaktan müdahale için tasarlanmış paletli robot; çok eklemli kol ve direk üstü izleme kamerası.</p><p class="kv">Paletli şasi · Çok eklemli robot kolu · Direk üstü kamera</p></div>
+        <div class="pbody"><span class="tag">2018</span><h3>Takashi Bomba İmha Robotu</h3><p>Riskli alanlarda uzaktan müdahale için tasarlanmış paletli robot; çok eklemli kol ve direk üstü izleme kamerası.</p><p class="kv">TÜBİTAK’a sunuldu · Paletli şasi · Çok eklemli robot kolu</p></div>
       </article>
     </div>
   </div>
