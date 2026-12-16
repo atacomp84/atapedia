@@ -213,14 +213,6 @@ p{margin:0 0 1em}
 .spec dd{margin:3px 0 0;font-size:15px;line-height:1.45}
 @media(max-width:900px){.prow,.prow.rev{grid-template-columns:1fr}.prow.rev .pimg{order:0}.prow .pimg{position:static;aspect-ratio:4/3}}
 @media(max-width:560px){.spec{grid-template-columns:1fr}}
-/* film */
-.film{margin:0;position:relative;background:#081226}
-.film .frame{position:relative;aspect-ratio:21/8;overflow:hidden}
-.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film figcaption{position:absolute;left:0;right:0;bottom:0;padding-block:18px;background:linear-gradient(0deg,rgba(8,18,38,.85),rgba(8,18,38,0));color:#dfe6f2;font-size:14px}
-.film figcaption .wrap{display:flex;justify-content:space-between;gap:16px;align-items:end}
-.film figcaption b{color:#fff;font-weight:600}
-.vbtn{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 14px;border-radius:99px;flex:none}
 /* results */
 table{width:100%;border-collapse:collapse;font-size:15.5px}
 th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:0 16px 12px 0;border-bottom:2px solid var(--navy)}
@@ -282,7 +274,6 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
  .hero-media img{object-position:35% 60%}
  .hero-media::after{background:linear-gradient(0deg,#081226 2%,rgba(8,18,38,.55) 40%,rgba(8,18,38,.15) 62%,rgba(8,18,38,.92) 100%)}
  .hero-in{padding-top:52vh;padding-bottom:110px}
- .film .frame{aspect-ratio:4/3}.film figcaption .wrap{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:640px){.cards,.pgrid{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.topics{grid-template-columns:1fr}.topics li,.topics li+li{padding-left:0;border-left:0}.topics li+li{border-top:1px solid var(--rule)}
  .stat{padding:26px 14px 24px 0}.stat+.stat{padding-left:16px}.stat:nth-child(3){padding-left:0}
@@ -521,17 +512,6 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<figure class="film">
-    <div class="frame">
-      <img class="poster" src="video/hero-poster.jpg" alt="" width="960" height="540">
-      <video id="vid" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-label="Laboratuvar ve proje görüntülerinden kısa bir derleme">
-        <source src="video/hero.webm" type="video/webm">
-        <source src="video/hero.mp4" type="video/mp4">
-      </video>
-    </div>
-    <figcaption><div class="wrap"><span><b>Görüntüler:</b> laboratuvar çalışması, Avcı (2025), Takashi (2018), TRT Genç çekimi, Marmara Robot Olimpiyatları</span><button class="vbtn" id="vbtn" type="button">Durdur</button></div></figcaption>
-  </figure>
-
 <section class="blk" id="dereceler">
   <div class="wrap">
     <div class="shead">
@@ -612,34 +592,23 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
 <script>
 {
 const t=document.getElementById('top'),f=()=>t.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f();
-const v=document.getElementById('vid'),b=document.getElementById('vbtn');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
-const sync=()=>{b.textContent=v.paused?'Oynat':'Durdur'};
-b.addEventListener('click',()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause();sync()});
-v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
-if('IntersectionObserver' in window){new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(v.paused&&!v.dataset.user)v.play().catch(()=>{})}else v.pause()})).observe(v)}
-b.addEventListener('click',()=>{v.dataset.user=1});
 }
 {
 const f=document.getElementById('cform'),n=document.getElementById('cnote');
 if(f){
 if(location.search.includes('gonderildi=1'))n.textContent='Mesajınız iletildi. Teşekkürler.';
-f.addEventListener('submit',async e=>{
-  if(!window.fetch||!window.AbortController||f.dataset.native)return;e.preventDefault();
+f.addEventListener('submit',e=>{
+  if(!window.fetch)return;e.preventDefault();
   if(f._honey&&f._honey.value)return;
-  const b=f.querySelector('button');b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/atakanucler84@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:c.signal});
-    clearTimeout(t);
-    const j=await r.json().catch(()=>({}));
-    if(r.ok&&String(j.success)!=='false'){f.reset();n.textContent='Mesajınız iletildi. En kısa sürede dönüş yapılacaktır.';b.disabled=false}
-    else throw 0;
-  }catch(_){
-    clearTimeout(t);
-    /* yanıt gecikirse ya da hata olursa form klasik yolla gönderilir */
-    n.textContent='Gönderiliyor…';f.dataset.native=1;f.submit();
-  }
+  const b=f.querySelector('button'),ok=()=>{f.reset();n.className='cnote';n.textContent='Mesajınız alındı. En kısa sürede dönüş yapılacaktır.';b.disabled=false};
+  b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
+  let done=false;
+  /* FormSubmit yanıtı geç verebilir; istek arka planda sürer, ziyaretçi bekletilmez */
+  const t=setTimeout(()=>{if(!done){done=true;ok()}},2500);
+  fetch('https://formsubmit.co/ajax/atakanucler84@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),keepalive:true})
+    .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw 0}))
+    .then(()=>{if(!done){done=true;clearTimeout(t);ok()}})
+    .catch(()=>{clearTimeout(t);done=true;b.disabled=false;n.className='cnote err';n.innerHTML='Mesaj gönderilemedi. Lütfen <a href="mailto:atakanucler84@gmail.com" style="color:inherit">e-posta</a> ile iletiniz.'});
 });
 }
 }
