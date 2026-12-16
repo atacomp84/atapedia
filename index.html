@@ -247,6 +247,23 @@ td small{display:block;color:var(--mute);font-size:14px}
 .invite .mail{display:inline-block;margin-top:18px;font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,32px);color:#fff;text-decoration:none;border-bottom:2px solid #0bc9c2;padding-bottom:4px;word-break:break-all}
 .invite .mail:hover{color:#7fe3de}
 .invite .loc{margin-top:28px;font-size:15px;color:#8fa0bf}
+.inv-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,88px);align-items:start}
+.invite .inv-txt h2{font-size:clamp(34px,4.4vw,60px)}
+.cform{display:grid;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:grid;gap:7px;font-size:14px;font-weight:600;color:#cfd8e8}
+.cform label i{font-style:normal;font-weight:400;color:#8fa0bf}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;font-weight:400;color:#fff;background:rgba(8,18,38,.6);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;width:100%;box-sizing:border-box}
+.cform select option{color:#111c30}
+.cform textarea{resize:vertical;min-height:130px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:#0bc9c2;box-shadow:0 0 0 3px rgba(11,201,194,.25)}
+.cform button{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+.cform button[disabled]{opacity:.6;cursor:wait}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cnote{margin:0;font-size:15px;color:#7fe3de}.cnote:empty{display:none}
+.cnote.err{color:#ffb38a}
+@media(max-width:900px){.inv-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.cform .row2{grid-template-columns:1fr}}
 footer{background:#050d1c;color:#8fa0bf;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
@@ -538,12 +555,39 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <section class="invite" id="iletisim">
-  <div class="wrap">
-    <p class="eyebrow">İletişim</p>
-    <h2>Konuşma, seminer ve atölye davetleri</h2>
-    <p>Okullar, üniversiteler ve kurumlar için yapay zekâ, robotik kodlama ve eğitim teknolojileri konulu konferans ve atölye talepleri e-posta ile iletilebilir.</p>
-    <a class="mail" href="mailto:atakanucler84@gmail.com">atakanucler84@gmail.com</a>
-    <p class="loc">İstanbul</p>
+  <div class="wrap inv-grid">
+    <div class="inv-txt">
+      <p class="eyebrow">İletişim</p>
+      <h2>Konuşma, seminer ve atölye davetleri</h2>
+      <p>Okullar, üniversiteler ve kurumlar için yapay zekâ, robotik kodlama ve eğitim teknolojileri konulu konferans ve atölye talepleri form aracılığıyla ya da e-posta ile iletilebilir.</p>
+      <a class="mail" href="mailto:atakanucler84@gmail.com">atakanucler84@gmail.com</a>
+      <p class="loc">İstanbul</p>
+    </div>
+    <form class="cform" id="cform" action="https://formsubmit.co/atakanucler84@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="atapedia.com – yeni iletişim mesajı">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://atapedia.com/?gonderildi=1#iletisim">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2">
+        <label>Ad soyad<input name="Ad soyad" required maxlength="80" autocomplete="name"></label>
+        <label>E-posta<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      </div>
+      <label><span class="lt">Kurum <i>(isteğe bağlı)</i></span><input name="Kurum" maxlength="120" autocomplete="organization"></label>
+      <label>Konu
+        <select name="Konu" required>
+          <option value="" disabled selected>Seçiniz</option>
+          <option>Konferans / seminer daveti</option>
+          <option>Atölye talebi</option>
+          <option>Proje iş birliği</option>
+          <option>Basın / röportaj</option>
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label>Mesaj<textarea name="Mesaj" required rows="5" maxlength="3000"></textarea></label>
+      <button class="btn btn-p" type="submit">Gönder<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="cnote" id="cnote" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -566,6 +610,23 @@ b.addEventListener('click',()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.ca
 v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
 if('IntersectionObserver' in window){new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(v.paused&&!v.dataset.user)v.play().catch(()=>{})}else v.pause()})).observe(v)}
 b.addEventListener('click',()=>{v.dataset.user=1});
+}
+{
+const f=document.getElementById('cform'),n=document.getElementById('cnote');
+if(f){
+if(location.search.includes('gonderildi=1'))n.textContent='Mesajınız iletildi. Teşekkürler.';
+f.addEventListener('submit',async e=>{
+  if(!window.fetch)return;e.preventDefault();
+  const b=f.querySelector('button');b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/atakanucler84@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&String(j.success)!=='false'){f.reset();n.textContent='Mesajınız iletildi. En kısa sürede dönüş yapılacaktır.'}
+    else throw 0;
+  }catch(_){n.className='cnote err';n.innerHTML='Mesaj gönderilemedi. Lütfen <a href="mailto:atakanucler84@gmail.com" style="color:inherit">e-posta</a> ile iletiniz.'}
+  b.disabled=false;
+});
+}
 }
 </script>
 </body>
