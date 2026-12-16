@@ -552,12 +552,12 @@ footer a{color:#cfd8e8;text-decoration:none}footer a:hover{color:#fff}
       </ul>
       <p class="loc">İstanbul</p>
     </div>
-    <form class="cform" id="cform" action="https://formsubmit.co/atakanucler84@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="atapedia.com – yeni iletişim mesajı">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://atapedia.com/?gonderildi=1#iletisim">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="72d429bb-474b-4f05-bceb-090e399cee02">
+      <input type="hidden" name="subject" value="atapedia.com – yeni iletişim mesajı">
+      <input type="hidden" name="from_name" value="atapedia.com iletişim formu">
+      <input type="hidden" name="redirect" value="https://atapedia.com/?gonderildi=1#iletisim">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2">
         <label>Ad soyad<input name="Ad soyad" required maxlength="80" autocomplete="name"></label>
         <label>E-posta<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
@@ -597,18 +597,20 @@ const t=document.getElementById('top'),f=()=>t.classList.toggle('solid',scrollY>
 const f=document.getElementById('cform'),n=document.getElementById('cnote');
 if(f){
 if(location.search.includes('gonderildi=1'))n.textContent='Mesajınız iletildi. Teşekkürler.';
-f.addEventListener('submit',e=>{
-  if(!window.fetch)return;e.preventDefault();
-  if(f._honey&&f._honey.value)return;
-  const b=f.querySelector('button'),ok=()=>{f.reset();n.className='cnote';n.textContent='Mesajınız alındı. En kısa sürede dönüş yapılacaktır.';b.disabled=false};
-  b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
-  let done=false;
-  /* FormSubmit yanıtı geç verebilir; istek arka planda sürer, ziyaretçi bekletilmez */
-  const t=setTimeout(()=>{if(!done){done=true;ok()}},2500);
-  fetch('https://formsubmit.co/ajax/atakanucler84@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),keepalive:true})
-    .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)==='false')throw 0}))
-    .then(()=>{if(!done){done=true;clearTimeout(t);ok()}})
-    .catch(()=>{clearTimeout(t);done=true;b.disabled=false;n.className='cnote err';n.innerHTML='Mesaj gönderilemedi. Lütfen <a href="mailto:atakanucler84@gmail.com" style="color:inherit">e-posta</a> ile iletiniz.'});
+f.addEventListener('submit',async e=>{
+  if(!window.fetch||f.dataset.native)return;e.preventDefault();
+  if(f.botcheck&&f.botcheck.checked)return;
+  const b=f.querySelector('button');b.disabled=true;n.className='cnote';n.textContent='Gönderiliyor…';
+  try{
+    const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success)throw 0;
+    f.reset();n.textContent='Mesajınız iletildi. En kısa sürede dönüş yapılacaktır.';
+    b.disabled=false;
+  }catch(_){
+    /* arka planda gönderilemezse form klasik yolla gönderilir; Web3Forms siteye geri yönlendirir */
+    f.dataset.native=1;f.submit();
+  }
 });
 }
 }
