@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c1ZZ3xDzGQAyY9NazMsyAT7H52EmnQliWPXbQZpbXiI=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oKjdKhBb7zhmnYP0yTyFBw2sClILsRwNKxAtDiv1BFU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -433,6 +433,8 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 .gpop .gbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid #e0a100;border-radius:16px;max-width:440px;width:100%;padding:22px 22px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .gpop h3{margin:0 0 8px;font-size:20px}.gpop p{margin:0 0 8px;line-height:1.55}
 @media print{.gpop{display:none!important}}
+.verb{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:55;background:var(--ink);color:var(--paper);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;opacity:.75;pointer-events:none}
+@media print{.verb{display:none}}
 .adm details>summary{cursor:pointer;padding:2px 0}.adm .aT{padding:12px 16px}
 .adm .acls{margin:10px 0 6px 6px;border-left:3px solid var(--line);padding:4px 0 4px 14px}
 .adm .arow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
@@ -453,7 +455,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 29</span></p></aside>
+  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 30</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1064,7 +1066,7 @@ function accPage(){
    [['in','Giriş'],['up','Öğrenci kaydı'],['t','Öğretmen kaydı']].map(function(t){return '<button role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   if(tab==='in') h+='<form id="fIn"><label>Kullanıcı adı ya da e-posta<input id="iUser" autocomplete="username" autocapitalize="none" placeholder="ali.yilmaz"></label><label>Şifre<input id="iPass" type="password" autocomplete="current-password"></label><div class="err" id="iErr"></div><div class="pbtns"><button class="pri" type="submit">Giriş yap</button></div><p class="hint">Öğrenci, öğretmen ve yönetici aynı yerden girer; sistem rolüne göre sayfanı açar. Öğrenciler kullanıcı adıyla, öğretmenler kayıtta yazdıkları e-postayla girer. Şifreni unuttuysan öğretmenine ya da yöneticiye söyle.</p></form>';
   if(tab==='up') h+='<form id="fUp"><label>Ad soyad<input id="uName" maxlength="60" placeholder="Ali Yılmaz"></label><label>Kullanıcı adı<input id="uUser" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="ali.yilmaz"></label><p class="hint">3–20 karakter; yalnızca İngilizce küçük harf, rakam, nokta ve alt çizgi (ş, ğ, ı, ö, ü, ç kullanma).</p><label>Şifre (en az 6 karakter)<input id="uPass" type="password" autocomplete="new-password"></label><label>Katılım kodu (öğretmeninden)<input id="uCode" autocapitalize="characters" maxlength="8" placeholder="ABC123"></label><div class="err" id="uErr"></div><div class="pbtns"><button class="pri" type="submit">Kaydol</button></div></form>';
-  if(tab==='t') h+='<form id="fT"><label>Ad soyad<input id="tName" maxlength="60" placeholder="Ayşe Yılmaz"></label><label>E-posta<input id="tMail" type="email" autocomplete="email" autocapitalize="none" placeholder="ad.soyad@okul.k12.tr"></label><label>Şifre (en az 6 karakter)<input id="tPass" type="password" autocomplete="new-password"></label><div class="err" id="tErr"></div><div class="pbtns"><button class="pri" type="submit" data-k="up">Öğretmen olarak kaydol</button></div><p class="hint">Öğretmen kaydı yöneticinin onayından sonra etkinleşir. Hesabın varsa “Giriş” sekmesinden e-postan ve şifrenle gir.</p></form>';
+  if(tab==='t') h+='<form id="fT"><label>Ad soyad<input id="tName" maxlength="60" placeholder="Ayşe Yılmaz"></label><label>E-posta<input id="tMail" type="text" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="ad.soyad@okul.k12.tr"></label><label>Şifre (en az 6 karakter)<input id="tPass" type="password" autocomplete="new-password"></label><div class="err" id="tErr"></div><div class="pbtns"><button class="pri" type="submit" data-k="up">Öğretmen olarak kaydol</button></div><p class="hint">Öğretmen kaydı yöneticinin onayından sonra etkinleşir. Hesabın varsa “Giriş” sekmesinden e-postan ve şifrenle gir.</p></form>';
   h+='</div>'; view.innerHTML=h; view.className='view';
   $$('.tabs2 button',view).forEach(function(b){b.addEventListener('click',function(){accPage.tab=this.dataset.t; accPage()})});
   var fin=$('#fIn'); if(fin) fin.addEventListener('submit',async function(e){e.preventDefault(); var u=$('#iUser').value.trim().toLowerCase(), pw=$('#iPass').value; $('#iErr').textContent='';
@@ -1080,6 +1082,7 @@ function accPage(){
     if(ACC.profile&&!ACC.profile.class_id){ toast('Kayıt tamam ama katılım kodu bulunamadı; Hesabım sayfasından tekrar dene'); go('hesap'); return }
     toast(accActive()?'Kayıt tamam, hoş geldin '+n.split(' ')[0]:'Kaydın alındı; öğretmenin onaylayınca takip başlar'); go(accHome()) });
   var ft=$('#fT'); if(ft){ ft.addEventListener('submit',async function(e){e.preventDefault(); var k='up'; var em=$('#tMail').value.trim().toLowerCase(), pw=$('#tPass').value, n=$('#tName').value.trim(); var E=$('#tErr'); E.textContent='';
+    if(em&&em.indexOf('@')<0){ accPage.tab='in'; accPage(); $('#iUser').value=em; $('#iPass').value=pw; toast('Giriş bu sekmeden yapılır'); $('#iPass').focus(); return }
     if(k!=='up'&&em.indexOf('@')<0) em=loginEmail(em); else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){E.textContent='Geçerli bir e-posta yaz'; return} if(pw.length<6){E.textContent='Şifre en az 6 karakter'; return}
     var r;
     if(k==='up'){ if(n.length<3){E.textContent='Ad soyad yaz'; return} r=await ACC.sb.auth.signUp({email:em,password:pw,options:{data:{username:em.split('@')[0].replace(/[^a-z0-9._]/g,'.'),full_name:n,want_teacher:'true'}}}) }
@@ -1394,6 +1397,7 @@ function route(){
 buildNav(); $$('.tmode input').forEach(function(i){i.checked=teacherOn(); i.addEventListener('change',function(){setTeacher(this.checked)})});
 window.addEventListener('hashchange',route);
 setTimeout(cloudStart,0); setTimeout(accInit,0); renderAcc(); if(ACCOUNTS){ $$('.tmode').forEach(function(e){e.style.display='none'}); try{localStorage.removeItem('ptusta-teacher')}catch(e){} }
+(function(){var v=$('#appv'); if(!v) return; var b=document.createElement('div'); b.className='verb'; b.textContent=v.textContent; b.title='PT Usta '+v.textContent; document.body.appendChild(b)})();
 $('#zoom').addEventListener('click',function(){this.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape') $('#zoom').classList.remove('on')});
 var MQ=window.matchMedia?window.matchMedia('(max-width:900px)'):{matches:false};
