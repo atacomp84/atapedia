@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dOzVoHbSELzOSMoqVshM5blpIv07JFX73Mn6m2tn1fQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RGT8+x1Uo3tudcHLc1u56IfRpe8o52juYRRdQTJavNo=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -584,6 +584,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 .gpop h3{margin:0 0 8px;font-size:20px}.gpop p{margin:0 0 8px;line-height:1.55}
 @media print{.gpop{display:none!important}}
 .sk-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sk-k{min-width:0}.sk-k b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(19px,2vw,25px)}.sk-ring{min-width:0}.sk-ring>div{min-width:0}.supb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--lv-soft,rgba(10,126,174,.08));font-weight:700;font-size:14px}.supb button{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.supb button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.rbk{margin-top:16px}
+.rbh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.55}.rbh>summary{cursor:pointer;font-weight:800;color:var(--ink)}.rbh h4{margin:12px 0 4px}.rbh ol{margin:4px 0;padding-left:22px}.rbh li{margin:3px 0}.rbh p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -595,7 +596,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 34</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 35</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1649,10 +1650,44 @@ async function starCard(cls,cid){ /* öğretmen: rapor sayfasındaki kart */
 var SUPST={open:['Bekliyor','wa'],answered:['Cevaplandı','ok'],closed:['Kapandı','mu']};
 function supErr(e){ var s=(e&&(e.message||''))+' '+(e&&e.code||''); return /support_requests|42P01|PGRST205/.test(s)?'Yardım istekleri için veritabanı güncellemesi gerekli (migrations/2026-12-18c-destek-ve-ayin-ogrencisi.sql)':errTr(e) }
 
+
+var RBHELP='<details class="rbh"><summary>Yedek nedir, nasıl alınır, nasıl geri yüklenir?</summary>'
+ +'<h4>Yedek nedir?</h4><p>Sınıflarına verdiğin sözlü artı/eksilerin, gönderdiğin ödevlerin ve “teslim etti / etmedi / muaf” işaretlerinin o günkü kopyasıdır. Yanlışlıkla bir şey silinirse ya da bir sorun çıkarsa bu kopyadan geri getirilir. Öğrencilerin ders ilerlemesi zaten kendi hesaplarında durur; yedeğe gerek duymaz.</p>'
+ +'<h4>Nasıl alınır?</h4><ol><li><b>Yöneticiye gönder</b> düğmesine bas. Yedek süper admine gider ve senin “Yedekten geri yükle” listende de durur. <b>Önerilen yol budur.</b></li><li>İstersen <b>Bilgisayarıma indir</b> ile aynı yedeği <code>ptusta-rapor-yedegi-tarih.json</code> dosyası olarak da sakla (Drive, flaş bellek…). Dosyayı açıp değiştirme.</li><li>Ayda bir yedek almak yeter. Son yedek 14 günü geçince yukarıdaki yazı kırmızı olur.</li></ol>'
+ +'<h4>Nasıl geri yüklenir?</h4><ol><li><b>Yedekten geri yükle</b> düğmesine bas.</li><li><b>Hangi yedek?</b> listesinden tarihi seç ya da “Bilgisayarımdaki dosya”yı seçip indirdiğin dosyayı göster.</li><li><b>Hangi sınıf?</b> listesinden yalnız sorun olan sınıfı seç (ya da bütün sınıfların).</li><li><b>Geri yükle</b>ye bas; kaç kaydın geri geldiği yazar.</li></ol>'
+ +'<p><b>Merak etme:</b> Geri yükleme yalnız <b>eksik</b> kayıtları ekler; yerinde duran hiçbir kaydı silmez, değiştirmez, iki kez eklemez. Başka öğretmenlerin sınıflarına dokunmaz. Yedekten sonra bilerek sildiğin bir sözlü varsa geri gelir; onu yeniden silmen gerekir. Kendin yapamazsan <a href="#destek">Yardım iste</a> sayfasından süper admine yaz.</p></details>';
+function rbPick(o,done){ var prev=document.activeElement, d=document.createElement('div'); d.className='gpop rbpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','rbT');
+  var sel='display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit';
+  d.innerHTML='<form class="gbox"><h3 id="rbT">'+esc(o.title)+'</h3><p class="sk-mut" style="font-size:13.5px;margin:0 0 10px">Yalnız eksik kayıtlar eklenir; var olan kayıtlara dokunulmaz.</p>'
+   +(o.sources?'<label style="display:block">Hangi yedek?<select id="rbSrc" style="'+sel+'">'+o.sources.map(function(s){return '<option value="'+esc(s.v)+'">'+esc(s.t)+'</option>'}).join('')+'</select></label><input type="file" id="rbFile" accept=".json,application/json" style="display:none;margin-top:8px">':'')
+   +'<label style="display:block;margin-top:10px">Hangi sınıf?<select id="rbCls" style="'+sel+'"><option value="">'+esc(o.all||'Bütün sınıflar')+'</option>'+(o.classes||[]).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name||'Sınıf')+'</option>'}).join('')+'</select></label>'
+   +'<div class="err" id="rbE"></div><div class="pbtns"><button class="pri" type="submit">Geri yükle</button><button type="button" data-x>Vazgeç</button></div></form>';
+  document.body.appendChild(d);
+  function close(){ if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown',onKey); if(prev&&prev.focus) try{prev.focus({preventScroll:true})}catch(e){} }
+  function onKey(e){ if(e.key==='Escape') close() }
+  document.addEventListener('keydown',onKey); d.addEventListener('click',function(e){ if(e.target===d) close() }); $('[data-x]',d).addEventListener('click',close);
+  var src=$('#rbSrc',d), fi=$('#rbFile',d); function sync(){ if(fi) fi.style.display=src.value==='file'?'block':'none' } if(src){ src.addEventListener('change',sync); sync() }
+  (src||$('#rbCls',d)).focus();
+  $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var E=$('#rbE',d), bt=$('button.pri',d); E.textContent='';
+    var r={src:src?src.value:null, cls:$('#rbCls',d).value||null, json:null};
+    if(r.src==='file'){ var f=fi.files&&fi.files[0]; if(!f){ E.textContent='Yedek dosyasını seç'; return }
+      try{ r.json=JSON.parse(await f.text()) }catch(x){ E.textContent='Bu dosya okunamadı. PT Usta’dan indirdiğin .json dosyasını seç.'; return }
+      if(!r.json||r.json.kind!=='rapor-yedegi'){ E.textContent='Bu bir PT Usta rapor yedeği değil.'; return }
+      if(r.json.teacher_id&&ACC.user&&r.json.teacher_id!==ACC.user.id){ E.textContent='Bu yedek başka bir öğretmene ait.'; return } }
+    if(!confirm('Yedek '+(r.cls?'“'+$('#rbCls',d).selectedOptions[0].textContent+'” sınıfına':'bütün sınıflara')+' geri yüklensin mi?')) return;
+    bt.disabled=true; var x=await done(r); bt.disabled=false;
+    if(x&&x.error){ E.textContent=/restore_|function/.test(x.error.message||'')?'Süper admin önce veritabanı güncellemesini (göç 7) çalıştırmalı.':(x.error.message||'Geri yüklenemedi'); return }
+    var c=(x&&x.data)||{}; close(); toast('Geri yüklendi: '+(c.marks||0)+' sözlü, '+(c.homework||0)+' ödev, '+(c.homework_status||0)+' teslim'); if(o.after) o.after() }) }
+document.addEventListener('click',async function(e){ var b=e.target&&e.target.closest&&e.target.closest('#rbUp'); if(!b||!ACC.profile||ACC.profile.role!=='teacher') return;
+  var S=$('#rbS'); b.disabled=true; var L=await ACC.sb.from('support_requests').select('id,created_at,body').eq('teacher_id',ACC.user.id).not('backup','is',null).order('created_at',{ascending:false}); b.disabled=false;
+  var srcs=(L.error?[]:(L.data||[])).slice(0,12).map(function(r){return {v:String(r.id),t:'Gönderdiğim yedek · '+fmtDate(r.created_at)}}); srcs.push({v:'file',t:'Bilgisayarımdaki dosya…'});
+  if(S) S.textContent='';
+  rbPick({title:'Yedekten geri yükle',sources:srcs,classes:(reportPage.d&&reportPage.d.cls)||[],all:'Bütün sınıflarım',after:function(){ reportPage() }},function(r){
+    return r.src==='file'?ACC.sb.rpc('restore_my_backup',{p:r.json,p_class:r.cls}):ACC.sb.rpc('restore_backup',{p_req:+r.src,p_class:r.cls}) }) });
 /* Rapor yedeği: öğretmen kendi sınıflarının sözlü/ödev/teslim kayıtlarını indirir ya da süper admine yollar; admin İstekler'den geri yükler (göç 6) */
 function rbAge(){ var t=null; try{ t=localStorage.getItem('ptusta-ryedek') }catch(e){} if(!t) return {txt:'Henüz yedek almadın.',old:true}; var d=Math.floor((Date.now()-new Date(t))/864e5); return {txt:'Son yedek: '+(d<1?'bugün':d+' gün önce')+'.',old:d>=14} }
 function rbCard(){ var p=ACC.profile; if(!p||p.role!=='teacher'||!reportPage.d) return; var a=rbAge();
-  view.insertAdjacentHTML('beforeend','<section class="cls rbk"><h3>Rapor yedeği</h3><p class="sk-mut" style="margin:0 0 6px;font-size:13.5px">Sınıflarının sözlü artı/eksilerini, ödevlerini ve teslim durumlarını tek dosyada saklar. Ayda bir “Yöneticiye gönder” demen yeter; bir şey silinirse süper admin bu yedeği geri yükler.</p><p style="margin:0 0 10px;font-size:13.5px"'+(a.old?' class="err"':'')+'>'+a.txt+'</p><div class="pbtns"><button class="pri" type="button" id="rbSend">Yöneticiye gönder</button><button type="button" id="rbDl">Bilgisayarıma indir</button></div><p class="sk-mut" id="rbS" style="margin:8px 0 0;font-size:13px"></p></section>') }
+  view.insertAdjacentHTML('beforeend','<section class="cls rbk"><h3>Rapor yedeği</h3><p class="sk-mut" style="margin:0 0 6px;font-size:13.5px">Sınıflarının sözlü artı/eksilerini, ödevlerini ve teslim durumlarını tek dosyada saklar. Ayda bir “Yöneticiye gönder” demen yeter; bir şey silinirse “Yedekten geri yükle” ile kendin geri getirirsin (istersen süper admin de yapar).</p><p style="margin:0 0 10px;font-size:13.5px"'+(a.old?' class="err"':'')+'>'+a.txt+'</p><div class="pbtns"><button class="pri" type="button" id="rbSend">Yöneticiye gönder</button><button type="button" id="rbDl">Bilgisayarıma indir</button><button type="button" id="rbUp">Yedekten geri yükle</button></div><p class="sk-mut" id="rbS" style="margin:8px 0 0;font-size:13px"></p>'+RBHELP+'</section>') }
 async function rbCollect(){ var D0=reportPage.d, cls=D0.cls.map(function(c){return c.id}), ids=D0.rows.map(function(r){return r.user_id});
   var out={app:'PT Usta',kind:'rapor-yedegi',version:(document.getElementById('appv')||{}).textContent||'',created_at:new Date().toISOString(),teacher_id:ACC.user.id,
     classes:D0.cls.map(function(c){return {id:c.id,name:c.name}}),
@@ -1675,10 +1710,7 @@ document.addEventListener('click',async function(e){ var b=e.target&&e.target.cl
 document.addEventListener('click',async function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-rb]'); if(!b||!ACC.profile||ACC.profile.role!=='admin') return;
   var id=+b.dataset.id, R=(supportPage.rs||[]).filter(function(r){return r.id===id})[0]; if(!R||!R.backup) return;
   if(b.dataset.rb==='dl'){ dlBlob(new Blob([JSON.stringify(R.backup,null,1)],{type:'application/json'}),'ptusta-rapor-yedegi-'+id+'.json'); return }
-  if(!confirm('Bu yedek geri yüklensin mi?\n\nYalnız eksik kayıtlar eklenir; var olan kayıtlara dokunulmaz.')) return;
-  b.disabled=true; var x=await ACC.sb.rpc('restore_backup',{p_req:id}); b.disabled=false;
-  if(x.error){ toast(/restore_backup|function/.test(x.error.message||'')?'Önce göç 6’yı çalıştır':supErr(x.error)); return }
-  var d=x.data||{}; toast('Geri yüklendi: '+(d.marks||0)+' sözlü, '+(d.homework||0)+' ödev, '+(d.homework_status||0)+' teslim') });
+  rbPick({title:'Yedeği geri yükle',classes:R.backup.classes||[],all:'Öğretmenin bütün sınıfları'},function(r){ return ACC.sb.rpc('restore_backup',{p_req:id,p_class:r.cls}) }) });
 async function supportPage(){
   lvColor(null); var p=ACC.profile, adm=p&&p.role==='admin'; crumb([['Ana sayfa','#ana-sayfa'],[adm?'Yardım istekleri':'Yardım iste']]); view.className='view';
   var T=adm?'Yardım istekleri':'Süper adminden yardım iste';
