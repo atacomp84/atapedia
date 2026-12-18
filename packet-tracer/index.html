@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ikSQB8pFa3910vrg0jS9NKQr8Vqzxw9Per4j4sh6r5c=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bKDvncRZWLfpuqnxNX02Up6VCXo6fbG1hFxged8rduY=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -479,6 +479,33 @@ details.card>div{padding:0 16px 8px}
 .hwgo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 @media (max-width:640px){.mksc{flex-direction:column;align-items:flex-start}.hwseg{justify-content:flex-start}.hwst td{display:block;border:0;padding:4px 0}.hwst tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}}
 /*-hw*/
+/*ex*/
+.view.wide{max-width:1240px}
+.rp-t th{white-space:nowrap}
+.rp-t td:nth-child(2){white-space:nowrap}
+.rs-t td:first-child{white-space:nowrap}.rs-t td:nth-child(2){white-space:normal}
+.mk.n.x{background:#7f1d1d;box-shadow:inset 0 0 0 2px #fca5a5}
+.mkq button.x{border-color:#7f1d1d;color:#7f1d1d}
+.rp-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin:0 0 12px}
+.rp-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.rp-tabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
+.starb{display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#fde68a,#fbbf24 55%,#f59e0b);color:#3b2a04;box-shadow:0 8px 24px rgba(245,158,11,.28)}
+.starb .cup{font-size:40px;line-height:1}
+.starb b{display:block;font-size:19px}.starb small{font-size:14px}.starb i{font-style:normal;font-weight:800}
+.starm{font-size:15px;cursor:help}
+.supn{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;padding:0 4px}
+.sup{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start}.sup .hwbody,.sup .supr,.sup .supa{flex-basis:100%}
+.supr{margin-top:6px;padding:10px 14px;border-radius:10px;border-left:4px solid #16a34a;background:color-mix(in srgb,#16a34a 8%,transparent)}
+.supa textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit}
+#printArea{display:none}
+@media print{
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block;font:11pt/1.4 Arial,sans-serif;color:#111}
+  #printArea h1{font-size:18pt;margin:0 0 4pt}#printArea .ps{color:#555;margin:0 0 10pt}
+  #printArea table{width:100%;border-collapse:collapse}#printArea th,#printArea td{border:1px solid #bfc8d2;padding:4pt 6pt;text-align:left;vertical-align:top;font-size:9.5pt}
+  #printArea th{background:#e6f2f8}#printArea tr{page-break-inside:avoid}#printArea .pf{color:#888;font-size:8pt;margin-top:8pt}
+}
+/*-ex*/
 .lgrid span{display:block;text-align:center;padding:6px 2px;border-radius:8px;font:700 12px/1.2 var(--jb);background:var(--line);color:var(--muted)}
 .lgrid span.on{background:var(--lv);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
@@ -567,7 +594,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 31</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 32</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1102,12 +1129,13 @@ async function accLoad(){
     if(r.error) toast('Profil okunamadı: '+errTr(r.error)); else if(!ACC.profile) toast('Bu hesabın profili bulunamadı; süper admine haber ver');
     if(ACC.profile&&ACC.profile.class_id){ var c=await sb.from('classes').select('id,name,join_code').eq('id',ACC.profile.class_id).maybeSingle(); ACC.cls=c.data||null } else ACC.cls=null;
     sb.rpc('touch_seen').then(function(){},function(){});
+    try{ await starLoad() }catch(e){ ACC.star=null } supCount().catch(function(){});
     progressStart();
     if(prevUid!==ACC.user.id){ try{ await supaCloud() }catch(e){} }
   } else { PROG.on=false }
   ACC.ready=true; renderAcc(); $$('.tmode').forEach(function(e){e.style.display=ACCOUNTS?'none':''}); $$('.tmode input').forEach(function(i){i.checked=teacherOn()});
   var nowUid=ACC.user?ACC.user.id:null; var hh=(location.hash||'').replace(/^#/,'');
-  if(!ACC._routed||prevUid!==nowUid||/^(hesap|sinifim|yonetim|rapor|odev|ogrenci-|sinif-)/.test(hh)){ ACC._routed=true; route() }
+  if(!ACC._routed||prevUid!==nowUid||/^(hesap|sinifim|yonetim|rapor|odev|destek|ogrenci-|sinif-)/.test(hh)){ ACC._routed=true; route() }
   guestArm();
 }
 /* ---------- misafir uyarısı: giriş yapmayan (ya da onayı bekleyen) okur arada uyarılır ---------- */
@@ -1149,7 +1177,7 @@ function renderAcc(){
   if(!ACC.user){ box.innerHTML='<b>Hesap</b><small>Giriş yaparsan ilerlemen her cihazda seninle gelir.</small><div class="al"><a class="pri" href="#hesap">Giriş yap / Kayıt ol</a></div>'; return }
   var name=p?(p.full_name||p.username):(ACC.user.email||'');
   var links='<a href="#hesap">Hesabım</a>';
-  if(p&&(p.role==='teacher'||p.role==='admin')) links+='<a href="#sinifim">Sınıflarım</a><a href="#odevler">Ödevler</a><a href="#rapor">Raporlar</a>';
+  if(p&&(p.role==='teacher'||p.role==='admin')) links+='<a href="#sinifim">Sınıflarım</a><a href="#odevler">Ödevler</a><a href="#rapor">Raporlar</a>'+(p.role==='admin'?'<a href="#destek">İstekler'+(ACC.sup?' <b class="supn">'+ACC.sup+'</b>':'')+'</a>':'<a href="#destek">Yardım iste</a>');
   if(p&&p.role==='student'&&p.class_id&&p.approved!==false) links+='<a href="#odevlerim">Ödevlerim</a>';
   if(p&&p.role==='admin') links+='<a href="#yonetim">Yönetim</a>';
   links+='<a href="#cikis" id="accOut">Çıkış</a>';
@@ -1238,7 +1266,7 @@ async function progressStart(){
   if(r.error){ PROG.on=false; return }
   PROG.synced={}; var changed=progApply(r.data||[]);
   PROG.on=true;
-  if(changed){ _rawSave(); buildNav(); var h=(location.hash||'').replace(/^#/,''); if(!/^(hesap|sinifim|yonetim|rapor|odev)/.test(h)) route() }
+  if(changed){ _rawSave(); buildNav(); var h=(location.hash||'').replace(/^#/,''); if(!/^(hesap|sinifim|yonetim|rapor|odev|destek)/.test(h)) route() }
   progressPush();
 }
 function progressChanged(){ if(!PROG.on) return; clearTimeout(PROG.t); PROG.t=setTimeout(progressPush,1200) }
@@ -1259,9 +1287,9 @@ var NLESS=0;
 async function classesPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım']]);
   var p=ACC.profile;
-  if(ACC.user&&p&&p.role==='pending'){ view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header>'+'<div class="cls"><h3>Öğretmen hesabınız onay bekliyor</h3><p>Kaydın alındı. Süper admin hesabını onayladığında “Sınıflarım” sayfası açılır ve sınıf oluşturabilirsin. Bu sırada kitabı öğrenci gibi kullanabilirsin; onaydan sonra bu sayfayı yenile.</p></div>'; view.className='view'; return }
+  if(ACC.user&&p&&p.role==='pending'){ view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header>'+'<div class="cls"><h3>Öğretmen hesabınız onay bekliyor</h3><p>Kaydın alındı. Süper admin hesabını onayladığında “Sınıflarım” sayfası açılır ve sınıf oluşturabilirsin. Bu sırada kitabı öğrenci gibi kullanabilirsin; onaydan sonra bu sayfayı yenile.</p><p><a class="pill-btn ghost" href="#destek">Süper adminden yardım iste</a></p></div>'; view.className='view'; return }
   if(!ACC.user||!p||(p.role!=='teacher'&&p.role!=='admin')){ view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; view.className='view'; return }
-  view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header><p style="color:var(--muted)">Yükleniyor…</p>'; view.className='view';
+  view.innerHTML='<header class="lhead"><h1>Sınıflarım</h1></header><p style="color:var(--muted)">Yükleniyor…</p>'; view.className='view wide';
   var r=await ACC.sb.from('classes').select('id,name,school,join_code,created_at').eq('teacher_id',ACC.user.id).order('created_at');
   if(r.error){ view.innerHTML+='<p class="err">'+esc(errTr(r.error))+'</p>'; return }
   var h='<header class="lhead"><h1>Sınıflarım</h1></header>';
@@ -1290,9 +1318,10 @@ async function fillClass(c){
   if(!rows.length){ el.innerHTML=ph+'<p style="color:var(--muted)">Henüz '+(pend.length?'onaylı ':'')+'öğrenci yok. Katılım kodu: <b>'+esc(c.join_code)+'</b></p>'; bindAp(); return }
   var avg=pct(rows.reduce(function(a,r){return a+r.lessons_done},0),rows.length*NLESS);
   var mk=await mkLoad(rows.map(function(r){return r.user_id}),function(){return c.id});
+  var SM=await starsGet(c.id,monthFirst(-1)), star={}; (SM||[]).forEach(function(s){ (star[s.user_id]=star[s.user_id]||[]).push(STAR_K[s.kind][0]) });
   var h='<div class="stat"><div><b>'+rows.length+'</b><small>öğrenci</small></div><div><b>%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><div><b>'+rows.filter(function(r){return r.last_seen&&Date.now()-new Date(r.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
   h+='<div class="sk-tw"><table class="ptab"><tr><th>Öğrenci</th><th>Dersler</th>'+(mk?'<th>Sözlü</th>':'')+'<th>Föy</th><th>Alıştırma</th><th>7 gün</th><th>Son görülme</th></tr>';
-  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small style="color:var(--muted)">@'+esc(r.username)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td>'+(mk?'<td><div class="mkcell">'+(function(l){var s=mkScore(l);return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu">'+s+'</span>'})(mk[r.user_id]||[])+mkBadges(mk[r.user_id],6)+'<button type="button" class="mkb p" data-mk="1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Artı ver" title="Artı ver">+</button><button type="button" class="mkb n" data-mk="-1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Eksi ver" title="Eksi ver">−</button></div></td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600;font-size:13px;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td></tr>' });
+  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a>'+(star[r.user_id]?' <span class="starm" title="'+esc(monthName(monthFirst(-1)))+' ayının öğrencisi: '+star[r.user_id].join(', ')+'">🏆</span>':'')+'<br><small style="color:var(--muted)">@'+esc(r.username)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td>'+(mk?'<td><div class="mkcell">'+(function(l){var s=mkScore(l);return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu">'+s+'</span>'})(mk[r.user_id]||[])+mkBadges(mk[r.user_id],6)+'<button type="button" class="mkb p" data-mk="1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Artı ver" title="Artı ver">+</button><button type="button" class="mkb n" data-mk="-1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Eksi ver" title="Eksi ver">−</button></div></td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600;font-size:13px;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td></tr>' });
   el.innerHTML=ph+h+'</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0"><span class="sk-dot" style="--c:#16a34a"></span>bugün <span class="sk-dot" style="--c:#d97706;margin-left:10px"></span>bu hafta <span class="sk-dot" style="--c:#dc2626;margin-left:10px"></span>7+ gündür yok <span class="sk-dot" style="--c:#94a3b8;margin-left:10px"></span>hiç girmedi · Karneyi açmak için öğrencinin adına ya da <b>Karne →</b> bağlantısına dokun.'+(mk?' Sözlü sütununda <b style="color:#16a34a">+</b> / <b style="color:#dc2626">−</b> ile gerekçeli artı ya da eksi verirsin; tarih ve gerekçe işaretin üzerine gelince görünür.':'')+'</p>'; bindAp();
   $$('[data-mk]',el).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:this.dataset.id,name:this.dataset.nm},+this.dataset.mk,function(){fillClass(c)}) })});
 }
@@ -1385,16 +1414,17 @@ async function studentPage(id){
 /* ---------- sözlü artı / eksi ---------- */
 var MKQ={p:['Derse aktif katıldı','Ödevini yaptı','Soruyu doğru cevapladı','Arkadaşına yardım etti','Derse hazırlıklı geldi'],n:['Ödevini yapmadı','Disiplinsiz hareket','Derse hazırlıksız geldi','Dersi dinlemedi','Soruyu cevaplayamadı']};
 function mkErr(e){ var s=(e&&(e.message||''))+' '+(e&&e.code||''); return /marks|42P01|PGRST205/.test(s)?'Sözlü için veritabanı güncellemesi gerekli (migrations/2026-12-18-sozlu-arti-eksi.sql)':errTr(e) }
-function mkTip(m){ return (m.sign>0?'+ Artı':'− Eksi')+' · '+fmtDate(m.created_at)+'\n'+m.reason }
+function mkPts(m){ return m.sign>0?10:(/^\s*disiplinsiz/i.test(m.reason||'')?-20:-10) }
+function mkTip(m){ var v=mkPts(m); return (m.sign>0?'+ Artı':'− Eksi')+' ('+(v>0?'+':'−')+Math.abs(v)+' puan) · '+fmtDate(m.created_at)+'\n'+m.reason }
 function mkCount(l){ var p=0,n=0; (l||[]).forEach(function(m){ if(m.sign>0) p++; else n++ }); return {p:p,n:n} }
 function mkBadges(l,max){ l=l||[]; if(!l.length) return '<span class="sk-mut" style="font-size:12.5px">henüz yok</span>';
   var s=max&&l.length>max?l.slice(0,max):l;
-  return '<span class="mks">'+s.map(function(m){ return '<button type="button" class="mk '+(m.sign>0?'p':'n')+'" data-tip="'+esc(mkTip(m))+'" aria-label="'+esc(mkTip(m))+'">'+(m.sign>0?'+':'−')+'</button>' }).join('')+(s.length<l.length?'<small class="sk-mut"> +'+(l.length-s.length)+'</small>':'')+'</span>' }
-function mkScore(l){ var c=mkCount(l); return Math.max(0,Math.min(100,100+10*(c.p-c.n))) }
-function mkScoreColor(s){ return s>=85?'#16a34a':s>=70?'#0a7eae':s>=50?'#d97706':'#dc2626' }
-function mkSum(l){ var c=mkCount(l), s=mkScore(l); return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu: 100’den başlar, her artı +10, her eksi −10">'+s+'</span><span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span>' }
+  return '<span class="mks">'+s.map(function(m){ return '<button type="button" class="mk '+(m.sign>0?'p':mkPts(m)<-10?'n x':'n')+'" data-tip="'+esc(mkTip(m))+'" aria-label="'+esc(mkTip(m))+'">'+(m.sign>0?'+':'−')+'</button>' }).join('')+(s.length<l.length?'<small class="sk-mut"> +'+(l.length-s.length)+'</small>':'')+'</span>' }
+function mkScore(l){ return Math.max(0,(l||[]).reduce(function(s,m){return s+mkPts(m)},100)) }
+function mkScoreColor(s){ return s>100?'#7c3aed':s>=85?'#16a34a':s>=70?'#0a7eae':s>=50?'#d97706':'#dc2626' }
+function mkSum(l){ var c=mkCount(l), s=mkScore(l); return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu: 100’den başlar; her artı +10, her eksi −10, disiplinsiz hareket −20">'+s+'</span><span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span>' }
 function mkScoreCard(l){ var c=mkCount(l), s=mkScore(l), col=mkScoreColor(s);
-  return '<div class="cls mksc" style="--c:'+col+'"><div class="ring" style="--p:'+s+'"><b>'+s+'</b></div><div><h3 style="margin:0 0 4px">Sözlü notum</h3><p style="margin:0 0 8px" class="sk-mut">100 puandan başlar; her <b style="color:#16a34a">artı +10</b>, her <b style="color:#dc2626">eksi −10</b>. Teslim edilmeyen ödevler otomatik eksi sayılır.</p>'
+  return '<div class="cls mksc" style="--c:'+col+'"><div class="ring" style="--p:'+Math.min(100,s)+'"><b>'+s+'</b></div><div><h3 style="margin:0 0 4px">Sözlü notum</h3><p style="margin:0 0 8px" class="sk-mut">100 puandan başlar; her <b style="color:#16a34a">artı +10</b>, her <b style="color:#dc2626">eksi −10</b>, <b style="color:#7f1d1d">disiplinsiz hareket −20</b>. Teslim edilmeyen ödevler otomatik eksi (−10) sayılır.</p>'
    +'<span class="mkc p">+'+c.p+' artı</span><span class="mkc n">−'+c.n+' eksi</span>'+(l.length?'<div style="margin-top:8px">'+mkBadges(l)+'</div><p class="sk-mut" style="font-size:12.5px;margin:6px 0 0">Tarihini ve gerekçesini görmek için işaretin üzerine gel ya da dokun. En yenisi solda.</p>':'')+'</div></div>' }
 async function mkLoad(ids,clsOf){ if(!ids.length) return {}; var r=await ACC.sb.from('marks').select('id,student_id,teacher_id,sign,reason,created_at').in('student_id',ids).order('created_at',{ascending:false});
   if(r.error){ console.warn('marks',r.error); return null } var o={}; (r.data||[]).forEach(function(m){ (o[m.student_id]=o[m.student_id]||[]).push(m) });
@@ -1418,7 +1448,7 @@ function mkDialog(st,sign,done){
   var d=document.createElement('div'); d.className='gpop mkpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','mkT');
   d.innerHTML='<form class="gbox" style="border-top-color:'+(pos?'#16a34a':'#dc2626')+'"><h3 id="mkT"><span class="mk '+(pos?'p':'n')+'" style="cursor:default">'+(pos?'+':'−')+'</span> '+esc(st.name)+' · '+(pos?'artı':'eksi')+' ver</h3>'
    +'<p class="sk-mut" style="font-size:13.5px">Gerekçe öğrenciye de görünür. Hazır gerekçelerden birine dokunabilir ya da kendin yazabilirsin.</p>'
-   +'<div class="mkq">'+q.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'
+   +'<div class="mkq">'+q.map(function(x){return '<button type="button" data-r="'+esc(x)+'"'+(/^Disiplinsiz/.test(x)?' class="x"':'')+'>'+esc(x)+(pos?' (+10)':/^Disiplinsiz/.test(x)?' (−20)':' (−10)')+'</button>'}).join('')+'</div>'
    +'<textarea id="mkR" maxlength="200" rows="3" placeholder="Gerekçe (en az 2 karakter)" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></textarea>'
    +'<div class="err" id="mkE"></div><div class="pbtns"><button class="pri" type="submit" style="background:'+(pos?'#16a34a':'#dc2626')+';border-color:transparent">'+(pos?'+ Artı ver':'− Eksi ver')+'</button><button type="button" data-x>Vazgeç</button></div></form>';
   document.body.appendChild(d); var ta=$('#mkR',d); ta.focus();
@@ -1427,7 +1457,7 @@ function mkDialog(st,sign,done){
   document.addEventListener('keydown',onKey);
   d.addEventListener('click',function(e){ if(e.target===d) close() });
   $('[data-x]',d).addEventListener('click',close);
-  $$('.mkq button',d).forEach(function(b){ b.addEventListener('click',function(){ ta.value=this.textContent; ta.focus() }) });
+  $$('.mkq button',d).forEach(function(b){ b.addEventListener('click',function(){ ta.value=this.dataset.r; ta.focus() }) });
   $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var r=ta.value.trim(); if(r.length<2){ $('#mkE',d).textContent='Gerekçe yaz'; return }
     var bt=$('button.pri',d); bt.disabled=true;
     var x=await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
@@ -1439,7 +1469,7 @@ function mkStudentCard(){ /* öğrenci: kendi artı/eksileri (Hesabım) */
 async function mkStudentFill(){ var el=$('#myMarks'); if(!el) return; var cid=ACC.profile&&ACC.profile.class_id; var o=await mkLoad([ACC.user.id],function(){return cid});
   if(o===null){ el.remove(); return } var l=o[ACC.user.id]||[]; var d=document.createElement('div'); d.innerHTML=mkScoreCard(l); el.replaceWith(d.firstChild) }
 /* ---------- raporlar ---------- */
-var RP={f:'all',c:'all'};
+var RP={f:'all',c:'all',tab:'b',per:'m'};
 var RPF=[
  ['Sıralama',[['all','Tümü'],['top','En başarılı 5'],['bot','En başarısız 5']]],
  ['İlerleme oranı',[['lt25','%25 altı'],['lt50','%50 altı'],['lt75','%75 altı'],['ge75','%75 ve üstü']]],
@@ -1447,7 +1477,7 @@ var RPF=[
  ['Sözlü',[['mkp','Sözlü notu en yüksek 5'],['mkl','Sözlü notu 70 altı'],['mkn','Eksisi olanlar']]]
 ];
 async function reportPage(){
-  lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Raporlar']]); view.className='view';
+  lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Raporlar']]); view.className='view wide';
   var p=ACC.profile;
   if(!ACC.user||!p||(p.role!=='teacher'&&p.role!=='admin')){ view.innerHTML='<header class="lhead"><h1>Raporlar</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; return }
   view.innerHTML='<header class="lhead"><h1>Raporlar</h1></header><p style="color:var(--muted)">Yükleniyor…</p>';
@@ -1475,34 +1505,182 @@ function rpRender(){
   else if(f==='away'){ L=base.filter(function(r){return r.last_seen&&Date.now()-new Date(r.last_seen)>=7*day}); desc='En az 7 gündür giriş yapmayanlar.' }
   else if(f==='never'){ L=base.filter(function(r){return !r.last_seen}); desc='Kayıt olup hiç giriş yapmayanlar.' }
   else if(f==='wtop'){ L=base.filter(function(r){return r.minutes_7d>0}).sort(function(a,b){return b.minutes_7d-a.minutes_7d}).slice(0,5); desc='Son 7 günde kitapta en çok zaman geçiren 5 öğrenci.' }
-  else if(f==='mkp'){ L=base.slice().sort(function(a,b){return (b.mp-b.mn)-(a.mp-a.mn)||b.mp-a.mp}).slice(0,5); desc='Sözlü notu en yüksek 5 öğrenci.' }
+  else if(f==='mkp'){ L=base.slice().sort(function(a,b){return (b.ms-a.ms)||b.mp-a.mp}).slice(0,5); desc='Sözlü notu en yüksek 5 öğrenci.' }
   else if(f==='mkl'){ L=base.filter(function(r){return r.ms!=null&&r.ms<70}).sort(function(a,b){return a.ms-b.ms}); desc='Sözlü notu 70’in altında olanlar, en düşük üstte.' }
   else if(f==='mkn'){ L=base.filter(function(r){return r.mn>0}).sort(function(a,b){return b.mn-a.mn}); desc='Sözlüde en az bir eksisi olanlar, en çok eksisi olan üstte.' }
   else desc='Bütün öğrenciler, başarı sırasına göre.';
   var avg=L.length?Math.round(L.reduce(function(t,r){return t+r.lp},0)/L.length):0;
   var h='<header class="lhead"><h1>Raporlar</h1></header>';
+  h+='<div class="rp-tabs" role="tablist"><button type="button" role="tab" data-tab="b" aria-selected="'+(RP.tab!=='s')+'">Başarı ve katılım</button>'+(D0.mk?'<button type="button" role="tab" data-tab="s" aria-selected="'+(RP.tab==='s')+'">Sözlü notları</button>':'')+'</div>';
+  if(RP.tab==='s'&&D0.mk){ view.innerHTML=h+rpSozlu(D0); rpBindTabs(); rpSozluBind(D0); return }
   h+='<div class="rp-f">'+(D0.cls.length>1?'<label>Sınıf<select id="rpC"><option value="all">Bütün sınıflar</option>'+D0.cls.map(function(c){return '<option value="'+c.id+'"'+(RP.c===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select></label>':'')
     +'<label class="grow">Göster<select id="rpF">'+RPF.map(function(g){ return '<optgroup label="'+g[0]+'">'+g[1].filter(function(b){return D0.mk||!/^mk/.test(b[0])}).map(function(b){return '<option value="'+b[0]+'"'+(f===b[0]?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</optgroup>' }).join('')+'</select></label></div>';
-  h+='<div class="rp-sum"><div><b>'+L.length+'</b><small>'+(L.length===base.length?'öğrenci':base.length+' öğrenciden')+'</small></div><div><b style="color:'+skPctColor(avg)+'">%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><p>'+esc(desc)+'</p><span class="rp-act"><button type="button" class="pill-btn ghost" id="rpCsv">CSV indir</button><button type="button" class="pill-btn ghost" id="rpPr">Yazdır</button></span></div>';
+  h+='<div class="rp-sum"><div><b>'+L.length+'</b><small>'+(L.length===base.length?'öğrenci':base.length+' öğrenciden')+'</small></div><div><b style="color:'+skPctColor(avg)+'">%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><p>'+esc(desc)+'</p>'+expBtns('rpEx')+'</div>';
   if(!base.length) h+='<p class="sk-mut">Henüz onaylı öğrencin yok.</p>';
   else if(!L.length) h+='<div class="cls rp-empty"><b>Bu filtreye uyan öğrenci yok.</b> 🎉</div>';
-  else { h+='<div class="sk-tw"><table class="ptab rp-t"><tr><th>Sıra</th><th>Öğrenci</th><th>Ders ilerlemesi</th><th>Föy</th><th>Alıştırma</th><th>Son 7 gün</th>'+(D0.mk?'<th>Sözlü</th>':'')+'<th>Son görülme</th><th></th></tr>';
+  else { h+='<div class="sk-tw"><table class="ptab rp-t"><tr><th>Sıra</th><th>Öğrenci</th><th>Ders ilerlemesi</th><th>Föy</th><th>Alıştırma</th><th>7 gün</th>'+(D0.mk?'<th>Sözlü</th>':'')+'<th>Son görülme</th></tr>';
     L.forEach(function(r){ var st=skState(r.last_seen), md=r.rank<=3&&base.length>3?['🥇','🥈','🥉'][r.rank-1]:'';
-      h+='<tr><td><span class="rp-rk" style="--c:'+skPctColor(r.lp)+'">'+(md||r.rank)+'</span></td><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small class="sk-mut">'+esc(r.cls)+'</small></td>'
+      h+='<tr><td><span class="rp-rk" style="--c:'+skPctColor(r.lp)+'">'+(md||r.rank)+'</span></td><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small class="sk-mut">'+esc(r.cls)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td>'
        +'<td><div class="rp-p"><div class="bar sk-pb" style="--c:'+skPctColor(r.lp)+'"><i style="width:'+r.lp+'%"></i></div><b style="color:'+skPctColor(r.lp)+'">%'+r.lp+'</b></div><small class="sk-mut">'+r.lessons_done+'/'+NL+' ders</small></td>'
        +'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d?r.minutes_7d+' dk':'<span style="color:#dc2626">0</span>')+'</td>'
-       +(D0.mk?'<td style="white-space:nowrap">'+mkSum(r.mk)+'</td>':'')+'<td style="color:'+st.c+';font-weight:600;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td><td><a class="pill-btn sk-go" href="#ogrenci-'+r.user_id+'">Karne →</a></td></tr>' });
+       +(D0.mk?'<td style="white-space:nowrap">'+mkSum(r.mk)+'</td>':'')+'<td style="color:'+st.c+';font-weight:600;white-space:nowrap" title="'+(r.last_seen?esc(fmtDate(r.last_seen)):'')+'">'+(r.last_seen?new Date(r.last_seen).toLocaleDateString('tr-TR'):'Hiç girmedi')+'</td></tr>' });
     h+='</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sıra; tamamlanan ders, föy ve doğru alıştırma sayısına göre hesaplanır. Renkler: <span style="color:#dc2626">kırmızı %25 altı</span>, <span style="color:#d97706">turuncu %25–60</span>, <span style="color:#16a34a">yeşil %60 ve üstü</span>.</p>' }
-  view.innerHTML=h;
+  h+='<div class="cls" id="starCard"><p class="sk-mut">Ayın öğrencisi hesaplanıyor…</p></div>';
+  view.innerHTML=h; rpBindTabs(); starCard(D0.cls,RP.c);
   $('#rpF').addEventListener('change',function(){ RP.f=this.value; rpRender() });
   var rc=$('#rpC'); if(rc) rc.addEventListener('change',function(){ RP.c=this.value; rpRender() });
-  $('#rpPr').addEventListener('click',function(){ print() });
-  $('#rpCsv').addEventListener('click',function(){
-    var q=function(v){ v=String(v==null?'':v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v };
-    var lines=[['Sıra','Ad soyad','Kullanıcı adı','Sınıf','Ders','Ders %','Föy','Alıştırma','Son 7 gün (dk)','Sözlü notu','Artı','Eksi','Son görülme'].join(';')];
-    L.forEach(function(r){ lines.push([r.rank,r.full_name||'',r.username,r.cls,r.lessons_done+'/'+NL,r.lp,r.foys_done+'/'+NF,r.practice_ok,r.minutes_7d||0,r.ms==null?'':r.ms,r.mp,r.mn,r.last_seen?fmtDate(r.last_seen):''].map(q).join(';')) });
-    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})); a.download='ptusta-rapor-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },500) });
+  var cn=RP.c==='all'?'Bütün sınıflar':((D0.cls.filter(function(c){return c.id===RP.c})[0]||{}).name||'');
+  expBind('rpEx',function(){ var opt=$('#rpF').selectedOptions[0];
+    return {file:'ptusta-rapor',title:'PT Usta — '+(opt?opt.textContent:'Rapor'),sub:cn+' · '+desc+' · '+new Date().toLocaleDateString('tr-TR'),
+      head:['Sıra','Ad soyad','Sınıf','Ders','Ders %','Föy','Alıştırma','Son 7 gün (dk)'].concat(D0.mk?['Sözlü notu','Artı','Eksi']:[]).concat(['Son görülme']),
+      rows:L.map(function(r){ return [r.rank,r.full_name||r.username,r.cls,r.lessons_done+'/'+NL,'%'+r.lp,r.foys_done+'/'+NF,r.practice_ok,r.minutes_7d||0].concat(D0.mk?[r.ms,r.mp,r.mn]:[]).concat([r.last_seen?fmtDate(r.last_seen):'Hiç girmedi']) })} });
 }
+function rpBindTabs(){ $$('.rp-tabs [data-tab]',view).forEach(function(b){ b.addEventListener('click',function(){ RP.tab=this.dataset.tab; rpRender() }) }) }
+function rpSozluData(D0){ var R=perRange(RP.per||'m'), base=D0.rows.filter(function(r){return RP.c==='all'||r.cid===RP.c});
+  var L=base.map(function(r){ var inP=(r.mk||[]).filter(function(m){ var d=mkDay(m); return d>=R.a&&d<R.b }), c=mkCount(inP);
+    return {r:r,list:inP,p:c.p,n:c.n,net:inP.reduce(function(s,m){return s+mkPts(m)},0),score:mkScore(r.mk)} });
+  L.sort(function(a,b){ return (b.score-a.score)||(b.net-a.net)||String(a.r.full_name||a.r.username).localeCompare(String(b.r.full_name||b.r.username),'tr') });
+  return {R:R,L:L} }
+function rpSozlu(D0){ var X=rpSozluData(D0), R=X.R, L=X.L;
+  var PER=[['w','Bu hafta'],['lw','Geçen hafta'],['m','Bu ay'],['lm','Geçen ay'],['all','Bütün zamanlar']];
+  var h='<div class="rp-f">'+(D0.cls.length>1?'<label>Sınıf<select id="rpC"><option value="all">Bütün sınıflar</option>'+D0.cls.map(function(c){return '<option value="'+c.id+'"'+(RP.c===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select></label>':'')
+    +'<label class="grow">Dönem<select id="rpP">'+PER.map(function(o){return '<option value="'+o[0]+'"'+((RP.per||'m')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label></div>';
+  var avg=L.length?Math.round(L.reduce(function(s,x){return s+x.score},0)/L.length):0, tp=L.reduce(function(s,x){return s+x.p},0), tn=L.reduce(function(s,x){return s+x.n},0);
+  h+='<div class="rp-sum"><div><b>'+L.length+'</b><small>öğrenci</small></div><div><b style="color:'+mkScoreColor(avg)+'">'+avg+'</b><small>ortalama sözlü notu</small></div><div><b style="color:#16a34a">+'+tp+'</b><small>dönemdeki artı</small></div><div><b style="color:#dc2626">−'+tn+'</b><small>dönemdeki eksi</small></div><p>'+esc(R.t)+'</p>'+expBtns('rsEx')+'</div>';
+  if(!L.length) return h+'<p class="sk-mut">Henüz onaylı öğrencin yok.</p>';
+  h+='<div class="sk-tw"><table class="ptab rp-t rs-t"><tr><th>Öğrenci</th><th>Sözlü notu</th><th>Dönemde</th><th>Dönem puanı</th><th>Dönemdeki gerekçeler</th></tr>'
+   +L.map(function(x){ var r=x.r; return '<tr><td><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small class="sk-mut">'+esc(r.cls)+'</small></td>'
+     +'<td><span class="mkscore" style="--c:'+mkScoreColor(x.score)+'">'+x.score+'</span></td><td style="white-space:nowrap"><span class="mkc p">+'+x.p+'</span><span class="mkc n">−'+x.n+'</span></td>'
+     +'<td class="num" style="font-weight:800;color:'+(x.net>0?'#16a34a':x.net<0?'#dc2626':'var(--muted)')+'">'+(x.net>0?'+':'')+x.net+'</td>'
+     +'<td>'+(x.list.length?mkBadges(x.list,14):'<span class="sk-mut" style="font-size:12.5px">bu dönemde kayıt yok</span>')+'</td></tr>' }).join('')+'</table></div>'
+   +'<p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sözlü notu 100’den başlar ve bütün zamanların toplamıdır: artı +10, eksi −10, disiplinsiz hareket −20, teslim edilmeyen ödev −10. “Dönem puanı” yalnız seçilen dönemdeki değişimdir. Word ve PDF çıktısında gerekçeler tarihleriyle yazılır.</p>';
+  return h }
+function rpSozluBind(D0){
+  $('#rpP').addEventListener('change',function(){ RP.per=this.value; rpRender() });
+  var rc=$('#rpC'); if(rc) rc.addEventListener('change',function(){ RP.c=this.value; rpRender() });
+  var cn=RP.c==='all'?'Bütün sınıflar':((D0.cls.filter(function(c){return c.id===RP.c})[0]||{}).name||'');
+  expBind('rsEx',function(){ var X=rpSozluData(D0);
+    return {file:'ptusta-sozlu',title:'PT Usta — Sözlü notları',sub:cn+' · '+X.R.t+' · sözlü notu 100’den başlar: artı +10, eksi −10, disiplinsiz hareket −20',
+      head:['Sıra','Ad soyad','Sınıf','Sözlü notu','Dönemde artı','Dönemde eksi','Dönem puanı','Dönemdeki gerekçeler'],
+      rows:X.L.map(function(x,i){ return [i+1,x.r.full_name||x.r.username,x.r.cls,x.score,x.p,x.n,(x.net>0?'+':'')+x.net,
+        x.list.slice().reverse().map(function(m){ var v=mkPts(m); return new Date(m.created_at).toLocaleDateString('tr-TR')+' '+(v>0?'+':'−')+Math.abs(v)+' '+m.reason }).join('\n')] })} });
+}
+/* ---------- dışa aktarma: CSV, Word (DOCX), PDF ---------- */
+function dlBlob(blob,name){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },800) }
+function csvOut(head,rows,name){ var q=function(v){ v=String(v==null?'':v); return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v };
+  dlBlob(new Blob(['\ufeff'+[head].concat(rows).map(function(r){return r.map(q).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'}),name+'.csv') }
+var CRCT=null;
+function crc32(u){ if(!CRCT){ CRCT=new Uint32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; CRCT[n]=c>>>0 } }
+  var c=0xFFFFFFFF; for(var i=0;i<u.length;i++) c=CRCT[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0 }
+function zipStore(files){ /* files: [[ad, metin]] → sıkıştırmasız ZIP */
+  var enc=new TextEncoder(), parts=[], cen=[], off=0;
+  function u16(v){ return [v&255,(v>>8)&255] } function u32(v){ return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255] }
+  files.forEach(function(f){ var nm=enc.encode(f[0]), d=enc.encode(f[1]), c=crc32(d);
+    var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0));
+    parts.push(new Uint8Array(lh),nm,d);
+    cen.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nm);
+    off+=lh.length+nm.length+d.length });
+  var cs=cen.reduce(function(t,a){return t+a.length},0);
+  return new Blob(parts.concat(cen,[new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0)))]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}) }
+function docxOut(title,sub,head,rows,name){
+  var x=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'') };
+  var F='<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>';
+  var run=function(t,b,sz,col){ return String(t==null?'':t).split('\n').map(function(line,i){ return '<w:r><w:rPr>'+F+(b?'<w:b/>':'')+(col?'<w:color w:val="'+col+'"/>':'')+'<w:sz w:val="'+(sz||20)+'"/></w:rPr>'+(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+x(line)+'</w:t></w:r>' }).join('') };
+  var para=function(t,b,sz,col,after){ return '<w:p><w:pPr><w:spacing w:after="'+(after==null?120:after)+'"/></w:pPr>'+run(t,b,sz,col)+'</w:p>' };
+  var cell=function(t,b,fill){ return '<w:tc><w:tcPr>'+(fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+fill+'"/>':'')+'<w:tcMar><w:top w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/></w:tcMar></w:tcPr><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>'+run(t,b,18)+'</w:p></w:tc>' };
+  var bd=['top','left','bottom','right','insideH','insideV'].map(function(k){ return '<w:'+k+' w:val="single" w:sz="4" w:space="0" w:color="BFC8D2"/>' }).join('');
+  var tbl='<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+bd+'</w:tblBorders></w:tblPr>'
+    +'<w:tr><w:trPr><w:tblHeader/></w:trPr>'+head.map(function(h){return cell(h,1,'E6F2F8')}).join('')+'</w:tr>'
+    +rows.map(function(r,i){ return '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+r.map(function(c){return cell(c,0,i%2?'F6F8FA':'')}).join('')+'</w:tr>' }).join('')+'</w:tbl>';
+  var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +para(title,1,32,'15212C',60)+para(sub,0,20,'5D6D7E',200)+tbl+para('PT Usta · '+new Date().toLocaleString('tr-TR'),0,16,'93A5B7',0)
+    +'<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  dlBlob(zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',doc]]),name+'.docx') }
+function pdfOut(title,sub,head,rows){
+  var old=$('#printArea'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='printArea';
+  d.innerHTML='<h1>'+esc(title)+'</h1><p class="ps">'+esc(sub)+'</p><table><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'
+    +rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c==null?'':c).replace(/\n/g,'<br>')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><p class="pf">PT Usta · '+esc(new Date().toLocaleString('tr-TR'))+'</p>';
+  document.body.appendChild(d); document.body.classList.add('printing'); var pg=document.createElement('style'); pg.id='pgL'; pg.textContent='@page{size:A4 landscape;margin:12mm}'; document.head.appendChild(pg);
+  var done=function(){ document.body.classList.remove('printing'); if(d.parentNode) d.remove(); if(pg.parentNode) pg.remove(); removeEventListener('afterprint',done) };
+  addEventListener('afterprint',done);
+  toast('Yazdırma penceresinde “Hedef: PDF olarak kaydet”i seç');
+  setTimeout(function(){ print(); setTimeout(function(){ if(!matchMedia('print').matches) done() },1500) },300) }
+function expBtns(id){ return '<span class="rp-act" id="'+id+'"><button type="button" class="pill-btn ghost" data-ex="csv">CSV</button><button type="button" class="pill-btn ghost" data-ex="docx">Word</button><button type="button" class="pill-btn ghost" data-ex="pdf">PDF</button></span>' }
+function expBind(id,get){ var el=$('#'+id); if(!el) return; $$('[data-ex]',el).forEach(function(b){ b.addEventListener('click',function(){ var o=get(), k=this.dataset.ex, nm=o.file+'-'+hwToday();
+  if(k==='csv') csvOut(o.head,o.rows,nm); else if(k==='docx') docxOut(o.title,o.sub,o.head,o.rows,nm); else pdfOut(o.title,o.sub,o.head,o.rows) }) }) }
+/* ---------- dönemler ---------- */
+function perRange(k){ var t=hwToday(), d=new Date(t+'T12:00:00'), ymd=function(x){return x.toISOString().slice(0,10)};
+  var wd=(d.getDay()+6)%7, mon=new Date(d); mon.setDate(d.getDate()-wd);
+  if(k==='w'){ var e=new Date(mon); e.setDate(mon.getDate()+7); return {a:ymd(mon),b:ymd(e),t:'Bu hafta ('+mon.toLocaleDateString('tr-TR')+' – '+d.toLocaleDateString('tr-TR')+')'} }
+  if(k==='lw'){ var s=new Date(mon); s.setDate(mon.getDate()-7); var e2=new Date(mon); e2.setDate(mon.getDate()-1); return {a:ymd(s),b:ymd(mon),t:'Geçen hafta ('+s.toLocaleDateString('tr-TR')+' – '+e2.toLocaleDateString('tr-TR')+')'} }
+  var m0=new Date(d.getFullYear(),d.getMonth(),1,12), m1=new Date(d.getFullYear(),d.getMonth()+1,1,12), p0=new Date(d.getFullYear(),d.getMonth()-1,1,12);
+  var ml=function(x){return x.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})};
+  if(k==='m') return {a:ymd(m0),b:ymd(m1),t:'Bu ay ('+ml(m0)+')'};
+  if(k==='lm') return {a:ymd(p0),b:ymd(m0),t:'Geçen ay ('+ml(p0)+')'};
+  return {a:'0000-01-01',b:'9999-12-31',t:'Bütün zamanlar'} }
+function mkDay(m){ try{ return new Date(m.created_at).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}) }catch(e){ return String(m.created_at).slice(0,10) } }
+/* ---------- ayın öğrencisi ---------- */
+function monthFirst(off){ var d=new Date(hwToday()+'T12:00:00'); var x=new Date(d.getFullYear(),d.getMonth()+off,1,12); return x.toISOString().slice(0,10) }
+function monthName(s){ return new Date(s+'T12:00:00').toLocaleDateString('tr-TR',{month:'long',year:'numeric'}) }
+async function starsGet(cid,month){ var r=await ACC.sb.rpc('month_stars',{p_class:cid,p_month:month}); return r.error?null:(r.data||[]) }
+var STAR_K={basari:['Başarı','En yüksek başarı puanı: biten ders ve föyler, alıştırmalar ve o ayki sözlü'],ilerleme:['İlerleme','O ay içinde en çok ilerleyen: biten ders, föy, alıştırma ve kitapta geçen süre']};
+async function starLoad(){ ACC.star=null; var p=ACC.profile; if(!p||p.role!=='student'||!p.class_id||p.approved===false) return;
+  var m=monthFirst(-1), s=await starsGet(p.class_id,m); if(s&&s.length) ACC.star={m:m,k:s.filter(function(r){return r.user_id===ACC.user.id}).map(function(r){return r.kind})}; if(ACC.star&&!ACC.star.k.length) ACC.star=null }
+function starPut(){ if(!ACC.star||view.querySelector('.starb')) return; var sbn=starBanner(), hd=view.querySelector('.lhead,.hero'); if(sbn){ if(hd&&hd.nextSibling) view.insertBefore(sbn,hd.nextSibling); else view.insertBefore(sbn,view.firstChild) } }
+function starBanner(){ var s=ACC.star; if(!s) return null; var d=document.createElement('div'); d.className='starb';
+  d.innerHTML='<span class="cup" aria-hidden="true">🏆</span><div><b>'+esc(monthName(s.m))+' ayının öğrencisisin!</b><small>Sınıfında '+s.k.map(function(k){return '<i>'+STAR_K[k][0].toLowerCase()+'</i>'}).join(' ve ')+' dalında birinci oldun. Bu ay boyunca rozet senin. Tebrikler!</small></div>';
+  return d }
+async function starCard(cls,cid){ /* öğretmen: rapor sayfasındaki kart */
+  var el=$('#starCard'); if(!el) return; var ids=cid==='all'?cls.map(function(c){return c.id}):[cid], last=monthFirst(-1), now=monthFirst(0), rows=[];
+  for(var i=0;i<ids.length;i++){ var c=cls.filter(function(x){return x.id===ids[i]})[0]; var a=await starsGet(ids[i],last); if(a===null){ el.remove(); return } var b=await starsGet(ids[i],now)||[]; rows.push({c:c,a:a,b:b}) }
+  var one=function(l,k){ var r=(l||[]).filter(function(x){return x.kind===k})[0]; return r?'<a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a> <small class="sk-mut">'+r.score+' puan</small>':'<span class="sk-mut">—</span>' };
+  el.innerHTML='<h3>🏆 Ayın öğrencisi</h3><p class="sk-mut" style="margin:0 0 8px;font-size:13px">Sistem her ay kendiliğinden seçer. <b>'+esc(monthName(last))+'</b> kazananlarının ekranında bu ay boyunca “ayın öğrencisi” rozeti görünür. <b>Başarı</b>: biten ders ve föyler, alıştırmalar ve o ayki sözlü. <b>İlerleme</b>: o ay içinde en çok ilerleyen.</p>'
+    +'<div class="sk-tw"><table class="ptab"><tr><th>Sınıf</th><th>'+esc(monthName(last))+' · başarı</th><th>'+esc(monthName(last))+' · ilerleme</th><th>Bu ay şu an önde</th></tr>'
+    +rows.map(function(r){ return '<tr><td><b>'+esc(r.c.name)+'</b></td><td>'+one(r.a,'basari')+'</td><td>'+one(r.a,'ilerleme')+'</td><td><small>başarı:</small> '+one(r.b,'basari')+'<br><small>ilerleme:</small> '+one(r.b,'ilerleme')+'</td></tr>' }).join('')+'</table></div>' }
+/* ---------- süper adminden yardım iste ---------- */
+var SUPST={open:['Bekliyor','wa'],answered:['Cevaplandı','ok'],closed:['Kapandı','mu']};
+function supErr(e){ var s=(e&&(e.message||''))+' '+(e&&e.code||''); return /support_requests|42P01|PGRST205/.test(s)?'Yardım istekleri için veritabanı güncellemesi gerekli (migrations/2026-12-18c-destek-ve-ayin-ogrencisi.sql)':errTr(e) }
+async function supportPage(){
+  lvColor(null); var p=ACC.profile, adm=p&&p.role==='admin'; crumb([['Ana sayfa','#ana-sayfa'],[adm?'Yardım istekleri':'Yardım iste']]); view.className='view';
+  var T=adm?'Yardım istekleri':'Süper adminden yardım iste';
+  if(!ACC.user||!p||['teacher','admin','pending'].indexOf(p.role)<0){ view.innerHTML='<header class="lhead"><h1>'+T+'</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; return }
+  view.innerHTML='<header class="lhead"><h1>'+T+'</h1></header><p class="sk-mut">Yükleniyor…</p>';
+  var R=await ACC.sb.from('support_requests').select('*').order('created_at',{ascending:false});
+  if(R.error){ view.innerHTML='<header class="lhead"><h1>'+T+'</h1></header><p class="err">'+esc(supErr(R.error))+'</p>'; return }
+  var rs=R.data||[], who={};
+  if(adm&&rs.length){ var P=await ACC.sb.from('profiles').select('id,full_name,username').in('id',rs.map(function(r){return r.teacher_id})); (P.data||[]).forEach(function(x){who[x.id]=x}) }
+  var h='<header class="lhead"><h1>'+T+'</h1></header>';
+  if(!adm) h+='<form class="cls" id="supF"><h3>Yeni istek</h3><p class="sk-mut" style="margin:0 0 8px;font-size:13.5px">Hata, öneri, hesap sorunu ya da yeni özellik isteğini yaz; süper admin buradan cevaplar. Cevap gelince bu sayfada görünür.</p>'
+    +'<label style="display:block">Konu<select id="supK" style="display:block;width:100%;margin-top:5px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"><option>Hata bildirimi</option><option>Hesap / öğrenci sorunu</option><option>Öneri / yeni özellik</option><option>İçerik düzeltmesi</option><option>Diğer</option></select></label>'
+    +'<label style="display:block;margin-top:8px">Başlık<input id="supS" maxlength="100" placeholder="Kısaca ne oldu?" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></label>'
+    +'<label style="display:block;margin-top:8px">Ayrıntı<textarea id="supB" rows="5" maxlength="4000" placeholder="Hangi sayfada, ne yaptın, ne oldu? Öğrenci adı ya da sınıf varsa yaz." style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></textarea></label>'
+    +'<div class="err" id="supE"></div><div class="pbtns"><button class="pri" type="submit">Süper admine gönder</button></div></form>';
+  var op=rs.filter(function(r){return r.status==='open'}).length;
+  h+='<h2 class="hwh">'+(adm?'Gelen istekler':'İsteklerim')+' <small class="sk-mut">'+rs.length+(op?' · '+op+' bekliyor':'')+'</small></h2>';
+  if(!rs.length) h+='<p class="sk-mut">'+(adm?'Henüz istek yok.':'Henüz istek göndermedin.')+'</p>';
+  rs.forEach(function(r){ var s=SUPST[r.status]||SUPST.open, w=who[r.teacher_id];
+    h+='<article class="cls sup"><div class="hwt"><b>'+esc(r.subject)+'</b><small>'+(adm?esc(w?(w.full_name||w.username):'Öğretmen')+' · ':'')+fmtDate(r.created_at)+'</small></div><span class="hwc '+s[1]+'">'+s[0]+'</span>'
+      +'<div class="hwbody" style="white-space:pre-wrap">'+esc(r.body)+'</div>'
+      +(r.reply?'<div class="supr"><b>Süper admin cevabı</b>'+(r.replied_at?' <small class="sk-mut">'+fmtDate(r.replied_at)+'</small>':'')+'<div style="white-space:pre-wrap;margin-top:4px">'+esc(r.reply)+'</div></div>':'')
+      +(adm?'<div class="supa" data-id="'+r.id+'"><textarea rows="3" maxlength="4000" placeholder="Cevabını yaz">'+esc(r.reply||'')+'</textarea><div class="pbtns"><button class="pri" type="button" data-a="answered">Cevapla</button><button type="button" data-a="closed">Kapat</button>'+(r.status!=='open'?'<button type="button" data-a="open">Yeniden aç</button>':'')+'<button type="button" data-a="del">Sil</button></div></div>':'')
+      +'</article>' });
+  view.innerHTML=h;
+  var f=$('#supF'); if(f) f.addEventListener('submit',async function(e){ e.preventDefault(); var s=$('#supS').value.trim(), b=$('#supB').value.trim(), E=$('#supE'); E.textContent='';
+    if(s.length<2){ E.textContent='Başlık yaz'; return } if(b.length<5){ E.textContent='Ayrıntıyı biraz aç'; return }
+    var bt=$('button.pri',f); bt.disabled=true;
+    var x=await ACC.sb.from('support_requests').insert({subject:'['+$('#supK').value+'] '+s,body:b}); bt.disabled=false;
+    if(x.error){ E.textContent=supErr(x.error); return } toast('İsteğin süper admine gönderildi'); supportPage() });
+  $$('.supa [data-a]',view).forEach(function(b){ b.addEventListener('click',async function(){ var box=this.closest('.supa'), id=+box.dataset.id, a=this.dataset.a, x;
+    if(a==='del'){ if(!confirm('Bu istek silinsin mi?')) return; x=await ACC.sb.from('support_requests').delete().eq('id',id) }
+    else { var rp=$('textarea',box).value.trim(); if(a==='answered'&&rp.length<2){ toast('Önce cevabı yaz'); return }
+      var u={status:a}; if(a==='answered'){ u.reply=rp; u.replied_at=new Date().toISOString() } x=await ACC.sb.from('support_requests').update(u).eq('id',id) }
+    if(x.error){ toast(supErr(x.error)); return } toast(a==='answered'?'Cevap gönderildi':a==='closed'?'İstek kapatıldı':a==='del'?'İstek silindi':'İstek yeniden açıldı'); supCount(); supportPage() }) });
+}
+async function supCount(){ ACC.sup=0; if(!ACC.profile||ACC.profile.role!=='admin') return; var r=await ACC.sb.from('support_requests').select('id').eq('status','open'); if(!r.error) ACC.sup=(r.data||[]).length; renderAcc() }
 /* ---------- ödevler ---------- */
 var HWA=null;
 function hwArch(){ if(!HWA){ try{ HWA=JSON.parse(document.getElementById('hwarsiv').textContent) }catch(e){ HWA={} } } return HWA }
@@ -1537,7 +1715,7 @@ async function hwVirtual(ids,clsOf){
 /* ---------- öğretmen: ödev ver ve teslimleri işaretle ---------- */
 var HWT={cls:null,les:null,pick:null};
 async function hwTeacherPage(pre){
-  lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım','#sinifim'],['Ödevler']]); view.className='view';
+  lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım','#sinifim'],['Ödevler']]); view.className='view wide';
   var p=ACC.profile;
   if(!ACC.user||!p||(p.role!=='teacher'&&p.role!=='admin')){ view.innerHTML='<header class="lhead"><h1>Ödevler</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; return }
   if(pre){ HWT.les=pre; HWT.pick=null }
@@ -1630,7 +1808,7 @@ async function hwStudentPage(){
   if(!hs.length) h+='<p class="sk-mut">Öğretmenin henüz ödev vermedi.</p>';
   if(open.length) h+='<h2 class="hwh">Bekleyen ödevler</h2>'+open.map(card).join('');
   if(rest.length) h+='<h2 class="hwh">Geçmiş ödevler</h2>'+rest.map(card).join('');
-  view.innerHTML=h;
+  view.innerHTML=h; starPut();
 }
 /* ---------- admin: yönetim ---------- */
 async function adminPage(){
@@ -1645,6 +1823,7 @@ async function adminPage(){
   var AC=await ACC.sb.from('activity').select('user_id,secs').gt('day',d7); if(!AC.error) (AC.data||[]).forEach(function(a){mins[a.user_id]=(mins[a.user_id]||0)+a.secs});
   var n=function(r){return ps.filter(function(p){return p.role===r||(r==='teacher'&&p.role==='admin')}).length};
   var h='<header class="lhead"><h1>Yönetim</h1></header>';
+  if(ACC.sup) h+='<div class="cls" style="border-left:6px solid #d97706"><h3 style="margin:0">'+ACC.sup+' yardım isteği cevap bekliyor</h3><p style="margin:6px 0 0"><a class="pill-btn" href="#destek">İsteklere git →</a></p></div>';
   h+='<div class="stat"><div><b>'+n('student')+'</b><small>öğrenci</small></div><div><b>'+n('teacher')+'</b><small>öğretmen</small></div><div><b>'+cs.length+'</b><small>sınıf</small></div><div><b>'+ps.filter(function(p){return p.last_seen&&Date.now()-new Date(p.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
   var pend=ps.filter(function(p){return p.role==='pending'});
   if(pend.length) h+='<div class="cls"><h3>Onay bekleyen öğretmenler</h3>'+(pend.length?'<table class="ptab">'+pend.map(function(p){return '<tr><td>'+esc(p.full_name||p.username)+'<br><small style="color:var(--muted)">@'+esc(p.username)+' · '+fmtDate(p.created_at)+'</small></td><td style="text-align:right"><button class="pill-btn" type="button" data-role="teacher" data-id="'+p.id+'" style="padding:6px 14px;font-size:13px">Onayla</button> <button class="pill-btn ghost" type="button" data-role="student" data-id="'+p.id+'" style="padding:6px 14px;font-size:13px">Reddet</button></td></tr>'}).join('')+'</table>':'<p style="color:var(--muted)">Bekleyen yok.</p>')+'</div>';
@@ -1737,6 +1916,7 @@ function route(){
   else if(h==='odevler'){hwTeacherPage(); nav.nav='sinifim'}
   else if((m=/^odev-ver-(\d)-(\d)$/.exec(h))){hwTeacherPage(m[1]+'.'+m[2]); nav.nav='sinifim'}
   else if(h==='odevlerim'){hwStudentPage(); nav.nav='hesap'}
+  else if(h==='destek'){supportPage(); nav.nav='sinifim'}
   else if((m=/^ogrenci-([0-9a-f-]{36})$/.exec(h))){studentPage(m[1]); nav.nav='sinifim'}
   else if((m=/^sinif-([0-9a-f-]{36})$/.exec(h))){classPage(m[1]); nav.nav='sinifim'}
   else if(h==='cikis'){location.hash='ana-sayfa'; return}
@@ -1746,6 +1926,7 @@ function route(){
   markNav(nav);
   var t=routeTitle(h); document.title=(t?t+' — ':'')+'PT Usta';
   addNotes(h); addOdev(h); if(ACCOUNTS) trkRoute(h);
+  if(h==='ana-sayfa'||h==='hesap') starPut();
   var cp=document.createElement('p'); cp.className='copyr'; cp.textContent='© 2026 Atakan Üçler · Tüm hakları saklıdır.'; view.appendChild(cp);
   window.scrollTo(0,0); view.focus({preventScroll:true});
 }
