@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BIobO5xc/dCWFHIMp0zUWF2OcupB3/Ab7/0Skg2CwdY=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gjf8KfHbBoCSgl/ZoQ5qcke4lRZj+NIIJ2agYIoNLbo=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -619,7 +619,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 42</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 43</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1326,6 +1326,7 @@ function accPage(){
     await accLoad(); toast(accActive()?'Hoş geldin':'Hesabın henüz onaylanmadı'); go(accHome()) }));
   var fup=$('#fUp'); if(fup) fup.addEventListener('submit',busyForm(fup,'Kaydediliyor…',async function(e){e.preventDefault(); var n=$('#uName').value.trim(), u=$('#uUser').value.trim().toLowerCase(), pw=$('#uPass').value, code=$('#uCode').value.trim().toUpperCase(); var E=$('#uErr'); E.textContent='';
     if(n.length<3){E.textContent='Ad soyad yaz'; return} if(!vUser(u)){E.textContent='Kullanıcı adı 3–20 karakter; yalnızca a-z, 0-9, nokta ve alt çizgi'; return} if(pw.length<6){E.textContent='Şifre en az 6 karakter'; return} if(!code){E.textContent='Katılım kodu gerekli'; return}
+    var cc=await ACC.sb.rpc('class_code_ok',{p_code:code,p_app:APP}); if(!cc.error&&cc.data===false){E.textContent='Bu katılım kodu bulunamadı. Kodu öğretmeninden kontrol et (0 ile O, 1 ile I karışabilir).'; return}   // göç 12 yoksa eski davranış
     var f=await ACC.sb.rpc('username_free',APP==='py'?{u:u,p_app:'py'}:{u:u}); if(f.error){E.textContent=errTr(f.error); return} if(f.data===false){E.textContent='Bu kullanıcı adı alınmış; başka bir tane dene'; return}
     var r=await ACC.sb.auth.signUp({email:studentEmail(u),password:pw,options:{data:{username:u,full_name:n,join_code:code}}}); if(r.error){E.textContent=errTr(r.error); return}
     if(!r.data.session){E.textContent='Kayıt oluştu ama oturum açılmadı: Supabase’de “Confirm email” kapatılmalı'; return}
