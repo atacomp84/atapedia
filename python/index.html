@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zVRGFJzs3I8bcbG4FhoJ11gpYeJLy5s0NUsahtMsT4Y=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sXk1dkYArFHcJYKv+MrnKsQHyTvLx1eB/oA6cCHqYM8=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -523,10 +523,11 @@ details.card>div{padding:0 16px 8px}
   .view{padding:18px 16px 130px}
   .top{padding:0 8px;height:54px}
   .tabs{top:calc(env(safe-area-inset-top,0px) + 54px)}
-  .bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
   .bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--muted);border-radius:10px}
   .bottom a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .bottom a[aria-current="page"]{color:var(--ink)}
+  .bottom a{position:relative}.bottom .bn{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#dc2626;color:#fff;font-size:10px;line-height:16px;text-align:center;box-sizing:border-box}
   .rack{padding:12px 10px 8px;border-radius:14px}
   .rack-row{grid-template-columns:1fr;gap:8px}
   .port{width:44px;height:38px}
@@ -588,6 +589,24 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 .cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
 .spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
 .tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
+.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.books .bl-s{display:none}
+@media (max-width:520px){.books{padding:6px 10px;font-size:13px}.books .bl-l{display:none}.books .bl-s{display:inline}}
+@media (max-width:340px){.books .bl-s{display:none}.books{padding:6px 8px}}
+/* telefonda tablolar kart olur: her satır bir kart, her değerin üstünde sütun adı (etiketleri cardTables() başlık satırından koyar) */
+@media (max-width:640px){
+ .ptab.cardt,.ptab.cardt>tbody{display:block;width:100%}
+ .ptab.cardt tr.thr{display:none}
+ .ptab.cardt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+ .ptab.cardt td{display:block;border:0;padding:0;min-width:0;text-align:left!important;white-space:normal!important}
+ .ptab.cardt td:first-child,.ptab.cardt td.wide{grid-column:1/-1}
+ .ptab.cardt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+ .ptab.cardt td:empty{display:none}
+ .ptab.cardt .pill-btn{white-space:normal}
+ .ptab.cardt select{max-width:100%}
+ .rp-t:not(.rs-t).cardt tr:not(.thr){display:flex;flex-wrap:wrap;align-items:flex-start}.rp-t:not(.rs-t).cardt td{width:calc(50% - 7px)}.rp-t:not(.rs-t).cardt td:first-child{width:34px}.rp-t:not(.rs-t).cardt td:nth-child(2){width:calc(100% - 48px)}.rp-t:not(.rs-t).cardt td:nth-child(2)::before{display:none}
+ .sk-tw{overflow:visible}
+ .stat{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.stat div{padding:10px 11px}.stat b{font-size:21px}.stat small{font-size:12px;line-height:1.3;display:block}
+}
 </style>
 <style>/*py*/.fgp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin:10px 0 16px}.fgp>div>.fig,.fgp>div>.cli,.fgp>.fgw{margin:0}.fgp>div>.fig{margin-bottom:6px}.fgw{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0 16px;overflow:hidden}.fgh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line)}.fgh b{font-size:11px;letter-spacing:.08em;color:#7a52c7}.fgh span{font-weight:700;font-size:14px}.fgh small{margin-left:auto;color:var(--muted);font:12px var(--mono)}.fgs{background:#fff;padding:8px;text-align:center}.fgs svg{display:inline-block}.fgc{margin:0;padding:8px 12px;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}.fgd>div .fgw{margin:12px 0}.pq{min-width:0;overflow-wrap:anywhere}.pq .cli{max-width:100%}.pq .cli pre,.cli.py pre,.cli.alg pre{overflow-x:auto}.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
 .pyo{margin:-6px 0 14px;border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel);padding:8px 12px}.pyo b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pyo pre{margin:4px 0 0;white-space:pre-wrap;font-size:13px}.pyo.err pre{color:var(--warn-i)}
@@ -601,11 +620,12 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 7</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 8</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="crumb" id="crumb"></div>
+      <a class="pill-btn ghost books" id="booksLink" href="https://atapedia.com/#kitaplar" aria-label="Dijital kitaplar" title="atapedia.com’daki bütün dijital kitaplar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg><span class="bl-l">Dijital kitaplar</span><span class="bl-s">Kitaplar</span></a>
       <button class="pill-btn ghost install" id="installBtn">Uygulamayı yükle</button>
       <button class="ib" id="shareBtn" aria-label="Bağlantıyı kopyala"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
       <button class="ib" id="themeBtn" aria-label="Açık veya koyu görünüm"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -618,6 +638,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
   <a href="#dersler" data-r="dersler"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h.01"/></svg>Dersler</a>
   <a href="#foyler" data-r="foyler"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Föyler</a>
   <a href="#ara" data-r="ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ara</a>
+  <a href="#hesap" data-r="acc" id="bAcc" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="bAccL">Giriş</span></a>
 </nav>
 <div class="zoom" id="zoom" role="dialog" aria-label="Büyütülmüş şekil"><button class="x" aria-label="Kapat">×</button><div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -659,6 +680,7 @@ function buildNav(){
 function openLevel(g){$$('.lvg').forEach(function(x){var on=x===g; x.classList.toggle('open',on); $('.lvh',x).setAttribute('aria-expanded',on?'true':'false')}); if(g){var top=g.offsetTop-90, s=$('#side'); if(s.scrollTo&&(s.scrollTop>top||s.scrollTop+s.clientHeight<top+60)) s.scrollTo({top:Math.max(0,top),behavior:'smooth'})}}
 function markNav(route){
   $$('#navx a,.bottom a').forEach(function(a){a.removeAttribute('aria-current'); if(a.getAttribute('data-r')===route.nav) a.setAttribute('aria-current','page')});
+  var ba=$('#bAcc'); if(ba&&/^#(hesap|sinifim|sinif-|ogrenci-|odevler|odev-ver|odevlerim|rapor|destek|yonetim)/.test(location.hash)) ba.setAttribute('aria-current','page');
   $$('#lvnav a').forEach(function(a){a.removeAttribute('aria-current')});
   if(route.num){var a=$('#lvnav a[data-num="'+route.num+'"]'); if(a){a.setAttribute('aria-current','page'); var g=a.closest('.lvg'); if(g&&!g.classList.contains('open')) openLevel(g)}}
   if(route.exam){var e=$('#lvnav a[data-exam="'+route.exam+'"]'); if(e){e.setAttribute('aria-current','page'); var g2=e.closest('.lvg'); if(!g2.classList.contains('open')) openLevel(g2)}}
@@ -1130,6 +1152,11 @@ async function accInit(){
 function resetLocal(){ ST={done:{},foy:{},ans:{},pr:{},notes:{},last:'',owner:''}; _rawSave(); PROG.synced={}; IDX=null; buildNav() }
 var _accLP=null,_accLU;
 /* form gönderilirken düğme kilitlenir ve bekleme yazısı çıkar (iki kez basılmasın, “bir şey oluyor mu?” denmesin) */
+function cardTables(root){ $$('table.ptab:not(.hwst):not(.cardt)',root||document).forEach(function(t){ var rows=t.rows; if(!rows.length) return; var hd=null;
+  for(var i=0;i<rows.length;i++){ var r=rows[i]; if(r.querySelector('th')&&!r.querySelector('td')){ hd=[].map.call(r.cells,function(c){return c.textContent.trim()}); r.classList.add('thr'); continue }
+    if(hd) [].forEach.call(r.cells,function(c,j){ if(hd[j]&&!c.hasAttribute('data-l')) c.setAttribute('data-l',hd[j]) }); if(r.cells.length===1) r.cells[0].classList.add('wide') }
+  t.classList.add('cardt') }) }
+(function(){ var v=document.getElementById('view'); if(!v||!window.MutationObserver) return; var q=0; new MutationObserver(function(){ if(q) return; q=requestAnimationFrame(function(){ q=0; cardTables(v) }) }).observe(v,{childList:true,subtree:true}) })();
 function busyForm(form,label,fn){ return async function(e){ e.preventDefault(); var b=form.querySelector('button[type=submit]'); if(b&&b.disabled) return; var old=b?b.innerHTML:'';
   if(b){ b.disabled=true; b.setAttribute('aria-busy','true'); b.innerHTML='<span class="spin" aria-hidden="true"></span>'+label }
   try{ return await fn.call(this,e) } finally{ if(b){ b.disabled=false; b.removeAttribute('aria-busy'); b.innerHTML=old } } } }
@@ -1194,7 +1221,12 @@ function gatePage(){
   if(!ACC.ready){ view.innerHTML='<header class="lhead"><h1>Python Usta</h1></header><p style="color:var(--muted)">Bağlanıyor…</p>'; view.className='view'; return }
   accPage();
 }
+function bottomAcc(){ var a=$('#bAcc'); if(!a) return; if(!ACCOUNTS){ a.style.display='none'; return } a.style.display='';
+  var p=ACC.user&&ACC.profile, r=p?p.role:'', h='#hesap', l=ACC.user?'Hesabım':'Giriş', n=0;
+  if(r==='teacher'){ h='#sinifim'; l='Sınıflarım'; n=ACC.pend||0 } else if(r==='admin'){ h='#yonetim'; l='Yönetim'; n=ACC.sup||0 }
+  a.setAttribute('href',h); $('#bAccL').textContent=l; var b=$('.bn',a); if(n){ if(!b){ b=document.createElement('b'); b.className='bn'; a.appendChild(b) } b.textContent=n } else if(b) b.remove() }
 function renderAcc(){
+  bottomAcc();
   var box=$('#accBox'); if(!box) return;
   if(!ACCOUNTS){ box.style.display='none'; return }
   var p=ACC.profile;
