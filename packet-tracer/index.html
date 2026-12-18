@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AxzE3ILmQybDs6MzZ1M3GtvdyhnEXDHr4cVs0bVUoEk=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M/GKyA0W5xiciLu64xm1Tu83f2lJ1omECcM287Lo7lo=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -397,9 +397,49 @@ details.card>div{padding:0 16px 8px}
 .sk-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
 .ptab .bar.sk-pb i{background:var(--c)}
 .sk-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sk-tw .ptab td:first-child,.rp-t td:nth-child(2){white-space:nowrap}
+.ptab a.sk-kl{font-size:12px;font-weight:700;color:var(--lv);margin-left:4px;text-decoration:none;white-space:nowrap}.sk-tw .ptab td.num{white-space:nowrap}
 .sk-go{padding:5px 12px!important;font-size:12.5px!important}
 @media (max-width:640px){.sk-kpi{grid-template-columns:1fr 1fr}.sk-ring{grid-column:1/3}.sk-l>summary{grid-template-columns:28px minmax(0,1fr) 46px}.sk-lb{grid-column:2/4;grid-row:2}.sk-chart{height:120px;gap:3px}.sk-tr{grid-template-columns:minmax(0,1fr) 64px}.sk-tb{grid-column:1/3;grid-row:2}.sk-col .v{font-size:9.5px}}
 /*-sk*/
+/*mk*/
+.mks{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;vertical-align:middle}
+.mk{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:900 15px/1 var(--sat);color:#fff;cursor:help;flex:none}
+.mk.p{background:#16a34a}.mk.n{background:#dc2626}
+.mk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#mktip{position:fixed;z-index:80;display:none;max-width:250px;padding:8px 11px;border-radius:9px;background:#15212c;color:#e9f0f6;font:500 13px/1.45 var(--sat);box-shadow:0 10px 26px rgba(0,0,0,.28);border-left:4px solid #16a34a;pointer-events:none}
+#mktip.n{border-left-color:#dc2626}#mktip b{display:block;font-size:12px;color:#9fb2c4;margin-bottom:2px}
+.mkc{display:inline-block;min-width:30px;text-align:center;padding:2px 8px;border-radius:999px;font:800 13px var(--mono);margin-right:4px}
+.mkc.p{background:color-mix(in srgb,#16a34a 15%,transparent);color:#16a34a}.mkc.n{background:color-mix(in srgb,#dc2626 15%,transparent);color:#dc2626}
+.mkb{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font:900 17px/1 var(--sat);cursor:pointer;border:1.5px solid}
+.mkb.p{color:#16a34a;border-color:#16a34a}.mkb.n{color:#dc2626;border-color:#dc2626}
+.mkb.p:hover{background:#16a34a;color:#fff}.mkb.n:hover{background:#dc2626;color:#fff}
+.mkb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mkcell{display:flex;align-items:center;gap:6px;min-width:150px}.mkcell .mks{flex:1;min-width:0}
+.mkq{display:flex;flex-wrap:wrap;gap:6px}.mkq button{all:unset;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--lv-soft);color:var(--ink2);border:1px solid var(--line)}
+.mkq button:hover{border-color:var(--ink2)}
+.mkpop h3{display:flex;align-items:center;gap:8px}
+.mklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.mklist li{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mklist li span.t{flex:1}.mklist small{color:var(--muted);white-space:nowrap}
+.rp-cls,.rp-g>div{display:flex;flex-wrap:wrap;gap:6px}
+.rp-cls{margin:0 0 12px}
+.rp-cls button,.rp-g button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--panel);border:1.5px solid var(--line2);color:var(--ink2)}
+.rp-cls button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.rp-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rp-g small{display:block;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.rp-g button{--c:#0a7eae;padding:6px 12px;font-size:13.5px;border-color:color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.rp-g button:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.rp-g button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.rp-top,.rp-ge75,.rp-wtop,.rp-mkp{--c:#16a34a!important}.rp-bot,.rp-lt25,.rp-away,.rp-mkn{--c:#dc2626!important}.rp-lt50,.rp-w0{--c:#d97706!important}.rp-lt75{--c:#ca8a04!important}.rp-never{--c:#64748b!important}.rp-all{--c:#334e8c!important}
+.rp-sum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 4px}
+.rp-sum>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.rp-sum b{font-size:22px;display:block;line-height:1.1}.rp-sum small{color:var(--muted);font-size:12.5px}
+.rp-sum p{flex:1;min-width:200px;margin:0;color:var(--ink2);font-weight:600}
+.rp-act{display:flex;gap:6px}.rp-act .pill-btn{padding:6px 14px;font-size:13px}
+.rp-rk{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;font:800 14px var(--mono);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.rp-p{display:flex;align-items:center;gap:8px}.rp-p .bar{flex:1}.rp-p b{font:800 13px var(--mono);min-width:38px}
+.rp-empty{text-align:center;padding:22px}
+@media print{.rp-f,.rp-cls,.rp-act,.sk-go{display:none!important}.sk-tw{overflow:visible}}
+/*-mk*/
 .lgrid span{display:block;text-align:center;padding:6px 2px;border-radius:8px;font:700 12px/1.2 var(--jb);background:var(--line);color:var(--muted)}
 .lgrid span.on{background:var(--lv);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
@@ -488,7 +528,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 29</span></p></aside>
+  <label class="tmode"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 30</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1024,7 +1064,7 @@ async function accLoad(){
   } else { PROG.on=false }
   ACC.ready=true; renderAcc(); $$('.tmode').forEach(function(e){e.style.display=ACCOUNTS?'none':''}); $$('.tmode input').forEach(function(i){i.checked=teacherOn()});
   var nowUid=ACC.user?ACC.user.id:null; var hh=(location.hash||'').replace(/^#/,'');
-  if(!ACC._routed||prevUid!==nowUid||/^(hesap|sinifim|yonetim|ogrenci-|sinif-)/.test(hh)){ ACC._routed=true; route() }
+  if(!ACC._routed||prevUid!==nowUid||/^(hesap|sinifim|yonetim|rapor|ogrenci-|sinif-)/.test(hh)){ ACC._routed=true; route() }
   guestArm();
 }
 /* ---------- misafir uyarısı: giriş yapmayan (ya da onayı bekleyen) okur arada uyarılır ---------- */
@@ -1066,7 +1106,7 @@ function renderAcc(){
   if(!ACC.user){ box.innerHTML='<b>Hesap</b><small>Giriş yaparsan ilerlemen her cihazda seninle gelir.</small><div class="al"><a class="pri" href="#hesap">Giriş yap / Kayıt ol</a></div>'; return }
   var name=p?(p.full_name||p.username):(ACC.user.email||'');
   var links='<a href="#hesap">Hesabım</a>';
-  if(p&&(p.role==='teacher'||p.role==='admin')) links+='<a href="#sinifim">Sınıflarım</a>';
+  if(p&&(p.role==='teacher'||p.role==='admin')) links+='<a href="#sinifim">Sınıflarım</a><a href="#rapor">Raporlar</a>';
   if(p&&p.role==='admin') links+='<a href="#yonetim">Yönetim</a>';
   links+='<a href="#cikis" id="accOut">Çıkış</a>';
   box.innerHTML='<b>'+esc(name)+'</b><small>'+esc(p?roleName(p.role,p):'')+(ACC.cls?' · '+esc(ACC.cls.name):'')+'</small><div class="al">'+links+'</div>';
@@ -1085,10 +1125,11 @@ function accPage(){
     if(p&&p.role==='pending') h+='<div class="cls"><h3>Öğretmen hesabınız onay bekliyor</h3><p>Kaydın alındı. Süper admin hesabını onayladığında “Sınıflarım” sayfası açılır ve sınıf oluşturabilirsin. Bu sırada kitabı okuyabilirsin.</p><div class="pbtns"><button class="pri" type="button" id="aChk">Onay durumunu kontrol et</button></div></div>';
     if(p&&p.role==='student'&&p.approved===false) h+=ACC.cls?'<div class="cls"><h3>Kaydın öğretmeninin onayını bekliyor</h3><p><b>'+esc(ACC.cls.name)+'</b> sınıfının öğretmeni kaydını onayladığında çalışmaların öğretmenine görünür. Öğretmenine kaydolduğunu haber ver; bu sırada kitabı okuyabilirsin.</p><div class="pbtns"><button class="pri" type="button" id="aChk">Onay durumunu kontrol et</button></div></div>':'<div class="cls"><h3>Bir sınıfa katılman gerekiyor</h3><p>Hesabın bir sınıfa bağlı değil. Öğretmeninden aldığın katılım kodunu aşağıya yaz; öğretmenin onaylayınca çalışmaların ona görünür.</p></div>';
     h+='<p style="margin:4px 0 14px"><a class="pill-btn" href="#'+(p&&accActive()&&p.role!=='student'?accHome():'ana-sayfa')+'">'+(p&&accActive()&&p.role==='admin'?'Yönetim sayfası':p&&accActive()&&p.role==='teacher'?'Sınıflarım':'Kitaba dön')+'</a></p>';
+    if(p&&p.role==='student'&&p.approved!==false&&ACC.cls) h+=mkStudentCard();
     if(p&&p.role==='student') h+='<form id="fJoin"><label>'+(ACC.cls?'Başka bir sınıfa geç (yeni öğretmenin onaylayana kadar takip edilmezsin)':'Sınıfa katıl')+' — katılım kodu<input id="jCode" placeholder="ABC123" autocapitalize="characters" maxlength="8"></label><div class="err" id="jErr"></div><div class="pbtns"><button class="pri" type="submit">Katıl</button></div></form>';
     h+='<form id="fName" style="margin-top:18px"><label>Ad soyad<input id="nName" value="'+esc(p?p.full_name:'')+'" maxlength="60"></label><div class="pbtns"><button type="submit">Adımı güncelle</button></div></form>';
     h+='<p class="hint" style="margin-top:16px">İlerlemen: '+Object.keys(ST.done).length+' ders, '+Object.keys(ST.foy).length+' föy tamamlandı · '+(PROG.on?'bulutla eşitleniyor':'yalnızca bu cihazda')+'</p></div>';
-    view.innerHTML=h; view.className='view';
+    view.innerHTML=h; view.className='view'; mkStudentFill();
     var fj=$('#fJoin'); if(fj) fj.addEventListener('submit',async function(e){e.preventDefault(); var code=$('#jCode').value.trim().toUpperCase(); if(!code) return; var r=await ACC.sb.rpc('join_class',{code:code}); if(r.error){$('#jErr').textContent=errTr(r.error); return} await accLoad(); toast(accActive()?r.data+' sınıfına katıldın':r.data+' sınıfına başvurdun; öğretmenin onaylayınca takip başlar'); go('hesap')});
     var ck=$('#aChk'); if(ck) ck.addEventListener('click',async function(){ await accLoad(); if(accActive()){ toast('Onaylandı, hoş geldin'); go(accHome()) } else { toast('Henüz onaylanmadı'); accPage() } });
     $('#fName').addEventListener('submit',async function(e){e.preventDefault(); var n=$('#nName').value.trim(); var r=await ACC.sb.from('profiles').update({full_name:n}).eq('id',ACC.user.id); if(r.error) toast(errTr(r.error)); else {toast('Ad güncellendi'); await accLoad(); accPage()}});
@@ -1153,7 +1194,7 @@ async function progressStart(){
   if(r.error){ PROG.on=false; return }
   PROG.synced={}; var changed=progApply(r.data||[]);
   PROG.on=true;
-  if(changed){ _rawSave(); buildNav(); var h=(location.hash||'').replace(/^#/,''); if(!/^(hesap|sinifim|yonetim)/.test(h)) route() }
+  if(changed){ _rawSave(); buildNav(); var h=(location.hash||'').replace(/^#/,''); if(!/^(hesap|sinifim|yonetim|rapor)/.test(h)) route() }
   progressPush();
 }
 function progressChanged(){ if(!PROG.on) return; clearTimeout(PROG.t); PROG.t=setTimeout(progressPush,1200) }
@@ -1180,6 +1221,7 @@ async function classesPage(){
   var r=await ACC.sb.from('classes').select('id,name,school,join_code,created_at').eq('teacher_id',ACC.user.id).order('created_at');
   if(r.error){ view.innerHTML+='<p class="err">'+esc(errTr(r.error))+'</p>'; return }
   var h='<header class="lhead"><h1>Sınıflarım</h1></header>';
+  if(r.data.length) h+='<p style="margin:-4px 0 12px"><a class="pill-btn" href="#rapor">Raporlar: en başarılı, en geride, girmeyenler →</a></p>';
   h+='<form id="fCls" class="auth" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:6px"><label style="flex:1;min-width:180px">Yeni sınıf<input id="cName" placeholder="10/A Bilişim" maxlength="40"></label><div class="pbtns" style="margin:0"><button class="pri" type="submit">Sınıf aç</button></div></form>';
   if(!r.data.length) h+='<p class="hint" style="color:var(--muted)">Henüz sınıfın yok. Bir sınıf aç; sana verilen katılım kodunu öğrencilerine söyle, kayıt olurken yazsınlar.</p>';
   r.data.forEach(function(c){ h+='<div class="cls" data-id="'+c.id+'"><h3>'+esc(c.name)+' <span class="code">'+esc(c.join_code)+'</span><button class="pill-btn ghost" type="button" data-copy="'+esc(c.join_code)+'" style="padding:4px 12px;font-size:13px">Kodu kopyala</button></h3><div class="cbody"><p style="color:var(--muted);margin:4px 0">Yükleniyor…</p></div></div>' });
@@ -1203,10 +1245,12 @@ async function fillClass(c){
   }
   if(!rows.length){ el.innerHTML=ph+'<p style="color:var(--muted)">Henüz '+(pend.length?'onaylı ':'')+'öğrenci yok. Katılım kodu: <b>'+esc(c.join_code)+'</b></p>'; bindAp(); return }
   var avg=pct(rows.reduce(function(a,r){return a+r.lessons_done},0),rows.length*NLESS);
+  var mk=await mkLoad(rows.map(function(r){return r.user_id}));
   var h='<div class="stat"><div><b>'+rows.length+'</b><small>öğrenci</small></div><div><b>%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><div><b>'+rows.filter(function(r){return r.last_seen&&Date.now()-new Date(r.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
-  h+='<div class="sk-tw"><table class="ptab"><tr><th>Öğrenci</th><th>Dersler</th><th>Föyler</th><th>Alıştırma</th><th>Not</th><th>Son 7 gün</th><th>Son görülme</th><th></th></tr>';
-  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small style="color:var(--muted)">@'+esc(r.username)+'</small></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td><td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+r.notes_n+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td><td><a class="pill-btn sk-go" href="#ogrenci-'+r.user_id+'">Karne →</a></td></tr>' });
-  el.innerHTML=ph+h+'</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0"><span class="sk-dot" style="--c:#16a34a"></span>bugün <span class="sk-dot" style="--c:#d97706;margin-left:10px"></span>bu hafta <span class="sk-dot" style="--c:#dc2626;margin-left:10px"></span>7+ gündür yok <span class="sk-dot" style="--c:#94a3b8;margin-left:10px"></span>hiç girmedi · Öğrencinin karnesini açmak için adına ya da <b>Karne</b> düğmesine dokun.</p>'; bindAp();
+  h+='<div class="sk-tw"><table class="ptab"><tr><th>Öğrenci</th><th>Dersler</th>'+(mk?'<th>Sözlü</th>':'')+'<th>Föy</th><th>Alıştırma</th><th>7 gün</th><th>Son görülme</th></tr>';
+  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small style="color:var(--muted)">@'+esc(r.username)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td>'+(mk?'<td><div class="mkcell">'+mkBadges(mk[r.user_id],6)+'<button type="button" class="mkb p" data-mk="1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Artı ver" title="Artı ver">+</button><button type="button" class="mkb n" data-mk="-1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Eksi ver" title="Eksi ver">−</button></div></td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600;font-size:13px;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td></tr>' });
+  el.innerHTML=ph+h+'</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0"><span class="sk-dot" style="--c:#16a34a"></span>bugün <span class="sk-dot" style="--c:#d97706;margin-left:10px"></span>bu hafta <span class="sk-dot" style="--c:#dc2626;margin-left:10px"></span>7+ gündür yok <span class="sk-dot" style="--c:#94a3b8;margin-left:10px"></span>hiç girmedi · Karneyi açmak için öğrencinin adına ya da <b>Karne →</b> bağlantısına dokun.'+(mk?' Sözlü sütununda <b style="color:#16a34a">+</b> / <b style="color:#dc2626">−</b> ile gerekçeli artı ya da eksi verirsin; tarih ve gerekçe işaretin üzerine gelince görünür.':'')+'</p>'; bindAp();
+  $$('[data-mk]',el).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:this.dataset.id,name:this.dataset.nm},+this.dataset.mk,function(){fillClass(c)}) })});
 }
 async function classPage(id){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],[ACC.profile&&ACC.profile.role==='admin'?'Yönetim':'Sınıflarım',ACC.profile&&ACC.profile.role==='admin'?'#yonetim':'#sinifim'],['Sınıf']]);
@@ -1257,6 +1301,11 @@ async function studentPage(id){
     +'<div class="sk-k" style="--c:#2f8f5b"><b>'+pr+'</b><small>doğru alıştırma</small></div>'
     +'<div class="sk-k" style="--c:#d0731b"><b>'+(w7!=null?(w7?fmtDur(w7):'0 dk'):'—')+'</b><small>son 7 günde çalışma</small></div>'
     +'</div>';
+  /* sözlü */
+  var MKo=await mkLoad([id]), canMk=p.data.role==='student'&&p.data.approved!==false;
+  if(MKo){ var ml=MKo[id]||[];
+    h+='<div class="cls" id="skMk"><h3 style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">Sözlü artı / eksi <span>'+mkSum(ml)+'</span>'+(canMk?'<span style="margin-left:auto;display:inline-flex;gap:6px"><button type="button" class="pill-btn sk-go" data-mk="1" style="background:#16a34a;border-color:#16a34a;color:#fff">+ Artı ver</button><button type="button" class="pill-btn sk-go" data-mk="-1" style="background:#dc2626;border-color:#dc2626;color:#fff">− Eksi ver</button></span>':'')+'</h3>'
+      +(ml.length?mkBadges(ml)+'<details style="margin-top:8px"><summary class="sk-mut" style="cursor:pointer;font-size:13.5px">Bütün kayıtlar ('+ml.length+')</summary><ul class="mklist">'+ml.map(function(m){return '<li><span class="mk '+(m.sign>0?'p':'n')+'" style="cursor:default">'+(m.sign>0?'+':'−')+'</span><span class="t">'+esc(m.reason)+'</span><small>'+fmtDate(m.created_at)+'</small>'+(m.teacher_id===ACC.user.id||adm?'<button type="button" class="pill-btn ghost sk-go" data-mdel="'+m.id+'">Sil</button>':'')+'</li>'}).join('')+'</ul></details>':'<p class="sk-mut" style="margin:4px 0 0">Henüz artı ya da eksi verilmedi.</p>')+'</div>' }
   /* son 14 gün */
   if(act){
     var byDay={}; act.forEach(function(a){byDay[a.day]=a}); var days=[], mx=1;
@@ -1283,9 +1332,124 @@ async function studentPage(id){
   if(det) h+='<details class="cls sk-det"><summary><b>Ayrıntılı kayıtlar</b> <small class="sk-mut">günlük giriş saatleri, açılan bütün sayfalar, föy cevapları</small></summary>'+det+'</details>';
   if(p.data.role==='student'&&p.data.class_id&&p.data.approved!==false) h+='<p style="margin:14px 0 0"><button class="pill-btn ghost" type="button" data-sap="0" style="padding:6px 14px;font-size:13px">Sınıftan çıkar</button></p>';
   view.innerHTML=h;
+  $$('#skMk [data-mk]',view).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:id,name:name},+this.dataset.mk,function(){studentPage(id)}) })});
+  $$('[data-mdel]',view).forEach(function(b){b.addEventListener('click',async function(){ if(!confirm('Bu kayıt silinsin mi?')) return; var x=await ACC.sb.from('marks').delete().eq('id',+this.dataset.mdel); if(x.error){toast(mkErr(x.error)); return} toast('Kayıt silindi'); studentPage(id) })});
   $$('[data-sap]',view).forEach(function(b){b.addEventListener('click',async function(){ var ok=this.dataset.sap==='1';
     if(!ok&&!confirm(p.data.approved===false?'Bu öğrencinin kaydı reddedilsin mi?':'Öğrenci sınıftan çıkarılsın mı? Yeniden katılırsa tekrar onay gerekir.')) return;
     var x=await ACC.sb.rpc('approve_student',{p_user:id,p_ok:ok}); if(x.error){toast(errTr(x.error)); return} toast(ok?'Öğrenci onaylandı':'Öğrenci sınıftan çıkarıldı'); if(ok) studentPage(id); else go(adm?'yonetim':'sinifim') })});
+}
+/* ---------- sözlü artı / eksi ---------- */
+var MKQ={p:['Derse aktif katıldı','Ödevini eksiksiz yaptı','Labı doğru kurdu','Arkadaşına yardım etti','Soruyu doğru cevapladı'],n:['Ödevini yapmadı','Derse hazırlıksız geldi','Dersi dinlemedi','Labı tamamlamadı','Soruyu cevaplayamadı']};
+function mkErr(e){ var s=(e&&(e.message||''))+' '+(e&&e.code||''); return /marks|42P01|PGRST205/.test(s)?'Sözlü için veritabanı güncellemesi gerekli (migrations/2026-12-18-sozlu-arti-eksi.sql)':errTr(e) }
+function mkTip(m){ return (m.sign>0?'+ Artı':'− Eksi')+' · '+fmtDate(m.created_at)+'\n'+m.reason }
+function mkCount(l){ var p=0,n=0; (l||[]).forEach(function(m){ if(m.sign>0) p++; else n++ }); return {p:p,n:n} }
+function mkBadges(l,max){ l=l||[]; if(!l.length) return '<span class="sk-mut" style="font-size:12.5px">henüz yok</span>';
+  var s=max&&l.length>max?l.slice(0,max):l;
+  return '<span class="mks">'+s.map(function(m){ return '<button type="button" class="mk '+(m.sign>0?'p':'n')+'" data-tip="'+esc(mkTip(m))+'" aria-label="'+esc(mkTip(m))+'">'+(m.sign>0?'+':'−')+'</button>' }).join('')+(s.length<l.length?'<small class="sk-mut"> +'+(l.length-s.length)+'</small>':'')+'</span>' }
+function mkSum(l){ var c=mkCount(l); return '<span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span>' }
+async function mkLoad(ids){ if(!ids.length) return {}; var r=await ACC.sb.from('marks').select('id,student_id,teacher_id,sign,reason,created_at').in('student_id',ids).order('created_at',{ascending:false});
+  if(r.error){ console.warn('marks',r.error); return null } var o={}; (r.data||[]).forEach(function(m){ (o[m.student_id]=o[m.student_id]||[]).push(m) }); return o }
+/* üzerine gelince / dokununca tarih ve gerekçe */
+(function(){ var tip=null, cur=null;
+  function show(b){ if(!tip){ tip=document.createElement('div'); tip.id='mktip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip) }
+    cur=b; var t=b.getAttribute('data-tip').split('\n'); tip.innerHTML='<b>'+esc(t[0])+'</b>'+esc(t.slice(1).join(' ')); tip.className=b.classList.contains('n')?'n':'p'; tip.style.display='block';
+    var r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)), y=r.top-h-8; if(y<8) y=r.bottom+8;
+    tip.style.left=x+'px'; tip.style.top=y+'px' }
+  function hide(){ if(tip) tip.style.display='none'; cur=null }
+  document.addEventListener('mouseover',function(e){ var b=e.target.closest&&e.target.closest('.mk'); if(b) show(b); else if(cur) hide() });
+  document.addEventListener('focusin',function(e){ var b=e.target.closest&&e.target.closest('.mk'); if(b) show(b) });
+  document.addEventListener('focusout',function(e){ if(e.target.closest&&e.target.closest('.mk')) hide() });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.mk'); if(b){ if(cur===b&&e.detail) {} show(b) } else if(cur) hide() });
+  addEventListener('scroll',hide,true); addEventListener('hashchange',hide);
+})();
+function mkDialog(st,sign,done){
+  var pos=sign>0, prev=document.activeElement, q=pos?MKQ.p:MKQ.n;
+  var d=document.createElement('div'); d.className='gpop mkpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','mkT');
+  d.innerHTML='<form class="gbox" style="border-top-color:'+(pos?'#16a34a':'#dc2626')+'"><h3 id="mkT"><span class="mk '+(pos?'p':'n')+'" style="cursor:default">'+(pos?'+':'−')+'</span> '+esc(st.name)+' · '+(pos?'artı':'eksi')+' ver</h3>'
+   +'<p class="sk-mut" style="font-size:13.5px">Gerekçe öğrenciye de görünür. Hazır gerekçelerden birine dokunabilir ya da kendin yazabilirsin.</p>'
+   +'<div class="mkq">'+q.map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')+'</div>'
+   +'<textarea id="mkR" maxlength="200" rows="3" placeholder="Gerekçe (en az 2 karakter)" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></textarea>'
+   +'<div class="err" id="mkE"></div><div class="pbtns"><button class="pri" type="submit" style="background:'+(pos?'#16a34a':'#dc2626')+';border-color:transparent">'+(pos?'+ Artı ver':'− Eksi ver')+'</button><button type="button" data-x>Vazgeç</button></div></form>';
+  document.body.appendChild(d); var ta=$('#mkR',d); ta.focus();
+  function close(){ if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown',onKey); if(prev&&prev.focus) try{prev.focus({preventScroll:true})}catch(e){} }
+  function onKey(e){ if(e.key==='Escape') close() }
+  document.addEventListener('keydown',onKey);
+  d.addEventListener('click',function(e){ if(e.target===d) close() });
+  $('[data-x]',d).addEventListener('click',close);
+  $$('.mkq button',d).forEach(function(b){ b.addEventListener('click',function(){ ta.value=this.textContent; ta.focus() }) });
+  $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var r=ta.value.trim(); if(r.length<2){ $('#mkE',d).textContent='Gerekçe yaz'; return }
+    var bt=$('button.pri',d); bt.disabled=true;
+    var x=await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
+    if(x.error){ bt.disabled=false; $('#mkE',d).textContent=mkErr(x.error); return }
+    close(); toast(st.name+(pos?' için artı kaydedildi':' için eksi kaydedildi')); if(done) done() });
+}
+function mkStudentCard(){ /* öğrenci: kendi artı/eksileri (Hesabım) */
+  return '<div class="cls" id="myMarks"><h3>Sözlü artı / eksilerim</h3><p class="sk-mut">Yükleniyor…</p></div>' }
+async function mkStudentFill(){ var el=$('#myMarks'); if(!el) return; var o=await mkLoad([ACC.user.id]);
+  if(o===null){ el.remove(); return } var l=o[ACC.user.id]||[];
+  el.innerHTML='<h3>Sözlü artı / eksilerim <span style="margin-left:6px">'+mkSum(l)+'</span></h3>'+(l.length?mkBadges(l)+'<p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Tarihini ve gerekçesini görmek için işaretin üzerine gel ya da dokun. En yenisi solda.</p>':'<p class="sk-mut" style="margin:4px 0 0">Öğretmenin henüz artı ya da eksi vermedi.</p>') }
+/* ---------- raporlar ---------- */
+var RP={f:'all',c:'all'};
+var RPF=[
+ ['Sıralama',[['all','Tümü'],['top','En başarılı 5'],['bot','En başarısız 5']]],
+ ['İlerleme oranı',[['lt25','%25 altı'],['lt50','%50 altı'],['lt75','%75 altı'],['ge75','%75 ve üstü']]],
+ ['Katılım',[['w0','Bu hafta çalışmayan'],['away','7+ gündür girmeyen'],['never','Hiç girmeyen'],['wtop','Bu hafta en çok çalışan 5']]],
+ ['Sözlü',[['mkp','Artısı en çok 5'],['mkn','Eksisi olanlar']]]
+];
+async function reportPage(){
+  lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Raporlar']]); view.className='view';
+  var p=ACC.profile;
+  if(!ACC.user||!p||(p.role!=='teacher'&&p.role!=='admin')){ view.innerHTML='<header class="lhead"><h1>Raporlar</h1></header><p>Bu sayfa öğretmen hesabı ister. <a href="#hesap">Giriş yap</a>.</p>'; return }
+  view.innerHTML='<header class="lhead"><h1>Raporlar</h1></header><p style="color:var(--muted)">Yükleniyor…</p>';
+  var q=ACC.sb.from('classes').select('id,name').order('created_at'); if(p.role!=='admin') q=q.eq('teacher_id',ACC.user.id);
+  var C=await q; if(C.error){ view.innerHTML+='<p class="err">'+esc(errTr(C.error))+'</p>'; return }
+  var NL=LESS.filter(function(x){return x.num!=='7.0'}).length, NF=Object.keys(FOY).length, rows=[];
+  for(var i=0;i<C.data.length;i++){ var c=C.data[i], s=await ACC.sb.rpc('class_summary',{p_class:c.id}); if(s.error) continue;
+    (s.data||[]).filter(function(r){return r.approved!==false}).forEach(function(r){ r.cls=c.name; r.cid=c.id; r.lp=pct(r.lessons_done,NL); r.fp=pct(r.foys_done,NF); rows.push(r) }) }
+  var mk=await mkLoad(rows.map(function(r){return r.user_id}));
+  rows.forEach(function(r){ r.mk=mk?(mk[r.user_id]||[]):null; var c=mkCount(r.mk); r.mp=c.p; r.mn=c.n });
+  reportPage.d={rows:rows,cls:C.data,NL:NL,NF:NF,mk:!!mk}; rpRender();
+}
+function rpScore(a,b){ return (b.lessons_done-a.lessons_done)||(b.foys_done-a.foys_done)||(b.practice_ok-a.practice_ok)||((b.minutes_7d||0)-(a.minutes_7d||0)) }
+function rpRender(){
+  var D0=reportPage.d; if(!D0) return; var NL=D0.NL, NF=D0.NF;
+  var base=D0.rows.filter(function(r){return RP.c==='all'||r.cid===RP.c}).slice().sort(rpScore);
+  base.forEach(function(r,i){ r.rank=i+1 });
+  var f=RP.f, L=base.slice(), day=864e5, desc='';
+  if(f==='top'){ L=base.slice(0,5); desc='Ders, föy ve alıştırma sayısına göre en önde olan 5 öğrenci.' }
+  else if(f==='bot'){ L=base.slice().reverse().slice(0,5); desc='Ders, föy ve alıştırma sayısına göre en geride olan 5 öğrenci.' }
+  else if(/^lt\d+$/.test(f)){ var k=+f.slice(2); L=base.filter(function(r){return r.lp<k}); desc='Ders ilerlemesi %'+k+'’in altında olanlar.' }
+  else if(f==='ge75'){ L=base.filter(function(r){return r.lp>=75}); desc='Ders ilerlemesi %75 ve üstünde olanlar.' }
+  else if(f==='w0'){ L=base.filter(function(r){return !r.minutes_7d}); desc='Son 7 günde kitapta hiç çalışmayanlar.' }
+  else if(f==='away'){ L=base.filter(function(r){return r.last_seen&&Date.now()-new Date(r.last_seen)>=7*day}); desc='En az 7 gündür giriş yapmayanlar.' }
+  else if(f==='never'){ L=base.filter(function(r){return !r.last_seen}); desc='Kayıt olup hiç giriş yapmayanlar.' }
+  else if(f==='wtop'){ L=base.filter(function(r){return r.minutes_7d>0}).sort(function(a,b){return b.minutes_7d-a.minutes_7d}).slice(0,5); desc='Son 7 günde kitapta en çok zaman geçiren 5 öğrenci.' }
+  else if(f==='mkp'){ L=base.filter(function(r){return r.mp>0}).sort(function(a,b){return (b.mp-b.mn)-(a.mp-a.mn)||b.mp-a.mp}).slice(0,5); desc='Sözlüde artısı en çok olan 5 öğrenci (artı − eksi).' }
+  else if(f==='mkn'){ L=base.filter(function(r){return r.mn>0}).sort(function(a,b){return b.mn-a.mn}); desc='Sözlüde en az bir eksisi olanlar, en çok eksisi olan üstte.' }
+  else desc='Bütün öğrenciler, başarı sırasına göre.';
+  var avg=L.length?Math.round(L.reduce(function(t,r){return t+r.lp},0)/L.length):0;
+  var h='<header class="lhead"><h1>Raporlar</h1></header>';
+  if(D0.cls.length>1) h+='<div class="rp-cls"><button type="button" data-c="all" aria-pressed="'+(RP.c==='all')+'">Bütün sınıflar</button>'+D0.cls.map(function(c){return '<button type="button" data-c="'+c.id+'" aria-pressed="'+(RP.c===c.id)+'">'+esc(c.name)+'</button>'}).join('')+'</div>';
+  h+='<div class="rp-f">'+RPF.map(function(g){ return '<div class="rp-g"><small>'+g[0]+'</small><div>'+g[1].filter(function(b){return D0.mk||!/^mk/.test(b[0])}).map(function(b){return '<button type="button" data-f="'+b[0]+'" class="rp-'+b[0]+'" aria-pressed="'+(f===b[0])+'">'+b[1]+'</button>'}).join('')+'</div></div>' }).join('')+'</div>';
+  h+='<div class="rp-sum"><div><b>'+L.length+'</b><small>'+(L.length===base.length?'öğrenci':base.length+' öğrenciden')+'</small></div><div><b style="color:'+skPctColor(avg)+'">%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><p>'+esc(desc)+'</p><span class="rp-act"><button type="button" class="pill-btn ghost" id="rpCsv">CSV indir</button><button type="button" class="pill-btn ghost" id="rpPr">Yazdır</button></span></div>';
+  if(!base.length) h+='<p class="sk-mut">Henüz onaylı öğrencin yok.</p>';
+  else if(!L.length) h+='<div class="cls rp-empty"><b>Bu filtreye uyan öğrenci yok.</b> 🎉</div>';
+  else { h+='<div class="sk-tw"><table class="ptab rp-t"><tr><th>Sıra</th><th>Öğrenci</th><th>Ders ilerlemesi</th><th>Föy</th><th>Alıştırma</th><th>Son 7 gün</th>'+(D0.mk?'<th>Sözlü</th>':'')+'<th>Son görülme</th><th></th></tr>';
+    L.forEach(function(r){ var st=skState(r.last_seen), md=r.rank<=3&&base.length>3?['🥇','🥈','🥉'][r.rank-1]:'';
+      h+='<tr><td><span class="rp-rk" style="--c:'+skPctColor(r.lp)+'">'+(md||r.rank)+'</span></td><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small class="sk-mut">'+esc(r.cls)+'</small></td>'
+       +'<td><div class="rp-p"><div class="bar sk-pb" style="--c:'+skPctColor(r.lp)+'"><i style="width:'+r.lp+'%"></i></div><b style="color:'+skPctColor(r.lp)+'">%'+r.lp+'</b></div><small class="sk-mut">'+r.lessons_done+'/'+NL+' ders</small></td>'
+       +'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d?r.minutes_7d+' dk':'<span style="color:#dc2626">0</span>')+'</td>'
+       +(D0.mk?'<td style="white-space:nowrap">'+mkSum(r.mk)+'</td>':'')+'<td style="color:'+st.c+';font-weight:600;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td><td><a class="pill-btn sk-go" href="#ogrenci-'+r.user_id+'">Karne →</a></td></tr>' });
+    h+='</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sıra; tamamlanan ders, föy ve doğru alıştırma sayısına göre hesaplanır. Renkler: <span style="color:#dc2626">kırmızı %25 altı</span>, <span style="color:#d97706">turuncu %25–60</span>, <span style="color:#16a34a">yeşil %60 ve üstü</span>.</p>' }
+  view.innerHTML=h;
+  $$('[data-f]',view).forEach(function(b){ b.addEventListener('click',function(){ RP.f=this.dataset.f; rpRender() }) });
+  $$('[data-c]',view).forEach(function(b){ b.addEventListener('click',function(){ RP.c=this.dataset.c; rpRender() }) });
+  $('#rpPr').addEventListener('click',function(){ print() });
+  $('#rpCsv').addEventListener('click',function(){
+    var q=function(v){ v=String(v==null?'':v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v };
+    var lines=[['Sıra','Ad soyad','Kullanıcı adı','Sınıf','Ders','Ders %','Föy','Alıştırma','Son 7 gün (dk)','Artı','Eksi','Son görülme'].join(';')];
+    L.forEach(function(r){ lines.push([r.rank,r.full_name||'',r.username,r.cls,r.lessons_done+'/'+NL,r.lp,r.foys_done+'/'+NF,r.practice_ok,r.minutes_7d||0,r.mp,r.mn,r.last_seen?fmtDate(r.last_seen):''].map(q).join(';')) });
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})); a.download='ptusta-rapor-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },500) });
 }
 /* ---------- admin: yönetim ---------- */
 async function adminPage(){
@@ -1388,6 +1552,7 @@ function route(){
   else if(h==='hesap'){accPage(); nav.nav='hesap'}
   else if(h==='sinifim'){classesPage(); nav.nav='sinifim'}
   else if(h==='yonetim'){adminPage(); nav.nav='yonetim'}
+  else if(h==='rapor'){reportPage(); nav.nav='sinifim'}
   else if((m=/^ogrenci-([0-9a-f-]{36})$/.exec(h))){studentPage(m[1]); nav.nav='sinifim'}
   else if((m=/^sinif-([0-9a-f-]{36})$/.exec(h))){classPage(m[1]); nav.nav='sinifim'}
   else if(h==='cikis'){location.hash='ana-sayfa'; return}
