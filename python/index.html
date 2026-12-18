@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K6Av7hlafPWSkc9OxFEJTYx73dx9c+xy4i3tcvOsZQE=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-b5ic9Eiz0VYAazlcJYzhLnWwpoZL+sia1DA22d99qyc=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -627,7 +627,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 "use strict";
 var PTI=JSON.parse(document.getElementById('pticons').textContent);
 var D=JSON.parse(document.getElementById('bookdata').textContent.replace(/ptico:(\w+)/g,function(m,k){return PTI[k]||m}));
-var SW=true; var APP='py'; /* 'pt' = Python Usta, 'py' = Python Usta: hesaplar ayrı, süper admin ortak */
+var SW=true; var APP='py'; /* 'pt' = PT Usta, 'py' = Python Usta: hesaplar ayrı, süper admin ortak */
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var view=$('#view');
 /* ---------- storage ---------- */
@@ -1028,7 +1028,7 @@ function odevTemplate(o,c){
     s+='\nTeslim edilecekler: '+od.t+'\n';
     if(o.x) s+='Uygulamada: Ders '+o.x.num+(o.x.foy?' → Föy '+o.x.foy:'')+'.\n';
   } else {
-    s+='Görevler:\n1) Dersteki görevi Programı yaz, çalıştır ve .py dosyasını kaydet.\n2) Ders sonundaki soruları yazılı olarak cevapla.\n';
+    s+='Görevler:\n1) Dersteki görevi Python’da yaz, çalıştır ve .py dosyasını kaydet.\n2) Ders sonundaki soruları yazılı olarak cevapla.\n';
   }
   s+='\nKolay gelsin.\n'+(c.imza||'');
   return s;
