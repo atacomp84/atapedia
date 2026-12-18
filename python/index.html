@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sXk1dkYArFHcJYKv+MrnKsQHyTvLx1eB/oA6cCHqYM8=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G9qA+hu6QzTZqdxUWy4DanTfZEHxvoLuTaD13aK9Kpo=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -590,9 +590,9 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 .cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
 .spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
 .tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
-.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.books .bl-s{display:none}
-@media (max-width:520px){.books{padding:6px 10px;font-size:13px}.books .bl-l{display:none}.books .bl-s{display:inline}}
-@media (max-width:340px){.books .bl-s{display:none}.books{padding:6px 8px}}
+.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:520px){.books{padding:6px 10px;font-size:13px}}
+@media (max-width:340px){.books .bl-l{display:none}.books{padding:6px 8px}}
 /* telefonda tablolar kart olur: her satır bir kart, her değerin üstünde sütun adı (etiketleri cardTables() başlık satırından koyar) */
 @media (max-width:640px){
  .ptab.cardt,.ptab.cardt>tbody{display:block;width:100%}
@@ -621,12 +621,12 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 9</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 10</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="crumb" id="crumb"></div>
-      <a class="pill-btn ghost books" id="booksLink" href="https://atapedia.com/#kitaplar" aria-label="Dijital kitaplar" title="atapedia.com’daki bütün dijital kitaplar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg><span class="bl-l">Dijital kitaplar</span><span class="bl-s">Kitaplar</span></a>
+      <a class="pill-btn ghost books" id="booksLink" href="https://atapedia.com/" aria-label="atapedia.com ana sayfası" title="atapedia.com ana sayfası"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span class="bl-l">Ana sayfa</span></a>
       <button class="pill-btn ghost install" id="installBtn">Uygulamayı yükle</button>
       <button class="ib" id="shareBtn" aria-label="Bağlantıyı kopyala"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
       <button class="ib" id="themeBtn" aria-label="Açık veya koyu görünüm"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -1825,7 +1825,9 @@ document.addEventListener('click',async function(e){ var b=e.target&&e.target.cl
     try{ localStorage.setItem('pyusta-yedek',new Date().toISOString()) }catch(x){}
     st('İndirildi: '+n+' kayıt.'+(er.length?' Okunamayan tablolar (göç çalıştırılmamış olabilir): '+er.join(', '):'')); toast('Yedek indirildi') }
   catch(x){ st('Yedek alınamadı: '+(x&&x.message||x)) } b.disabled=false });
-async function supCount(){ ACC.sup=0; if(!ACC.profile||ACC.profile.role!=='admin') return; var r=await ACC.sb.from('support_requests').select('id').eq('status','open'); if(!r.error) ACC.sup=(r.data||[]).length; renderAcc() }
+async function supCount(){ ACC.sup=0; if(!ACC.profile||ACC.profile.role!=='admin') return; var r=await ACC.sb.from('support_requests').select('id,teacher_id').eq('status','open'); if(r.error) return; var rs=r.data||[];
+  if(rs.length){ var P=await ACC.sb.from('profiles').select('*').in('id',rs.map(function(x){return x.teacher_id})); var who={}; (P.data||[]).forEach(function(x){who[x.id]=x}); rs=rs.filter(function(x){ var w=who[x.teacher_id]; return !w||w.role==='admin'||appOf(w)===APP }) }
+  ACC.sup=rs.length; renderAcc() }
 /* ---------- ödevler ---------- */
 var HWA=null;
 function hwArch(){ if(!HWA){ try{ HWA=JSON.parse(document.getElementById('hwarsiv').textContent) }catch(e){ HWA={} } } return HWA }
