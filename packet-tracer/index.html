@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lOJImGeu5fp3IK8gS4OqLJKq96IUxFR8zHyDx8dq3Ks=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BIobO5xc/dCWFHIMp0zUWF2OcupB3/Ab7/0Skg2CwdY=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -619,7 +619,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 41</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 42</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -707,7 +707,7 @@ function czLoad(){
 }
 function czFill(root){
   if(!root||!czOn()) return;
-  if(!window.CZ_TEST&&ACC.profile&&ACC.profile.role==='teacher') czBars(root);
+  if(!window.CZ_TEST&&ACC.profile&&ACC.profile.role==='teacher'){ if(CZR&&Date.now()-CZR.t>15000) czRelLoad(); czBars(root) }
   var el=$$('.ogr[data-cz]:not([data-ok])',root); if(!el.length) return;
   if(CZ&&!czOgrt()&&Date.now()-CZT>60000) CZ=null;
   if(!CZ){czLoad(); return}
@@ -717,11 +717,11 @@ function czFill(root){
 }
 function czReset(){ CZ=null; CZR=null; $$('.ogr[data-ok],.ogr.ogr-acik').forEach(function(e){e.removeAttribute('data-ok'); e.classList.remove('ogr-acik'); e.textContent='Çözüm yükleniyor…'}); $$('.czbar').forEach(function(b){b.parentNode.removeChild(b)}) }
 function czRelLoad(){
-  if(CZR||CZRL||!ACC.user) return;
+  if(CZRL||!ACC.user) return;
   CZRL=Promise.all([ACC.sb.from('classes').select('id,name').eq('teacher_id',ACC.user.id).eq('app',APP).order('name'), ACC.sb.from('solution_release').select('class_id,grp')]).then(function(q){ CZRL=null;
-    CZR={cls:q[0].data||[], rel:{}, err:q[1].error||q[0].error};
+    CZR={cls:q[0].data||[], rel:{}, err:q[1].error||q[0].error, t:Date.now()};
     (q[1].data||[]).forEach(function(x){(CZR.rel[x.grp]=CZR.rel[x.grp]||{})[x.class_id]=1});
-    czBars(document.getElementById('view')) });
+    $$('.czbar').forEach(function(b){b.innerHTML=czBarHtml(b.getAttribute('data-g'))}); czBars(document.getElementById('view')) });
 }
 function czBarHtml(g){
   if(CZR.err) return '<b>🔓 Sınıfına açma</b> için önce veritabanı güncellemesini (göç 11) çalıştırmak gerekiyor.';
@@ -1405,14 +1405,14 @@ async function classesPage(){
   if(!r.data.length) h+='<p class="hint" style="color:var(--muted)">Henüz sınıfın yok. Bir sınıf aç; sana verilen katılım kodunu öğrencilerine söyle, kayıt olurken yazsınlar.</p>';
   r.data.forEach(function(c){ h+='<div class="cls" data-id="'+c.id+'"><h3>'+esc(c.name)+' <span class="code">'+esc(c.join_code)+'</span><button class="pill-btn ghost" type="button" data-copy="'+esc(c.join_code)+'" style="padding:4px 12px;font-size:13px">Kodu kopyala</button><button class="pill-btn ghost delc" type="button" data-del="'+c.id+'" data-name="'+esc(c.name)+'">Sınıfı sil</button></h3><div class="cbody"><p style="color:var(--muted);margin:4px 0">Yükleniyor…</p></div></div>' });
   view.innerHTML=h;
-  $('#fCls').addEventListener('submit',busyForm($('#fCls'),'Açılıyor…',async function(e){e.preventDefault(); var n=$('#cName').value.trim(); if(n.length<2) return; var x=await ACC.sb.rpc('create_class',{p_name:n}); if(x.error){toast(errTr(x.error)); return} toast('Sınıf açıldı · kod: '+x.data.join_code); classesPage()}));
+  $('#fCls').addEventListener('submit',busyForm($('#fCls'),'Açılıyor…',async function(e){e.preventDefault(); var n=$('#cName').value.trim(); if(n.length<2) return; var x=await ACC.sb.rpc('create_class',{p_name:n}); if(x.error){toast(errTr(x.error)); return} CZR=null; toast('Sınıf açıldı · kod: '+x.data.join_code); classesPage()}));
   $$('[data-copy]',view).forEach(function(b){b.addEventListener('click',function(){copy(this.dataset.copy,'Katılım kodu kopyalandı')})});
   $$('[data-del]',view).forEach(function(b){b.addEventListener('click',async function(){ var nm=this.dataset.name, id=this.dataset.del, box=this.closest('.cls'), k=box?$$('.ctab tr,.ptab tr',box).length:0;
     if(!confirm('“'+nm+'” sınıfı silinsin mi?\n\nSınıf, içindeki BÜTÜN ÖĞRENCİ HESAPLARIYLA birlikte silinir: ilerlemeleri, notları, sözlüleri ve ödev teslimleri de gider.')) return;
     if(!confirm('EMİN MİSİN? Bu işlem GERİ ALINAMAZ.\n\n“'+nm+'” sınıfı ve öğrencileri kalıcı olarak silinecek. Öğrenciler yeniden kayıt olmak zorunda kalır.\n\nSilmek için Tamam’a bas.')) return;
     this.disabled=true; var x=await ACC.sb.rpc('delete_class',{p_class:id}); this.disabled=false;
     if(x.error){ toast(/delete_class|function/.test(x.error.message||'')?'Süper admin önce veritabanı güncellemesini (göç 8) çalıştırmalı':errTr(x.error)); return }
-    toast('“'+nm+'” silindi · '+(x.data||0)+' öğrenci hesabı silindi'); pendCount().catch(function(){}); classesPage() }) });
+    CZR=null; toast('“'+nm+'” silindi · '+(x.data||0)+' öğrenci hesabı silindi'); pendCount().catch(function(){}); classesPage() }) });
   await Promise.all(r.data.map(function(c){return fillClass(c)}));
 }
 async function fillClass(c){
