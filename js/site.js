@@ -23,6 +23,18 @@ if(window.top!==window.self){try{window.top.location=window.self.location}catch(
 var top=document.getElementById('top');
 if(top){var f=function(){top.classList.toggle('solid',scrollY>40)};addEventListener('scroll',f,{passive:true});f()}
 
+/* ☰ menü (dar ekran): aç / kapat; bağlantıya dokununca, dışarı tıklayınca ya da Esc ile kapanır */
+var hb=document.getElementById('hb');
+if(hb&&top){
+  var setM=function(o){top.classList.toggle('open',o);hb.setAttribute('aria-expanded',o?'true':'false')};
+  hb.addEventListener('click',function(e){e.stopPropagation();setM(!top.classList.contains('open'))});
+  var ml=document.getElementById('mlist');
+  if(ml)ml.addEventListener('click',function(e){if(e.target.closest('a'))setM(false)});
+  document.addEventListener('click',function(e){if(top.classList.contains('open')&&!top.contains(e.target))setM(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){setM(false);hb.focus()}});
+  addEventListener('resize',function(){if(innerWidth>1080)setM(false)});
+}
+
 /* Gece / gündüz modu */
 var tb=document.getElementById('theme'),r=document.documentElement;
 if(tb){
