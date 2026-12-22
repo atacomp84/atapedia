@@ -32,7 +32,7 @@ function errTr(e){
   if(/Failed to fetch|NetworkError|network/i.test(m)) return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.';
   return 'İşlem yapılamadı: '+(e&&e.message||'bilinmeyen hata');
 }
-function uname(v){v=(v||'').trim().toLowerCase(); return /^[a-z0-9._-]{3,20}$/.test(v)?v:null}
+function uname(v){v=(v||'').trim().replace(/[İIı]/g,'i').toLowerCase(); return /^[a-z0-9._-]{3,20}$/.test(v)?v:null}
 function inPeriod(m){
   if(S.period==='all') return true;
   var d=new Date(m.day+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0);
