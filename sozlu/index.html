@@ -68,6 +68,11 @@ textarea{min-height:150px;resize:vertical}
 .lock svg{width:26px;height:26px}
 .tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--rule)}.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 15px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:999px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--btn);color:#fff}
 .hist .btn{flex:none}
+#adm{margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stats div{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:12px 8px;text-align:center}.stats b{display:block;font:700 24px Montserrat,sans-serif;color:var(--navy)}.stats span{font-size:12.5px;color:var(--mute)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--flame) 22%,transparent);color:var(--ink);vertical-align:middle}
+.hist li.tch{flex-wrap:wrap;align-items:flex-start}.hist .cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hist .cl a{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:var(--bg)}.hist .cl a:hover{border-color:var(--blue);color:var(--blue)}.hist .cl em{font-size:13px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .cls{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;transition:transform .15s,border-color .15s}
 .cls:hover{transform:translateY(-2px);border-color:var(--blue)}
@@ -143,6 +148,6 @@ footer a{color:#cfd8e8;text-decoration:none}
 <footer><div class="wrap"><span>© 2026 Atakan Üçler · atapedia.com</span><a href="/">Ana sayfaya dön</a></div></footer>
 <noscript><p style="padding:20px">Bu sayfa için JavaScript gerekir.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../js/sozlu.js?v=3"></script>
+<script src="../js/sozlu.js?v=4"></script>
 </body>
 </html>

@@ -129,8 +129,9 @@ function viewClasses(){
     if(r[0].error) return fail(r[0].error); if(r[1].error) return fail(r[1].error);
     S.classes=r[0].data||[]; S.counts={}; (r[1].data||[]).forEach(function(s){S.counts[s.class_id]=(S.counts[s.class_id]||0)+1});
     var h='<div class="card"><div class="row sp"><div><h2>Sınıflarım</h2><p class="mute sm" style="margin:0">Bir sınıfa dokun, öğrencilerini gör ve artı/eksi ver.</p></div><button class="btn" id="addC" type="button">+ Yeni sınıf</button></div></div>';
-    if(!S.classes.length) h+='<div class="card empty">Henüz sınıfın yok. “Yeni sınıf” ile ilk sınıfını oluştur (örnek: 10-A Bilişim).</div>';
-    else h+='<div class="grid">'+S.classes.map(function(c){return '<a class="cls" href="#s-'+c.id+'"><b>'+esc(c.name)+'</b><span>'+(S.counts[c.id]||0)+' öğrenci</span></a>'}).join('')+'</div>';
+    var mine=S.classes.filter(function(c){return c.teacher_id===S.user.id});
+    if(!mine.length) h+='<div class="card empty">Henüz sınıfın yok. “Yeni sınıf” ile ilk sınıfını oluştur (örnek: 10-A Bilişim).</div>';
+    else h+='<div class="grid">'+mine.map(function(c){return '<a class="cls" href="#s-'+c.id+'"><b>'+esc(c.name)+'</b><span>'+(S.counts[c.id]||0)+' öğrenci</span></a>'}).join('')+'</div>';
     app.innerHTML=h;
     if(S.profile.is_admin) adminCard();
     $('#addC').addEventListener('click',function(){
@@ -146,30 +147,49 @@ function viewClasses(){
   }).catch(fail);
 }
 
-/* ---------- yönetim: yalnız Sözlü Takip yöneticisi ---------- */
+/* ---------- yönetim: yalnız süper admin ---------- */
 function adminCard(){
-  var box=document.createElement('div'); box.className='card'; box.id='adm'; box.innerHTML='<h2>Yönetim</h2><p class="mute sm">Yükleniyor…</p>';
+  var box=document.createElement('div'); box.id='adm'; box.innerHTML='<div class="card"><h2>Yönetim</h2><p class="mute sm">Yükleniyor…</p></div>';
   var old=$('#adm'); if(old) old.replaceWith(box); else app.appendChild(box);
   sb.from('sozlu_teachers').select('*').order('created_at').then(function(r){
-    if(r.error){box.innerHTML='<h2>Yönetim</h2><p>'+esc(errTr(r.error))+'</p>';return}
-    var l=(r.data||[]).filter(function(t){return t.user_id!==S.user.id}), w=l.filter(function(t){return !t.approved});
-    box.innerHTML='<h2>Yönetim</h2><p class="mute sm">Sözlü Takip’e kimlerin girebileceğine sen karar verirsin. Onay bekleyen: <b>'+w.length+'</b></p>'+
-      (l.length?'<ul class="hist">'+l.map(function(t){return '<li><i class="'+(t.approved?'p':'n')+'">'+(t.approved?'✓':'?')+'</i><div>'+esc(t.full_name||t.username)+'<small>'+esc(t.username)+' · '+(t.approved?'onaylı':'onay bekliyor')+' · '+trDate(t.created_at)+'</small></div>'+
-        (t.approved?'<button class="x" type="button" data-ok="0" data-u="'+t.user_id+'">Onayı kaldır</button>':'<button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button>')+'<button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Sil</button></li>'}).join('')+'</ul>':'<p class="empty">Senden başka kayıtlı kimse yok.</p>')+'<p class="msg" role="alert"></p>';
+    if(r.error){box.innerHTML='<div class="card"><h2>Yönetim</h2><p>'+esc(errTr(r.error))+'</p></div>';return}
+    var all=r.data||[], l=all.filter(function(t){return t.user_id!==S.user.id}), w=l.filter(function(t){return !t.approved}), ok=all.filter(function(t){return t.approved});
+    var nStu=0; Object.keys(S.counts).forEach(function(k){nStu+=S.counts[k]});
+    function clsOf(id){return S.classes.filter(function(c){return c.teacher_id===id})}
+    var h='<div class="card"><p class="eyebrow" style="color:var(--teal);margin-bottom:8px">Süper admin</p><h2>Yönetim</h2><p class="mute sm">Bütün öğretmenleri, sınıflarını ve öğrencilerini buradan yönetirsin. Öğretmenler yalnız kendi sınıflarını görür.</p>'+
+      '<div class="stats"><div><b>'+ok.length+'</b><span>öğretmen</span></div><div><b>'+S.classes.length+'</b><span>sınıf</span></div><div><b>'+nStu+'</b><span>öğrenci</span></div><div><b>'+w.length+'</b><span>onay bekleyen</span></div></div>'+
+      '<div class="row" style="margin-top:14px"><button class="btn g s" type="button" id="bkp">Yedeği indir</button></div><p class="msg" id="admMsg" role="alert"></p></div>';
+    h+='<div class="card"><h2>Onay bekleyen öğretmenler</h2>'+(w.length?'<ul class="hist">'+w.map(function(t){return '<li><i class="n">?</i><div>'+esc(t.full_name||t.username)+'<small>@'+esc(t.username)+' · '+trDate(t.created_at)+'</small></div><button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button><button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Reddet</button></li>'}).join('')+'</ul>':'<p class="mute sm" style="margin:6px 0 0">Bekleyen yok.</p>')+'</div>';
+    h+='<div class="card"><h2>Öğretmenler ve sınıfları</h2>'+(ok.length?'<ul class="hist">'+ok.map(function(t){
+      var cs=clsOf(t.user_id), me=t.user_id===S.user.id;
+      return '<li class="tch"><i class="p">'+(t.is_admin?'★':'✓')+'</i><div>'+esc(t.full_name||t.username)+(t.is_admin?' <span class="tag">süper admin</span>':'')+'<small>@'+esc(t.username)+' · '+trDate(t.created_at)+'</small>'+
+        '<span class="cl">'+(cs.length?cs.map(function(c){return '<a href="#s-'+c.id+'">'+esc(c.name)+' · '+(S.counts[c.id]||0)+'</a>'}).join(''):'<em>sınıfı yok</em>')+'</span></div>'+
+        (me||t.is_admin?'':'<button class="x" type="button" data-ok="0" data-u="'+t.user_id+'">Onayı kaldır</button><button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Hesabı sil</button>')+'</li>'}).join('')+'</ul>':'')+
+      '<p class="mute sm" style="margin:10px 0 0">Bir sınıfa dokununca açılır; o sınıfta sen de artı/eksi verebilir, öğrenci ekleyip silebilirsin.</p></div>';
+    box.innerHTML=h;
+    var msg=$('#admMsg',box);
     $$('[data-ok]',box).forEach(function(b){b.addEventListener('click',function(){ b.disabled=true;
-      sb.rpc('sozlu_set',{p_user:b.dataset.u,p_ok:b.dataset.ok==='1'}).then(function(q){ if(q.error){b.disabled=false; $('.msg',box).textContent=errTr(q.error); return} adminCard() }) })});
+      sb.rpc('sozlu_set',{p_user:b.dataset.u,p_ok:b.dataset.ok==='1'}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
     $$('[data-rm]',box).forEach(function(b){b.addEventListener('click',function(){
       if(!confirm('“'+b.dataset.n+'” hesabı, sınıfları ve bütün kayıtlarıyla birlikte silinsin mi? Bu işlem geri alınamaz.')) return; b.disabled=true;
-      sb.rpc('sozlu_remove',{p_user:b.dataset.rm}).then(function(q){ if(q.error){b.disabled=false; $('.msg',box).textContent=errTr(q.error); return} adminCard() }) })});
+      sb.rpc('sozlu_remove',{p_user:b.dataset.rm}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
+    $('#bkp',box).addEventListener('click',function(){ var b=this; busy(b,true,'Hazırlanıyor…');
+      Promise.all([sb.from('sozlu_students').select('*'),loadMarks(null)]).then(function(q){
+        if(q[0].error) throw q[0].error;
+        var t=JSON.stringify({uygulama:'Atapedia Sözlü Takip',tarih:new Date().toISOString(),ogretmenler:all,siniflar:S.classes,ogrenciler:q[0].data||[],kayitlar:q[1]},null,1);
+        var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/json'})); a.download='sozlu-yedek-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove()},500); busy(b,false);
+      }).catch(function(e){busy(b,false); msg.textContent=errTr(e)});
+    });
   });
 }
 
 /* ---------- tek sınıf ---------- */
 function loadMarks(ids){
-  if(!ids.length) return Promise.resolve([]);
+  if(ids&&!ids.length) return Promise.resolve([]);
   var all=[];
   function page(from){
-    return sb.from('sozlu_marks').select('*').in('student_id',ids).order('id').range(from,from+999).then(function(r){
+    var q=sb.from('sozlu_marks').select('*'); if(ids) q=q.in('student_id',ids);
+    return q.order('id').range(from,from+999).then(function(r){
       if(r.error) throw r.error; all=all.concat(r.data||[]);
       return (r.data||[]).length===1000?page(from+1000):all;
     });
@@ -184,11 +204,14 @@ function viewClass(id){
     return sb.from('sozlu_students').select('*').eq('class_id',id).then(function(q){
       if(q.error) throw q.error; S.students=(q.data||[]).sort(sortStu);
       return loadMarks(S.students.map(function(s){return s.id}));
-    }).then(function(m){ S.marks=m; drawClass() });
+    }).then(function(m){ S.marks=m; S.owner=null;
+      if(S.cls.teacher_id===S.user.id) return drawClass();
+      return sb.from('sozlu_teachers').select('*').eq('user_id',S.cls.teacher_id).maybeSingle().then(function(t){ S.owner=t.data; drawClass() });
+    });
   }).catch(fail);
 }
 function drawClass(){
-  var c=S.cls; sub.textContent=c.name+' · '+S.students.length+' öğrenci';
+  var c=S.cls, own=S.owner?(S.owner.full_name||S.owner.username):''; sub.textContent=c.name+' · '+S.students.length+' öğrenci'+(own?' · Öğretmen: '+own:'');
   var h='<div class="card noprint"><div class="row sp"><div><a class="mute sm" href="#">← Sınıflarım</a><h2 style="margin-top:4px">'+esc(c.name)+'</h2></div>'+
     '<div class="row"><select id="per" aria-label="Dönem" style="width:auto"><option value="all">Bütün zamanlar</option><option value="month">Bu ay</option><option value="week">Bu hafta</option></select>'+
     '<button class="btn s" id="addS" type="button">+ Öğrenci ekle</button><button class="btn g s" id="csv" type="button">CSV indir</button><button class="btn g s" id="prt" type="button">Yazdır</button><button class="btn d s" id="delC" type="button">Sınıfı sil</button></div></div></div>';
