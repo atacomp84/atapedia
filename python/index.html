@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S8TU3fxVNw+27rls0fO/yBHqsOjAHs/Gbcgq96xyHJI=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/+gnA2j6bQe5wjSYNWDPjvisRjefurFlFaKSqBVG+vc=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -549,7 +549,7 @@ details.card>div{padding:0 16px 8px}
 .cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
 .spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
 .tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
-.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.reg{padding:7px 13px;font-size:13.5px;gap:0;flex:none;background:var(--lv);color:#fff}.reg[hidden]{display:none}@media (max-width:430px){.reg{padding:6px 11px;font-size:13px}.reg .rg-l{display:none}}@media (max-width:560px){.reg:not([hidden])~.books .bl-l{display:none}}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:520px){.books{padding:6px 10px;font-size:13px}}
 @media (max-width:340px){.books .bl-l{display:none}.books{padding:6px 8px}}
 /* telefonda tablolar kart olur: her satır bir kart, her değerin üstünde sütun adı (etiketleri cardTables() başlık satırından koyar) */
@@ -621,11 +621,12 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 26</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 27</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="crumb" id="crumb"></div>
+      <a class="pill-btn reg" id="regBtn" href="#hesap" hidden title="Kayıt ol ya da giriş yap">Kayıt ol<span class="rg-l">&nbsp;/ Giriş</span></a>
       <a class="pill-btn ghost books" id="booksLink" href="https://atapedia.com/" aria-label="atapedia.com ana sayfası" title="atapedia.com ana sayfası"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span class="bl-l">Ana sayfa</span></a>
       <button class="pill-btn ghost install" id="installBtn">Uygulamayı yükle</button>
       <button class="ib" id="shareBtn" aria-label="Bağlantıyı kopyala"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
@@ -1241,13 +1242,16 @@ async function accLoad0(){
   guestArm();
 }
 /* ---------- misafir uyarısı: giriş yapmayan (ya da onayı bekleyen) okur arada uyarılır ---------- */
-var GUEST={t:null,shown:0,first:20000,every:600000};
+var GUEST={t:null,shown:0,first:20000};
+function guestSeen(){ if(GUEST.shown) return true; try{ return !!sessionStorage.getItem('pyusta-gpop') }catch(e){ return false } }
 function guestKind(){ if(!ACCOUNTS||!ACC.ready||ACC.failed) return null; if(!ACC.user) return 'guest'; if(!accActive()) return 'pending'; return null }
 function guestClose(){ var o=$('#gpop'); if(o&&o.__close) o.__close() }
 function guestArm(){
   clearTimeout(GUEST.t);
+  var rb=$('#regBtn'); if(rb) rb.hidden=guestKind()!=='guest';
   if(!guestKind()){ guestClose(); return }
-  GUEST.t=setTimeout(function(){ guestPop(); guestArm() }, GUEST.shown?GUEST.every:GUEST.first);
+  if(guestSeen()) return; /* uyarı açılış başına bir kez; kapatılınca tekrar gelmez */
+  GUEST.t=setTimeout(function(){ guestPop(); if(!guestSeen()) guestArm() }, GUEST.first);
 }
 function guestPop(){
   var k=guestKind(), h=(location.hash||'').replace(/^#/,'');
@@ -1255,7 +1259,7 @@ function guestPop(){
   var g=k==='guest', prev=document.activeElement;
   var d=document.createElement('div'); d.id='gpop'; d.className='gpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','gpopT'); d.setAttribute('aria-describedby','gpopD');
   d.innerHTML='<div class="gbox"><h3 id="gpopT">'+(g?'Yetkisiz giriş yaptınız':'Kaydınız onay bekliyor')+'</h3><p id="gpopD">'+(g?'Giriş yapmadığınız için <b>öğretmeniniz sizi takip edemez</b>: okuduğunuz dersler ve ilerlemeniz yalnızca bu cihazda kalır. Öğretmeninizden aldığınız katılım koduyla kaydolun ya da giriş yapın.':'Öğretmeniniz kaydınızı onaylayana kadar <b>sizi takip edemez</b>. Bu sırada kitabı okumaya devam edebilirsiniz.')+'</p><div class="pbtns"><button class="pri" type="button" data-g="in">'+(g?'Giriş yap / Kayıt ol':'Hesabım')+'</button><button type="button" data-g="x">'+(g?'Misafir olarak devam et':'Tamam')+'</button></div></div>';
-  document.body.appendChild(d); GUEST.shown=Date.now();
+  document.body.appendChild(d); GUEST.shown=Date.now(); try{ sessionStorage.setItem('pyusta-gpop','1') }catch(e){}
   function close(){ if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown',onKey); if(prev&&prev.focus) try{prev.focus({preventScroll:true})}catch(e){} }
   function onKey(e){ if(e.key==='Escape') close(); else if(e.key==='Tab'){ var b=$$('button',d), i=b.indexOf(document.activeElement); if(e.shiftKey&&i<=0){e.preventDefault(); b[b.length-1].focus()} else if(!e.shiftKey&&i===b.length-1){e.preventDefault(); b[0].focus()} } }
   d.__close=close;
