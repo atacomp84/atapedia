@@ -66,6 +66,8 @@ textarea{min-height:150px;resize:vertical}
 .login{max-width:440px;margin:18px auto 0}
 .lock{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);margin-bottom:14px}
 .lock svg{width:26px;height:26px}
+.tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--rule)}.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 15px "IBM Plex Sans",sans-serif;padding:9px 10px;border-radius:999px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--btn);color:#fff}
+.hist .btn{flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .cls{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;transition:transform .15s,border-color .15s}
 .cls:hover{transform:translateY(-2px);border-color:var(--blue)}
@@ -141,6 +143,6 @@ footer a{color:#cfd8e8;text-decoration:none}
 <footer><div class="wrap"><span>© 2026 Atakan Üçler · atapedia.com</span><a href="/">Ana sayfaya dön</a></div></footer>
 <noscript><p style="padding:20px">Bu sayfa için JavaScript gerekir.</p></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../js/sozlu.js?v=1"></script>
+<script src="../js/sozlu.js?v=2"></script>
 </body>
 </html>

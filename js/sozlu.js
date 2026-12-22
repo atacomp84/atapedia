@@ -4,7 +4,7 @@
 if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}return}
 
 var URL_='https://cicldhkgxtbwkylfncvz.supabase.co', KEY='sb_publishable_IBHbyiiWpOVZ7glngE6XzQ_1scSOdSK';
-var ADMIN='admin@ptusta.app';
+var DOM='@sozlu.atapedia.app';
 var Q={p:['Derse aktif katıldı','Ödevini yaptı','Soruyu doğru cevapladı','Arkadaşına yardım etti','Derse hazırlıklı geldi'],
        n:['Ödevini yapmadı','Disiplinsiz hareket','Derse hazırlıksız geldi','Dersi dinlemedi','Soruyu cevaplayamadı']};
 var app=document.getElementById('app'), outBtn=document.getElementById('out'), sub=document.getElementById('sub');
@@ -23,12 +23,16 @@ function scoreColor(s){return s>100?'#7c3aed':s>=85?'#16a34a':s>=70?'#0a7eae':s>
 function errTr(e){
   var m=(e&&e.message||'')+' '+(e&&e.code||'');
   if(/42P01|PGRST205|sozlu_/.test(m)&&/find the table|does not exist|schema cache|42P01|PGRST205/.test(m)) return 'Sözlü Takip için veritabanı kurulumu henüz yapılmamış. Yöneticinin kurulum SQL’ini bir kez çalıştırması gerekir.';
-  if(/Invalid login/i.test(m)) return 'E-posta ya da parola hatalı.';
+  if(/Invalid login/i.test(m)) return 'Kullanıcı adı ya da parola hatalı.';
+  if(/already registered|already been registered/i.test(m)) return 'Bu kullanıcı adı alınmış; başka bir ad dene.';
+  if(/ayrılmış/i.test(m)) return 'Bu kullanıcı adı kullanılamaz; başka bir ad dene.';
+  if(/at least 6|Password should/i.test(m)) return 'Parola en az 6 karakter olmalı.';
+  if(/signups? (are )?(not allowed|disabled)/i.test(m)) return 'Yeni kayıt şu an kapalı.';
   if(/row-level security|42501|permission denied/i.test(m)) return 'Bu işlem için yetkin yok.';
   if(/Failed to fetch|NetworkError|network/i.test(m)) return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.';
   return 'İşlem yapılamadı: '+(e&&e.message||'bilinmeyen hata');
 }
-function pyMail(e){return e.replace('@','_at_').replace(/[^a-z0-9._-]/g,function(c){return '-'+c.charCodeAt(0).toString(16)})+'@ogretmen.pyusta.app'}
+function uname(v){v=(v||'').trim().toLowerCase(); return /^[a-z0-9._-]{3,20}$/.test(v)?v:null}
 function inPeriod(m){
   if(S.period==='all') return true;
   var d=new Date(m.day+'T00:00:00'), n=new Date(); n.setHours(0,0,0,0);
@@ -54,47 +58,64 @@ if(th) th.addEventListener('click',function(){
 });
 
 /* ---------- giriş ---------- */
-function viewLogin(msg){
+function viewLogin(msg,tab){
   outBtn.hidden=true; sub.textContent='Sınıflarındaki öğrencilere artı ve eksi ver, sözlü notunu takip et.';
+  var reg=tab==='reg';
   app.innerHTML='<div class="card login"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'+
-    '<h2>Öğretmen girişi</h2><p class="mute sm">Bu sayfa yalnızca öğretmenler içindir. Giriş yapmadan hiçbir sınıf ya da öğrenci bilgisi görüntülenmez. PT Usta ya da Python Usta öğretmen hesabınla gir.</p>'+
-    '<form id="fIn" autocomplete="on"><label for="em">E-posta</label><input id="em" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>'+
-    '<label for="pw">Parola</label><input id="pw" name="password" type="password" autocomplete="current-password" required>'+
-    '<div class="row" style="margin-top:18px"><button class="btn" type="submit">Giriş yap</button></div><p class="msg" id="inMsg" role="alert">'+esc(msg||'')+'</p></form>'+
-    '<p class="mute sm" style="margin:6px 0 0">Öğretmen hesabın yoksa <a href="../packet-tracer/#hesap">PT Usta</a> ya da <a href="../python/#hesap">Python Usta</a> üzerinden “Öğretmen kaydı” ile başvur; yönetici onayladıktan sonra buradan girebilirsin.</p></div>';
+    '<div class="tabs" role="tablist"><button type="button" role="tab" data-t="in" aria-selected="'+(!reg)+'">Giriş</button><button type="button" role="tab" data-t="reg" aria-selected="'+reg+'">Kayıt ol</button></div>'+
+    (reg?'<p class="mute sm">Sözlü Takip için ayrı bir hesap açılır. Kaydın yönetici onayladıktan sonra etkinleşir; onaydan önce hiçbir şey göremez ve ekleyemezsin.</p>'
+        :'<p class="mute sm">Bu sayfa yalnızca onaylı öğretmenler içindir. Giriş yapmadan hiçbir sınıf ya da öğrenci bilgisi görüntülenmez.</p>')+
+    '<form id="fIn" autocomplete="on">'+(reg?'<label for="fn">Ad soyad</label><input id="fn" name="name" maxlength="80" autocomplete="name" required>':'')+
+    '<label for="em">Kullanıcı adı</label><input id="em" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>'+
+    (reg?'<p class="mute sm" style="margin:6px 0 0">3–20 karakter: küçük harf, rakam, nokta, tire.</p>':'')+
+    '<label for="pw">Parola</label><input id="pw" name="password" type="password" minlength="6" autocomplete="'+(reg?'new-password':'current-password')+'" required>'+
+    (reg?'<label for="pw2">Parola (tekrar)</label><input id="pw2" type="password" minlength="6" autocomplete="new-password" required>':'')+
+    '<div class="row" style="margin-top:18px"><button class="btn" type="submit">'+(reg?'Kayıt ol':'Giriş yap')+'</button></div><p class="msg" id="inMsg" role="alert">'+esc(msg||'')+'</p></form></div>';
+  $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){viewLogin('',b.dataset.t)})});
   $('#fIn').addEventListener('submit',function(ev){
     ev.preventDefault();
-    var u=$('#em').value.trim().toLowerCase(), p=$('#pw').value, b=$('button[type=submit]',this), m=$('#inMsg');
-    var tries=u==='admin'?[ADMIN]:(u.indexOf('@')>0?(/\.pyusta\.app$/.test(u)||u===ADMIN?[u]:[u,pyMail(u)]):null);
-    if(!tries){m.textContent='Öğretmen e-posta adresini yaz.';return}
-    m.textContent=''; busy(b,true,'Giriş yapılıyor…');
-    (function next(i,last){
-      if(i>=tries.length){busy(b,false); m.textContent=errTr(last); return}
-      sb.auth.signInWithPassword({email:tries[i],password:p}).then(function(r){
-        if(r.error) return next(i+1,r.error);
-        start(r.data.user);
-      }).catch(function(e){busy(b,false); m.textContent=errTr(e)});
-    })(0,null);
+    var u=uname($('#em').value), p=$('#pw').value, b=$('button[type=submit]',this), m=$('#inMsg');
+    if(!u){m.textContent='Kullanıcı adı 3–20 karakter olmalı; yalnız küçük harf, rakam, nokta ve tire.';return}
+    if(reg&&p!==$('#pw2').value){m.textContent='İki parola aynı değil.';return}
+    if(p.length<6){m.textContent='Parola en az 6 karakter olmalı.';return}
+    m.textContent=''; busy(b,true,reg?'Kaydediliyor…':'Giriş yapılıyor…');
+    var name=reg?$('#fn').value.trim():'';
+    var q=reg?sb.auth.signUp({email:u+DOM,password:p,options:{data:{username:u,full_name:name,sozlu:true}}}):sb.auth.signInWithPassword({email:u+DOM,password:p});
+    q.then(function(r){
+      if(r.error){busy(b,false); m.textContent=errTr(r.error); return}
+      var user=r.data&&(r.data.user||(r.data.session&&r.data.session.user));
+      if(reg&&!(r.data&&r.data.session)){busy(b,false); m.textContent='Kayıt alındı ama oturum açılamadı. “Giriş” sekmesinden girmeyi dene.'; return}
+      if(!reg) return start(user);
+      sb.rpc('sozlu_join',{p_name:name}).then(function(j){ if(j.error){busy(b,false); m.textContent=errTr(j.error); return} start(user) });
+    }).catch(function(e){busy(b,false); m.textContent=errTr(e)});
   });
 }
 function start(user){
   S.user=user;
   app.innerHTML='<div class="card empty">Yükleniyor…</div>';
-  sb.from('profiles').select('*').eq('id',user.id).maybeSingle().then(function(r){
+  sb.from('sozlu_teachers').select('*').eq('user_id',user.id).maybeSingle().then(function(r){
     var p=r.data;
-    if(r.error||!p||(p.role!=='teacher'&&p.role!=='admin')){
-      /* öğretmen değil: oturumu kapat, hiçbir veri isteme */
+    if(r.error||!p){
+      /* Sözlü Takip hesabı değil: oturumu kapat, hiçbir veri isteme */
       S.user=null; S.profile=null;
-      return sb.auth.signOut().then(function(){ viewLogin(r.error?errTr(r.error):'Bu sayfa yalnızca öğretmenler içindir. Öğrenci hesabıyla ya da onay bekleyen hesapla girilemez.') });
+      return sb.auth.signOut().then(function(){ viewLogin(r.error?errTr(r.error):'Bu hesap Sözlü Takip’e kayıtlı değil.') });
     }
-    S.profile=p; outBtn.hidden=false; route();
+    S.profile=p; outBtn.hidden=false;
+    if(!p.approved) return viewWait();
+    route();
   });
+}
+function viewWait(){
+  sub.textContent=(S.profile.full_name||S.profile.username)+' · Onay bekleniyor';
+  app.innerHTML='<div class="card login"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Kaydın onay bekliyor</h2><p>Hesabın açıldı (kullanıcı adı: <b>'+esc(S.profile.username)+'</b>). Yönetici onayladıktan sonra sınıflarını oluşturabilirsin. Onaydan sonra bu sayfayı yenilemen yeterli.</p><div class="row"><button class="btn g" id="rf" type="button">Yenile</button></div></div>';
+  $('#rf').addEventListener('click',function(){start(S.user)});
 }
 outBtn.addEventListener('click',function(){ sb.auth.signOut().then(function(){ S={user:null,profile:null,classes:[],counts:{},cls:null,students:[],marks:[],period:'all'}; location.hash=''; viewLogin() }) });
 
 /* ---------- yönlendirme ---------- */
 function route(){
   if(!S.user||!S.profile) return viewLogin();
+  if(!S.profile.approved) return viewWait();
   var h=(location.hash||'').replace(/^#/,'');
   if(/^s-[0-9a-f-]{36}$/.test(h)) viewClass(h.slice(2)); else viewClasses();
 }
@@ -111,6 +132,7 @@ function viewClasses(){
     if(!S.classes.length) h+='<div class="card empty">Henüz sınıfın yok. “Yeni sınıf” ile ilk sınıfını oluştur (örnek: 10-A Bilişim).</div>';
     else h+='<div class="grid">'+S.classes.map(function(c){return '<a class="cls" href="#s-'+c.id+'"><b>'+esc(c.name)+'</b><span>'+(S.counts[c.id]||0)+' öğrenci</span></a>'}).join('')+'</div>';
     app.innerHTML=h;
+    if(S.profile.is_admin) adminCard();
     $('#addC').addEventListener('click',function(){
       var d=dlg('<h3>Yeni sınıf</h3><form id="fC"><label for="cn">Sınıfın adı</label><input id="cn" maxlength="60" placeholder="10-A Bilişim" required><p class="msg" role="alert"></p><div class="row" style="justify-content:flex-end"><button class="btn g" type="button" data-x>Vazgeç</button><button class="btn" type="submit">Oluştur</button></div></form>');
       $('#fC',d).addEventListener('submit',function(ev){
@@ -122,6 +144,24 @@ function viewClasses(){
       });
     });
   }).catch(fail);
+}
+
+/* ---------- yönetim: yalnız Sözlü Takip yöneticisi ---------- */
+function adminCard(){
+  var box=document.createElement('div'); box.className='card'; box.id='adm'; box.innerHTML='<h2>Yönetim</h2><p class="mute sm">Yükleniyor…</p>';
+  var old=$('#adm'); if(old) old.replaceWith(box); else app.appendChild(box);
+  sb.from('sozlu_teachers').select('*').order('created_at').then(function(r){
+    if(r.error){box.innerHTML='<h2>Yönetim</h2><p>'+esc(errTr(r.error))+'</p>';return}
+    var l=(r.data||[]).filter(function(t){return t.user_id!==S.user.id}), w=l.filter(function(t){return !t.approved});
+    box.innerHTML='<h2>Yönetim</h2><p class="mute sm">Sözlü Takip’e kimlerin girebileceğine sen karar verirsin. Onay bekleyen: <b>'+w.length+'</b></p>'+
+      (l.length?'<ul class="hist">'+l.map(function(t){return '<li><i class="'+(t.approved?'p':'n')+'">'+(t.approved?'✓':'?')+'</i><div>'+esc(t.full_name||t.username)+'<small>'+esc(t.username)+' · '+(t.approved?'onaylı':'onay bekliyor')+' · '+trDate(t.created_at)+'</small></div>'+
+        (t.approved?'<button class="x" type="button" data-ok="0" data-u="'+t.user_id+'">Onayı kaldır</button>':'<button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button>')+'<button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Sil</button></li>'}).join('')+'</ul>':'<p class="empty">Senden başka kayıtlı kimse yok.</p>')+'<p class="msg" role="alert"></p>';
+    $$('[data-ok]',box).forEach(function(b){b.addEventListener('click',function(){ b.disabled=true;
+      sb.rpc('sozlu_set',{p_user:b.dataset.u,p_ok:b.dataset.ok==='1'}).then(function(q){ if(q.error){b.disabled=false; $('.msg',box).textContent=errTr(q.error); return} adminCard() }) })});
+    $$('[data-rm]',box).forEach(function(b){b.addEventListener('click',function(){
+      if(!confirm('“'+b.dataset.n+'” hesabı, sınıfları ve bütün kayıtlarıyla birlikte silinsin mi? Bu işlem geri alınamaz.')) return; b.disabled=true;
+      sb.rpc('sozlu_remove',{p_user:b.dataset.rm}).then(function(q){ if(q.error){b.disabled=false; $('.msg',box).textContent=errTr(q.error); return} adminCard() }) })});
+  });
 }
 
 /* ---------- tek sınıf ---------- */
