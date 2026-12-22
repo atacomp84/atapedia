@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j+TNI4gQzAOBDPS/EoqUm1ux54EUO/Bp4LQuJvjRnCY=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Nh7cx1n+49fn8nl7vIN37PKMiNDbHiA5ZNzuaQeLx9g=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -623,7 +623,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 33</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 34</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1929,7 +1929,11 @@ async function supportPage(){
       var u={status:a}; if(a==='answered'){ u.reply=rp; u.replied_at=new Date().toISOString() } x=await ACC.sb.from('support_requests').update(u).eq('id',id) }
     if(x.error){ toast(supErr(x.error)); return } toast(a==='answered'?'Cevap gönderildi':a==='closed'?'İstek kapatıldı':a==='del'?'İstek silindi':'İstek yeniden açıldı'); supCount(); supportPage() }) });
 }
-async function pendCount(){ ACC.pend=0; if(!ACC.profile||ACC.profile.role!=='teacher') return; var r=await ACC.sb.from('profiles').select('id').eq('role','student').eq('approved',false); if(!r.error) ACC.pend=(r.data||[]).length; renderAcc() }
+/* yalnız BU kitaptaki sınıfların onay bekleyenleri sayılır (iki kitap aynı veritabanını paylaşır) */
+async function pendCount(){ ACC.pend=0; if(!ACC.profile||ACC.profile.role!=='teacher'||!ACC.user) return;
+  var c=await ACC.sb.from('classes').select('id').eq('teacher_id',ACC.user.id).eq('app',APP), ids=c.error?[]:(c.data||[]).map(function(x){return x.id});
+  if(ids.length){ var r=await ACC.sb.from('profiles').select('id').eq('role','student').eq('approved',false).in('class_id',ids); if(!r.error) ACC.pend=(r.data||[]).length }
+  renderAcc() }
 var BKT=['profiles','classes','progress','notes','activity','views','marks','homework','homework_status','support_requests'];
 async function backupAll(st){ var out={app:'Python Usta',version:(document.getElementById('appv')||{}).textContent||'',created_at:new Date().toISOString(),tables:{},errors:{}};
   for(var i=0;i<BKT.length;i++){ var tb=BKT[i], all=[], from=0; st('“'+tb+'” okunuyor…');
