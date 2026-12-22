@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v109NgeOY5Zkq3orEODA7mP0IX9A4oFpKw0hS98jLhU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sYVRMDpCEAGrlg3xGcWpvTnghZtDpOJiiRSv2NQjosw=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -620,7 +620,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 54</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 55</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1574,10 +1574,19 @@ async function studentPage(id){
   var ansRows=rows.filter(function(r){return r.kind==='answer'});
   if(ansRows.length) det+='<h4>Föy cevapları ('+ansRows.length+')</h4>'+ansGroups(ansRows);
   if(det) h+='<details class="cls sk-det"><summary><b>Ayrıntılı kayıtlar</b> <small class="sk-mut">günlük giriş saatleri, açılan bütün sayfalar, föy cevapları</small></summary>'+det+'</details>';
-  if(p.data.role==='student'&&p.data.class_id&&p.data.approved!==false) h+='<p style="margin:14px 0 0"><button class="pill-btn ghost" type="button" data-sap="0" style="padding:6px 14px;font-size:13px">Sınıftan çıkar</button></p>';
+  if(p.data.role==='student'&&p.data.class_id&&p.data.approved!==false) h+='<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="pill-btn ghost" type="button" id="pwReset" style="padding:6px 14px;font-size:13px">Şifresini sıfırla</button><button class="pill-btn ghost" type="button" data-sap="0" style="padding:6px 14px;font-size:13px">Sınıftan çıkar</button></p><div class="cls" id="pwOut" hidden style="border-color:#16a34a"></div>';
   view.innerHTML=h;
   $$('#skMk [data-mk]',view).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:id,name:name},+this.dataset.mk,function(){studentPage(id)}) })});
   $$('[data-mdel]',view).forEach(function(b){b.addEventListener('click',async function(){ if(!confirm('Bu kayıt silinsin mi?')) return; var x=await ACC.sb.from('marks').delete().eq('id',+this.dataset.mdel); if(x.error){toast(mkErr(x.error)); return} toast('Kayıt silindi'); studentPage(id) })});
+  var pwb=$('#pwReset',view); if(pwb) pwb.addEventListener('click',async function(){
+    var a=new Uint32Array(1); crypto.getRandomValues(a); var sug=String(100000+a[0]%900000);
+    var nm=p.data.full_name||p.data.username, pw=prompt(nm+' için yeni şifre (en az 6 karakter). Öneriyi kullanabilir ya da kendin yazabilirsin:',sug);
+    if(pw==null) return; pw=pw.trim(); if(pw.length<6||pw.length>72){ toast('Şifre en az 6 karakter olmalı'); return }
+    pwb.disabled=true; var x=await ACC.sb.rpc('reset_student_password',{p_user:id,p_pass:pw}); pwb.disabled=false;
+    if(x.error){ toast(/reset_student_password|PGRST202|42883/.test((x.error.message||'')+' '+(x.error.code||''))?'Şifre sıfırlama için veritabanı güncellemesi gerekli (migrations/2026-12-22f-sifre-sifirla.sql)':errTr(x.error)); return }
+    if(x.data!==true){ toast('Şifre değiştirilemedi: bu öğrenci senin sınıfında değil'); return }
+    var o=$('#pwOut',view); o.hidden=false; o.innerHTML='<h3 style="margin:0 0 6px">Şifre değiştirildi</h3><p style="margin:0">'+esc(nm)+' (@'+esc(p.data.username)+') artık şu şifreyle girer:</p><p style="margin:8px 0;font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all">'+esc(pw)+'</p><p class="sk-mut" style="margin:0;font-size:13px">Bu şifre bir daha gösterilmez; şimdi öğrenciye söyle. Unutursa yeniden sıfırlarsın.</p>';
+    o.scrollIntoView({block:'nearest'}); toast('Şifre değiştirildi') });
   $$('[data-sap]',view).forEach(function(b){b.addEventListener('click',async function(){ var ok=this.dataset.sap==='1';
     if(!ok&&!confirm(p.data.approved===false?'Bu öğrencinin kaydı reddedilsin mi?':'Öğrenci sınıftan çıkarılsın mı? Yeniden katılırsa tekrar onay gerekir.')) return;
     var x=await ACC.sb.rpc('approve_student',{p_user:id,p_ok:ok}); if(x.error){toast(errTr(x.error)); return} toast(ok?'Öğrenci onaylandı':'Öğrenci sınıftan çıkarıldı'); if(ok) studentPage(id); else go(adm?'yonetim':'sinifim') })});
