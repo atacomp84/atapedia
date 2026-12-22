@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CG2UBYlGBoxyXo+Ao/f/uGXG8NWxLQg6oDr1BIyKHcE=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-scTd+fnHwyxfeF3b79S+SBhR6Y/FNMMm4Tcc3FGY4MI=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -622,7 +622,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 29</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 30</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1400,6 +1400,8 @@ async function progressPush(){
 }
 /* ---------- öğretmen: sınıflarım ---------- */
 function pct(a,b){return b?Math.round(100*a/b):0}
+function nEx(){ return LESS.filter(function(x){return x.ex}).length }
+function hasEx(rows){ return rows.some(function(r){return r.ornek_done!=null}) }
 var NLESS=0;
 async function classesPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım']]);
@@ -1486,10 +1488,11 @@ async function fillClass(c){
   var avg=pct(rows.reduce(function(a,r){return a+r.lessons_done},0),rows.length*NLESS);
   var mk=await mkLoad(rows.map(function(r){return r.user_id}),function(){return c.id});
   var SM=await starsGet(c.id,monthFirst(-1)), star={}; (SM||[]).forEach(function(s){ (star[s.user_id]=star[s.user_id]||[]).push(STAR_K[s.kind][0]) });
+  var EXC=hasEx(rows), NX=nEx();
   var h='<div class="stat"><div><b>'+rows.length+'</b><small>öğrenci</small></div><div><b>%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><div><b>'+rows.filter(function(r){return r.last_seen&&Date.now()-new Date(r.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
   h+='<p style="margin:0 0 10px"><a class="pill-btn ghost" style="padding:6px 14px;font-size:13px" href="#cevap-'+c.id+'">Föy cevapları →</a></p>';
-  h+='<div class="sk-tw"><table class="ptab"><tr><th>Öğrenci</th><th>Dersler</th>'+(mk?'<th>Sözlü</th>':'')+'<th>Föy</th><th>Alıştırma</th><th>7 gün</th><th>Son görülme</th></tr>';
-  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a>'+(star[r.user_id]?' <span class="starm" title="'+esc(monthName(monthFirst(-1)))+' ayının öğrencisi: '+star[r.user_id].join(', ')+'">🏆</span>':'')+'<br><small style="color:var(--muted)">@'+esc(r.username)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td>'+(mk?'<td><div class="mkcell">'+(function(l){var s=mkScore(l);return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu">'+s+'</span>'})(mk[r.user_id]||[])+mkMini(mk[r.user_id])+(ACC.profile.role!=='teacher'?'':'<button type="button" class="mkb p" data-mk="1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Artı ver" title="Artı ver">+</button><button type="button" class="mkb n" data-mk="-1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Eksi ver" title="Eksi ver">−</button>')+'</div></td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600;font-size:13px;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td></tr>' });
+  h+='<div class="sk-tw"><table class="ptab"><tr><th>Öğrenci</th><th>Dersler</th>'+(mk?'<th>Sözlü</th>':'')+(EXC?'<th>2. örnek</th>':'')+'<th>Föy</th><th>Alıştırma</th><th>7 gün</th><th>Son görülme</th></tr>';
+  rows.forEach(function(r){ var st=skState(r.last_seen), lp=pct(r.lessons_done,NLESS); h+='<tr><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a>'+(star[r.user_id]?' <span class="starm" title="'+esc(monthName(monthFirst(-1)))+' ayının öğrencisi: '+star[r.user_id].join(', ')+'">🏆</span>':'')+'<br><small style="color:var(--muted)">@'+esc(r.username)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td><td><div class="bar sk-pb" style="--c:'+skPctColor(lp)+'"><i style="width:'+lp+'%"></i></div><span class="num">'+r.lessons_done+'/'+NLESS+'</span></td>'+(mk?'<td><div class="mkcell">'+(function(l){var s=mkScore(l);return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu">'+s+'</span>'})(mk[r.user_id]||[])+mkMini(mk[r.user_id])+(ACC.profile.role!=='teacher'?'':'<button type="button" class="mkb p" data-mk="1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Artı ver" title="Artı ver">+</button><button type="button" class="mkb n" data-mk="-1" data-id="'+r.user_id+'" data-nm="'+esc(r.full_name||r.username)+'" aria-label="Eksi ver" title="Eksi ver">−</button>')+'</div></td>':'')+(EXC?'<td class="num">'+(r.ornek_done||0)+'/'+NX+'</td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d!=null?r.minutes_7d+' dk':'—')+'</td><td style="color:'+st.c+';font-weight:600;font-size:13px;white-space:nowrap">'+(r.last_seen?fmtDate(r.last_seen):'Hiç girmedi')+'</td></tr>' });
   el.innerHTML=ph+h+'</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0"><span class="sk-dot" style="--c:#16a34a"></span>bugün <span class="sk-dot" style="--c:#d97706;margin-left:10px"></span>bu hafta <span class="sk-dot" style="--c:#dc2626;margin-left:10px"></span>7+ gündür yok <span class="sk-dot" style="--c:#94a3b8;margin-left:10px"></span>hiç girmedi · Karneyi açmak için öğrencinin adına ya da <b>Karne →</b> bağlantısına dokun.'+(mk?' Sözlü sütununda <b style="color:#16a34a">+</b> / <b style="color:#dc2626">−</b> ile gerekçeli artı ya da eksi verirsin; tarih ve gerekçe işaretin üzerine gelince görünür.':'')+'</p>'; bindAp();
   $$('[data-mk]',el).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:this.dataset.id,name:this.dataset.nm},+this.dataset.mk,function(){fillClass(c)}) })});
 }
@@ -1661,7 +1664,7 @@ async function reportPage(){
   var cof={}; rows.forEach(function(r){cof[r.user_id]=r.cid});
   var mk=await mkLoad(rows.map(function(r){return r.user_id}),function(id){return cof[id]});
   rows.forEach(function(r){ r.mk=mk?(mk[r.user_id]||[]):null; var c=mkCount(r.mk); r.mp=c.p; r.mn=c.n; r.ms=mk?mkScore(r.mk):null });
-  reportPage.d={rows:rows,cls:C.data,NL:NL,NF:NF,mk:!!mk}; rpRender();
+  reportPage.d={rows:rows,cls:C.data,NL:NL,NF:NF,mk:!!mk,ex:hasEx(rows),NX:nEx()}; rpRender();
 }
 function rpScore(a,b){ return (b.lessons_done-a.lessons_done)||(b.foys_done-a.foys_done)||(b.practice_ok-a.practice_ok)||((b.minutes_7d||0)-(a.minutes_7d||0)) }
 function rpRender(){
@@ -1690,11 +1693,11 @@ function rpRender(){
   h+='<div class="rp-sum"><div><b>'+L.length+'</b><small>'+(L.length===base.length?'öğrenci':base.length+' öğrenciden')+'</small></div><div><b style="color:'+skPctColor(avg)+'">%'+avg+'</b><small>ortalama ders ilerlemesi</small></div><p>'+esc(desc)+'</p>'+expBtns('rpEx')+'</div>';
   if(!base.length) h+='<p class="sk-mut">Henüz onaylı öğrencin yok.</p>';
   else if(!L.length) h+='<div class="cls rp-empty"><b>Bu filtreye uyan öğrenci yok.</b> 🎉</div>';
-  else { h+='<div class="sk-tw"><table class="ptab rp-t"><tr><th>Sıra</th><th>Öğrenci</th><th>Ders ilerlemesi</th><th>Föy</th><th>Alıştırma</th><th>7 gün</th>'+(D0.mk?'<th>Sözlü</th>':'')+'<th>Son görülme</th></tr>';
+  else { h+='<div class="sk-tw"><table class="ptab rp-t"><tr><th>Sıra</th><th>Öğrenci</th><th>Ders ilerlemesi</th>'+(D0.ex?'<th>2. örnek</th>':'')+'<th>Föy</th><th>Alıştırma</th><th>7 gün</th>'+(D0.mk?'<th>Sözlü</th>':'')+'<th>Son görülme</th></tr>';
     L.forEach(function(r){ var st=skState(r.last_seen), md=r.rank<=3&&base.length>3?['🥇','🥈','🥉'][r.rank-1]:'';
       h+='<tr><td><span class="rp-rk" style="--c:'+skPctColor(r.lp)+'">'+(md||r.rank)+'</span></td><td><span class="sk-dot" style="--c:'+st.c+'" title="'+esc(st.t)+'"></span><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><br><small class="sk-mut">'+esc(r.cls)+'</small> <a class="sk-kl" href="#ogrenci-'+r.user_id+'">Karne →</a></td>'
        +'<td><div class="rp-p"><div class="bar sk-pb" style="--c:'+skPctColor(r.lp)+'"><i style="width:'+r.lp+'%"></i></div><b style="color:'+skPctColor(r.lp)+'">%'+r.lp+'</b></div><small class="sk-mut">'+r.lessons_done+'/'+NL+' ders</small></td>'
-       +'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d?r.minutes_7d+' dk':'<span style="color:#dc2626">0</span>')+'</td>'
+       +(D0.ex?'<td class="num">'+(r.ornek_done||0)+'/'+D0.NX+'</td>':'')+'<td class="num">'+r.foys_done+'/'+NF+'</td><td class="num">'+r.practice_ok+'</td><td class="num">'+(r.minutes_7d?r.minutes_7d+' dk':'<span style="color:#dc2626">0</span>')+'</td>'
        +(D0.mk?'<td style="white-space:nowrap">'+mkSum(r.mk)+'</td>':'')+'<td style="color:'+st.c+';font-weight:600;white-space:nowrap" title="'+(r.last_seen?esc(fmtDate(r.last_seen)):'')+'">'+(r.last_seen?new Date(r.last_seen).toLocaleDateString('tr-TR'):'Hiç girmedi')+'</td></tr>' });
     h+='</table></div><p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sıra; tamamlanan ders, föy ve doğru alıştırma sayısına göre hesaplanır. Renkler: <span style="color:#dc2626">kırmızı %25 altı</span>, <span style="color:#d97706">turuncu %25–60</span>, <span style="color:#16a34a">yeşil %60 ve üstü</span>.</p>' }
   h+='<div class="cls" id="starCard"><p class="sk-mut">Ayın öğrencisi hesaplanıyor…</p></div>';
@@ -1704,8 +1707,8 @@ function rpRender(){
   var cn=RP.c==='all'?'Bütün sınıflar':((D0.cls.filter(function(c){return c.id===RP.c})[0]||{}).name||'');
   expBind('rpEx',function(){ var opt=$('#rpF').selectedOptions[0];
     return {file:'pyusta-rapor',title:'Python Usta — '+(opt?opt.textContent:'Rapor'),sub:cn+' · '+desc+' · '+new Date().toLocaleDateString('tr-TR'),
-      head:['Sıra','Ad soyad','Sınıf','Ders','Ders %','Föy','Alıştırma','Son 7 gün (dk)'].concat(D0.mk?['Sözlü notu','Artı','Eksi']:[]).concat(['Son görülme']),
-      rows:L.map(function(r){ return [r.rank,r.full_name||r.username,r.cls,r.lessons_done+'/'+NL,'%'+r.lp,r.foys_done+'/'+NF,r.practice_ok,r.minutes_7d||0].concat(D0.mk?[r.ms,r.mp,r.mn]:[]).concat([r.last_seen?fmtDate(r.last_seen):'Hiç girmedi']) })} });
+      head:['Sıra','Ad soyad','Sınıf','Ders','Ders %'].concat(D0.ex?['2. örnek']:[]).concat(['Föy','Alıştırma','Son 7 gün (dk)']).concat(D0.mk?['Sözlü notu','Artı','Eksi']:[]).concat(['Son görülme']),
+      rows:L.map(function(r){ return [r.rank,r.full_name||r.username,r.cls,r.lessons_done+'/'+NL,'%'+r.lp].concat(D0.ex?[(r.ornek_done||0)+'/'+D0.NX]:[]).concat([r.foys_done+'/'+NF,r.practice_ok,r.minutes_7d||0]).concat(D0.mk?[r.ms,r.mp,r.mn]:[]).concat([r.last_seen?fmtDate(r.last_seen):'Hiç girmedi']) })} });
 }
 function rpBindTabs(){ $$('.rp-tabs [data-tab]',view).forEach(function(b){ b.addEventListener('click',function(){ RP.tab=this.dataset.tab; rpRender() }) }) }
 function rpSozluData(D0){ var R=perRange(RP.per||'m'), base=D0.rows.filter(function(r){return RP.c==='all'||r.cid===RP.c});
