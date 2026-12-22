@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/dhq56u7XuwoPM00pJrl0xvrpXDtdrao325dmtOB0lc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hDJ/GUlpQ7klqhPnN4foFtUMFymYvbP82RMeb8ZCnw8=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -232,6 +232,9 @@ button{font:inherit;color:inherit}
 .mat .mt i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr;gap:0}
 .fq{margin:0 0 14px}
+.bsl{display:inline-block;max-width:100%;margin:2px 3px;padding:3px 8px;border:0;border-bottom:2px dashed var(--line);border-radius:6px 6px 0 0;background:var(--panel);color:var(--ink);font:600 15px/1.4 var(--sat);vertical-align:baseline}
+.bsl:focus{border-bottom-color:var(--lv);border-bottom-style:solid;outline:0}
+@media print{.bsl{background:none;border-bottom:1px solid #000;border-radius:0}}
 .fq textarea{display:block;width:100%;margin-top:6px;min-height:64px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:400 15px/1.5 var(--sat);resize:vertical}
 .fq textarea:focus{border-color:var(--lv);outline:0}
 .sol-gate{margin:28px 0 0;padding:18px;border-radius:14px;border:1.5px dashed var(--line2);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -621,7 +624,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 63</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 64</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -767,6 +770,15 @@ function enhance(root){czFill(root);
   $$('.fig',root).forEach(function(f){if(f.__z) return; f.__z=1; f.setAttribute('tabindex','0'); f.setAttribute('role','button'); f.setAttribute('aria-label','Şekli büyüt');
     var open=function(){var z=$('#zoom'); z.lastElementChild.innerHTML=f.innerHTML; z.classList.add('on')};
     f.addEventListener('click',open); f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); open()}});});
+  var rk=root.getAttribute&&root.getAttribute('data-k')||'';
+  if(/^foy-\d+$/.test(rk)&&!root.__nb){ root.__nb=1; var nj=0;
+    nbNodes(root).forEach(function(pr){ var n=pr[0], fr=document.createDocumentFragment();
+      n.nodeValue.split(NBRE).forEach(function(t,ix){
+        if(ix%2){ var k=rk+'-'+(100+nj++), inp=document.createElement('input'); inp.className='bsl'; inp.type='text'; inp.size=Math.max(10,Math.min(24,Math.round(t.length*.6)));
+          inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','off'); inp.setAttribute('spellcheck','false'); inp.setAttribute('aria-label','Cevabını yaz'); inp.value=(ST.ans[k]||'');
+          inp.addEventListener('input',function(){ST.ans[k]=inp.value; save()}); fr.appendChild(inp) }
+        else if(t) fr.appendChild(document.createTextNode(t)) });
+      n.parentNode.replaceChild(fr,n) }) }
   $$('.fq',root).forEach(function(f,i){
     $$('.ln',f).forEach(function(l){l.remove()});
     if($('textarea',f)) return;
@@ -775,6 +787,9 @@ function enhance(root){czFill(root);
     t.addEventListener('input',function(){ST.ans[k]=t.value; save()}); f.appendChild(t);
   });
 }
+var NBRE=/(\.{4,}|…{2,})/;
+function nbNodes(root){ var out=[]; $$('.step',root).forEach(function(st){ var w=document.createTreeWalker(st,NodeFilter.SHOW_TEXT,null), n;
+  while((n=w.nextNode())){ var pe=n.parentNode; if(NBRE.test(n.nodeValue)&&!(pe&&pe.closest&&pe.closest('pre,code,textarea,.cli,.fq'))) out.push([n,st]) } }); return out }
 function updScore(){var s=$('#score'); if(!s) return; var all=$$('.quiz',view), done=all.filter(function(q){return q.hasAttribute('data-res')}), ok=done.filter(function(q){return q.getAttribute('data-res')==='1'}); s.innerHTML='<span>'+done.length+' / '+all.length+' soru cevaplandı</span><b>'+ok.length+' doğru</b>';}
 var toastT; function toast(m){var t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on')},1800)}
 function copy(txt,msg){
@@ -1431,14 +1446,17 @@ async function classesPage(){
 /* ---------- föy cevapları: soru soru ---------- */
 function fqTexts(n){ var x=FOY[+n]; if(!x) return []; if(x._fq) return x._fq;
   var d=new DOMParser().parseFromString(x.foy_html||'','text/html');
-  return x._fq=$$('.fq',d).map(function(f){ $$('.ln,textarea',f).forEach(function(l){l.remove()}); return f.textContent.replace(/\s+/g,' ').trim() }) }
+  var a=$$('.fq',d).map(function(f){ $$('.ln,textarea',f).forEach(function(l){l.remove()}); return f.textContent.replace(/\s+/g,' ').trim() }), j=0;
+  nbNodes(d).forEach(function(pr){ var m=(pr[0].nodeValue.split(NBRE).length-1)/2, t=pr[1].textContent.replace(/\s+/g,' ').replace(/\.{4,}|…{2,}/g,'____').trim();
+    for(var q=0;q<m;q++) a[100+j++]='Adım '+t.replace(/^(\d+)\s*/,'$1: ')+(m>1?' ('+(q+1)+'. boşluk)':'') });
+  return x._fq=a }
 function ansSplit(key){ var k=key.replace(/^ans:/,''), m=/^(.*)-(\d+)$/.exec(k); return m?{r:m[1],i:+m[2]}:{r:k,i:0} }
 function ansGroups(rows){
   var G={}; rows.forEach(function(r){ var a=ansSplit(r.key); (G[a.r]=G[a.r]||[]).push({i:a.i,t:(r.value||{}).t||''}) });
   function ord(r){ var m=/^foy-(\d+)$/.exec(r); return m?+m[1]:1000 }
   return Object.keys(G).sort(function(a,b){return ord(a)-ord(b)||(a<b?-1:1)}).map(function(r){
     var m=/^foy-(\d+)$/.exec(r), q=m?fqTexts(m[1]):[], l=G[r].sort(function(a,b){return a.i-b.i});
-    return '<details class="card ansg"><summary><b>'+esc(routeTitle(r)||r)+'</b> <small class="sk-mut">'+l.length+(m&&q.length?' / '+q.length:'')+' cevap</small></summary><div class="ansb">'
+    return '<details class="card ansg"><summary><b>'+esc(routeTitle(r)||r)+'</b> <small class="sk-mut">'+l.length+(m&&Object.keys(q).length?' / '+Object.keys(q).length:'')+' cevap</small></summary><div class="ansb">'
       +l.map(function(a){ return '<div class="ansq"><p class="q">'+esc(q[a.i]||('Soru '+(a.i+1)))+'</p><div class="a">'+esc(a.t)+'</div></div>' }).join('')+'</div></details>' }).join('') }
 async function answersPage(cid,fno){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım','#sinifim'],['Föy cevapları']]);
@@ -1458,11 +1476,12 @@ async function answersPage(cid,fno){
   var h=head+'<p class="sk-mut" style="margin:0 0 12px">Bir föy seç; her sorunun altında bütün sınıfın cevapları alt alta görünür. Öğrenci cevabı yazdıkça buraya düşer.</p>'
     +'<div class="cls"><label for="ansF" style="display:block;font-weight:800;margin-bottom:6px">Föy</label><select id="ansF" style="width:100%">'+FOYNOS.map(function(n){ var k=by[n]?Object.keys(by[n].u).length:0; return '<option value="'+n+'"'+(n===cur?' selected':'')+'>Föy '+n+': '+esc(FOY[n].foy_title)+(k?' — '+k+' öğrenci yazdı':'')+'</option>' }).join('')+'</select>'
     +'<p style="margin:10px 0 0"><a class="sk-kl" href="#foy-'+cur+'">Föyü aç →</a> &nbsp; <a class="sk-kl" href="#cozum-'+cur+'">Çözümü aç →</a></p></div>';
-  var f=by[cur], q=fqTexts(cur), nq=Math.max(q.length,f?Math.max.apply(null,Object.keys(f.q).map(Number))+1:0);
+  var f=by[cur], q=fqTexts(cur), IXo={}; Object.keys(q).forEach(function(i){IXo[i]=1}); if(f) Object.keys(f.q).forEach(function(i){IXo[i]=1});
+  var IX=Object.keys(IXo).map(Number).sort(function(a,b){return a-b}), nq=IX.length;
   if(!f) h+='<div class="cls"><p class="sk-mut" style="margin:0">Bu föye henüz kimse cevap yazmadı.</p></div>';
   else{
-    h+='<div class="stat"><div><b>'+Object.keys(f.u).length+' / '+st.length+'</b><small>öğrenci cevap yazdı</small></div><div><b>'+nq+'</b><small>soru</small></div></div>';
-    for(var i=0;i<nq;i++){ var qa=f.q[i]||{}, yes=st.filter(function(r){return qa[r.user_id]}), no=st.filter(function(r){return !qa[r.user_id]});
+    h+='<div class="stat"><div><b>'+Object.keys(f.u).length+' / '+st.length+'</b><small>öğrenci cevap yazdı</small></div><div><b>'+nq+'</b><small>soru ve boşluk</small></div></div>';
+    for(var ii=0;ii<nq;ii++){ var i=IX[ii], qa=f.q[i]||{}, yes=st.filter(function(r){return qa[r.user_id]}), no=st.filter(function(r){return !qa[r.user_id]});
       h+='<div class="cls ansc"><h3>'+esc(q[i]||('Soru '+(i+1)))+'</h3>'
         +(yes.length?'<div class="ansl">'+yes.map(function(r){ return '<div class="ansr"><a href="#ogrenci-'+r.user_id+'">'+esc(r.full_name||r.username)+'</a><div class="a">'+esc(qa[r.user_id].value.t)+'</div></div>' }).join('')+'</div>':'<p class="sk-mut" style="margin:0">Bu soruya cevap yok.</p>')
         +(no.length&&yes.length?'<p class="sk-mut" style="font-size:12.5px;margin:10px 0 0">Yazmayanlar ('+no.length+'): '+no.map(function(r){return esc(r.full_name||r.username)}).join(', ')+'</p>':'')+'</div>' }
