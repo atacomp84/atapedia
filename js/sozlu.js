@@ -8,7 +8,7 @@ var DOM='@sozlu.atapedia.app';
 var Q={p:['Derse aktif katıldı','Ödevini yaptı','Soruyu doğru cevapladı','Arkadaşına yardım etti','Derse hazırlıklı geldi'],
        n:['Ödevini yapmadı','Disiplinsiz hareket','Derse hazırlıksız geldi','Dersi dinlemedi','Soruyu cevaplayamadı']};
 var app=document.getElementById('app'), outBtn=document.getElementById('out'), sub=document.getElementById('sub');
-var S={user:null,profile:null,classes:[],counts:{},cls:null,students:[],marks:[],period:'all'};
+var S={user:null,profile:null,classes:[],counts:{},cls:null,students:[],marks:[],period:'all',atab:'cls',ttab:'w',teachers:[]};
 var sb=null;
 
 /* ---------- yardımcılar ---------- */
@@ -106,11 +106,11 @@ function start(user){
   });
 }
 function viewWait(){
-  sub.textContent=(S.profile.full_name||S.profile.username)+' · Onay bekleniyor';
-  app.innerHTML='<div class="card login"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Kaydın onay bekliyor</h2><p>Hesabın açıldı (kullanıcı adı: <b>'+esc(S.profile.username)+'</b>). Yönetici onayladıktan sonra sınıflarını oluşturabilirsin. Onaydan sonra bu sayfayı yenilemen yeterli.</p><div class="row"><button class="btn g" id="rf" type="button">Yenile</button></div></div>';
+  var rej=!!S.profile.rejected; sub.textContent=(S.profile.full_name||S.profile.username)+(rej?' · Hesap askıda':' · Onay bekleniyor');
+  app.innerHTML='<div class="card login"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>'+(rej?'Hesabın askıda':'Kaydın onay bekliyor')+'</h2><p>'+(rej?'Yönetici bu hesabı reddetti ya da askıya aldı (kullanıcı adı: <b>'+esc(S.profile.username)+'</b>). Verilerine ulaşamazsın; yöneticiyle görüş.':'Hesabın açıldı (kullanıcı adı: <b>'+esc(S.profile.username)+'</b>). Yönetici onayladıktan sonra sınıflarını oluşturabilirsin. Onaydan sonra bu sayfayı yenilemen yeterli.')+'</p><div class="row"><button class="btn g" id="rf" type="button">Yenile</button></div></div>';
   $('#rf').addEventListener('click',function(){start(S.user)});
 }
-outBtn.addEventListener('click',function(){ sb.auth.signOut().then(function(){ S={user:null,profile:null,classes:[],counts:{},cls:null,students:[],marks:[],period:'all'}; location.hash=''; viewLogin() }) });
+outBtn.addEventListener('click',function(){ sb.auth.signOut().then(function(){ S={user:null,profile:null,classes:[],counts:{},cls:null,students:[],marks:[],period:'all',atab:'cls',ttab:'w',teachers:[]}; location.hash=''; viewLogin() }) });
 
 /* ---------- yönlendirme ---------- */
 function route(){
@@ -123,72 +123,88 @@ window.addEventListener('hashchange',route);
 function fail(e){ app.innerHTML='<div class="card"><h2>Bir sorun var</h2><p>'+esc(errTr(e))+'</p><div class="row"><button class="btn g" id="rt" type="button">Yeniden dene</button></div></div>'; $('#rt').addEventListener('click',route) }
 
 /* ---------- sınıflar ---------- */
-function viewClasses(){
-  sub.textContent=(S.profile.full_name?S.profile.full_name+' · ':'')+'Sınıflarım';
-  Promise.all([sb.from('sozlu_classes').select('*').order('name'), sb.from('sozlu_students').select('id,class_id')]).then(function(r){
-    if(r[0].error) return fail(r[0].error); if(r[1].error) return fail(r[1].error);
-    S.classes=r[0].data||[]; S.counts={}; (r[1].data||[]).forEach(function(s){S.counts[s.class_id]=(S.counts[s.class_id]||0)+1});
-    var h='<div class="card"><div class="row sp"><div><h2>Sınıflarım</h2><p class="mute sm" style="margin:0">Bir sınıfa dokun, öğrencilerini gör ve artı/eksi ver.</p></div><button class="btn" id="addC" type="button">+ Yeni sınıf</button></div></div>';
-    var mine=S.classes.filter(function(c){return c.teacher_id===S.user.id});
-    if(!mine.length) h+='<div class="card empty">Henüz sınıfın yok. “Yeni sınıf” ile ilk sınıfını oluştur (örnek: 10-A Bilişim).</div>';
-    else h+='<div class="grid">'+mine.map(function(c){return '<a class="cls" href="#s-'+c.id+'"><b>'+esc(c.name)+'</b><span>'+(S.counts[c.id]||0)+' öğrenci</span></a>'}).join('')+'</div>';
-    app.innerHTML=h;
-    if(S.profile.is_admin) adminCard();
-    $('#addC').addEventListener('click',function(){
-      var d=dlg('<h3>Yeni sınıf</h3><form id="fC"><label for="cn">Sınıfın adı</label><input id="cn" maxlength="60" placeholder="10-A Bilişim" required><p class="msg" role="alert"></p><div class="row" style="justify-content:flex-end"><button class="btn g" type="button" data-x>Vazgeç</button><button class="btn" type="submit">Oluştur</button></div></form>');
-      $('#fC',d).addEventListener('submit',function(ev){
-        ev.preventDefault(); var b=$('button[type=submit]',d); busy(b,true);
-        sb.from('sozlu_classes').insert({name:$('#cn',d).value.trim()}).select().single().then(function(r){
-          if(r.error){busy(b,false); $('.msg',d).textContent=errTr(r.error); return}
-          d.close(); location.hash='s-'+r.data.id;
-        });
-      });
+function newClass(shared){
+  var d=dlg('<h3>'+(shared?'Yeni ortak sınıf listesi':'Yeni sınıf')+'</h3>'+(shared?'<p class="mute sm">Ortak listeyi bütün onaylı öğretmenler görür; her öğretmen bu listede kendi artı/eksilerini tutar. Listeyi yalnız sen değiştirebilirsin.</p>':'')+
+    '<form id="fC"><label for="cn">Sınıfın adı</label><input id="cn" maxlength="60" placeholder="'+(shared?'10-A':'10-A Bilişim')+'" required><p class="msg" role="alert"></p><div class="row" style="justify-content:flex-end"><button class="btn g" type="button" data-x>Vazgeç</button><button class="btn" type="submit">Oluştur</button></div></form>');
+  $('#fC',d).addEventListener('submit',function(ev){
+    ev.preventDefault(); var b=$('button[type=submit]',d); busy(b,true);
+    var row={name:$('#cn',d).value.trim()}; if(shared) row.shared=true;
+    sb.from('sozlu_classes').insert(row).select().single().then(function(r){
+      if(r.error){busy(b,false); $('.msg',d).textContent=errTr(r.error); return}
+      d.close(); location.hash='s-'+r.data.id;
     });
+  });
+}
+function cards(l){return '<div class="grid">'+l.map(function(c){return '<a class="cls" href="#s-'+c.id+'"><b>'+esc(c.name)+'</b><span>'+(S.counts[c.id]||0)+' öğrenci'+(c.shared?' · ortak liste':'')+'</span></a>'}).join('')+'</div>'}
+function viewClasses(){
+  var adm=!!S.profile.is_admin;
+  sub.textContent=(S.profile.full_name?S.profile.full_name+' · ':'')+(adm?'Süper admin':'Sınıflarım');
+  Promise.all([sb.from('sozlu_classes').select('*').order('name'), sb.from('sozlu_students').select('id,class_id'), adm?sb.from('sozlu_teachers').select('*').order('created_at'):Promise.resolve({data:[]})]).then(function(r){
+    if(r[0].error) return fail(r[0].error); if(r[1].error) return fail(r[1].error); if(r[2].error) return fail(r[2].error);
+    S.classes=r[0].data||[]; S.counts={}; (r[1].data||[]).forEach(function(s){S.counts[s.class_id]=(S.counts[s.class_id]||0)+1}); S.teachers=r[2].data||[];
+    if(!adm) S.atab='cls';
+    var pend=S.teachers.filter(function(t){return !t.approved&&!t.rejected}).length;
+    var h=adm?'<div class="tabs2" role="tablist">'+[['cls','Sınıflarım'],['tch','Öğretmenler'+(pend?' ('+pend+')':'')],['ort','Ortak sınıf listeleri']].map(function(t){return '<button type="button" role="tab" data-at="'+t[0]+'" aria-selected="'+(S.atab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>':'';
+    app.innerHTML=h+'<div id="pane"></div>';
+    $$('[data-at]').forEach(function(b){b.addEventListener('click',function(){S.atab=b.dataset.at; viewClasses()})});
+    if(S.atab==='tch') paneTeachers(); else if(S.atab==='ort') paneShared(); else paneClasses();
   }).catch(fail);
+}
+function paneClasses(){
+  var mine=S.classes.filter(function(c){return c.teacher_id===S.user.id&&!c.shared}), ort=S.classes.filter(function(c){return c.shared});
+  var h='<div class="card"><div class="row sp"><div><h2>Sınıflarım</h2><p class="mute sm" style="margin:0">Bir sınıfa dokun, öğrencilerini gör ve artı/eksi ver.</p></div><button class="btn" id="addC" type="button">+ Yeni sınıf</button></div></div>';
+  h+=mine.length?cards(mine):'<div class="card empty">'+(ort.length?'Kendi açtığın sınıf yok. Aşağıdaki ortak listeleri kullanabilir ya da “Yeni sınıf” ile kendi sınıfını açabilirsin.':'Henüz sınıfın yok. “Yeni sınıf” ile ilk sınıfını oluştur (örnek: 10-A Bilişim).')+'</div>';
+  if(ort.length) h+='<div class="card" style="margin-top:22px"><h2>Ortak sınıf listeleri</h2><p class="mute sm" style="margin:0">Yöneticinin hazırladığı listeler. Burada verdiğin artı/eksileri yalnız sen görürsün.</p></div>'+cards(ort);
+  $('#pane').innerHTML=h;
+  $('#addC').addEventListener('click',function(){newClass(false)});
 }
 
 /* ---------- yönetim: yalnız süper admin ---------- */
-function adminCard(){
-  var box=document.createElement('div'); box.id='adm'; box.innerHTML='<div class="card"><h2>Yönetim</h2><p class="mute sm">Yükleniyor…</p></div>';
-  var old=$('#adm'); if(old) old.replaceWith(box); else app.appendChild(box);
-  sb.from('sozlu_teachers').select('*').order('created_at').then(function(r){
-    if(r.error){box.innerHTML='<div class="card"><h2>Yönetim</h2><p>'+esc(errTr(r.error))+'</p></div>';return}
-    var all=r.data||[], l=all.filter(function(t){return t.user_id!==S.user.id}), w=l.filter(function(t){return !t.approved}), ok=all.filter(function(t){return t.approved});
-    var nStu=0; Object.keys(S.counts).forEach(function(k){nStu+=S.counts[k]});
-    function clsOf(id){return S.classes.filter(function(c){return c.teacher_id===id})}
-    var h='<div class="card"><p class="eyebrow" style="color:var(--teal);margin-bottom:8px">Süper admin</p><h2>Yönetim</h2><p class="mute sm">Bütün öğretmenleri, sınıflarını ve öğrencilerini buradan yönetirsin. Öğretmenler yalnız kendi sınıflarını görür.</p>'+
-      '<div class="stats"><div><b>'+ok.length+'</b><span>öğretmen</span></div><div><b>'+S.classes.length+'</b><span>sınıf</span></div><div><b>'+nStu+'</b><span>öğrenci</span></div><div><b>'+w.length+'</b><span>onay bekleyen</span></div></div>'+
-      '<div class="row" style="margin-top:14px"><button class="btn g s" type="button" id="bkp">Yedeği indir</button></div><p class="msg" id="admMsg" role="alert"></p></div>';
-    h+='<div class="card"><h2>Onay bekleyen öğretmenler</h2>'+(w.length?'<ul class="hist">'+w.map(function(t){return '<li><i class="n">?</i><div>'+esc(t.full_name||t.username)+'<small>@'+esc(t.username)+' · '+trDate(t.created_at)+'</small></div><button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button><button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Reddet</button></li>'}).join('')+'</ul>':'<p class="mute sm" style="margin:6px 0 0">Bekleyen yok.</p>')+'</div>';
-    h+='<div class="card"><h2>Öğretmenler ve sınıfları</h2>'+(ok.length?'<ul class="hist">'+ok.map(function(t){
-      var cs=clsOf(t.user_id), me=t.user_id===S.user.id;
-      return '<li class="tch"><i class="p">'+(t.is_admin?'★':'✓')+'</i><div>'+esc(t.full_name||t.username)+(t.is_admin?' <span class="tag">süper admin</span>':'')+'<small>@'+esc(t.username)+' · '+trDate(t.created_at)+'</small>'+
-        '<span class="cl">'+(cs.length?cs.map(function(c){return '<a href="#s-'+c.id+'">'+esc(c.name)+' · '+(S.counts[c.id]||0)+'</a>'}).join(''):'<em>sınıfı yok</em>')+'</span></div>'+
-        (me||t.is_admin?'':'<button class="x" type="button" data-ok="0" data-u="'+t.user_id+'">Onayı kaldır</button><button class="x" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Hesabı sil</button>')+'</li>'}).join('')+'</ul>':'')+
-      '<p class="mute sm" style="margin:10px 0 0">Bir sınıfa dokununca açılır; o sınıfta sen de artı/eksi verebilir, öğrenci ekleyip silebilirsin.</p></div>';
-    box.innerHTML=h;
-    var msg=$('#admMsg',box);
-    $$('[data-ok]',box).forEach(function(b){b.addEventListener('click',function(){ b.disabled=true;
-      sb.rpc('sozlu_set',{p_user:b.dataset.u,p_ok:b.dataset.ok==='1'}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
-    $$('[data-rm]',box).forEach(function(b){b.addEventListener('click',function(){
-      if(!confirm('“'+b.dataset.n+'” hesabı, sınıfları ve bütün kayıtlarıyla birlikte silinsin mi? Bu işlem geri alınamaz.')) return; b.disabled=true;
-      sb.rpc('sozlu_remove',{p_user:b.dataset.rm}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
-    $('#bkp',box).addEventListener('click',function(){ var b=this; busy(b,true,'Hazırlanıyor…');
-      Promise.all([sb.from('sozlu_students').select('*'),loadMarks(null)]).then(function(q){
-        if(q[0].error) throw q[0].error;
-        var t=JSON.stringify({uygulama:'Atapedia Sözlü Takip',tarih:new Date().toISOString(),ogretmenler:all,siniflar:S.classes,ogrenciler:q[0].data||[],kayitlar:q[1]},null,1);
-        var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/json'})); a.download='sozlu-yedek-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove()},500); busy(b,false);
-      }).catch(function(e){busy(b,false); msg.textContent=errTr(e)});
-    });
+function paneShared(){
+  var ort=S.classes.filter(function(c){return c.shared});
+  $('#pane').innerHTML='<div class="card"><div class="row sp"><div><h2>Ortak sınıf listeleri</h2><p class="mute sm" style="margin:0">Okulun sınıf listelerini bir kez sen girersin; bütün onaylı öğretmenler kullanır. Her öğretmen kendi artı/eksilerini ayrı tutar.</p></div><button class="btn" id="addO" type="button">+ Yeni ortak sınıf</button></div></div>'+
+    (ort.length?cards(ort):'<div class="card empty">Henüz ortak liste yok. “Yeni ortak sınıf” ile ekle, sonra öğrenci listesini yapıştır.</div>');
+  $('#addO').addEventListener('click',function(){newClass(true)});
+}
+function paneTeachers(){
+  var all=S.teachers, G={w:all.filter(function(t){return !t.approved&&!t.rejected}),ok:all.filter(function(t){return t.approved}),no:all.filter(function(t){return !t.approved&&t.rejected})};
+  if(!G[S.ttab]) S.ttab='w';
+  var l=G[S.ttab];
+  var h='<div class="tabs3" role="tablist"><button type="button" class="w" data-tt="w" aria-selected="'+(S.ttab==='w')+'">Onay bekleyen ('+G.w.length+')</button><button type="button" class="ok" data-tt="ok" aria-selected="'+(S.ttab==='ok')+'">Onaylı ('+G.ok.length+')</button><button type="button" class="no" data-tt="no" aria-selected="'+(S.ttab==='no')+'">Reddedilen / askıda ('+G.no.length+')</button></div>'+
+    '<div class="card tt"><table><thead><tr><th>Öğretmen</th><th>Kullanıcı adı</th><th>Sınıf</th><th>Kayıt</th><th></th></tr></thead><tbody>'+
+    (l.length?l.map(function(t){
+      var n=S.classes.filter(function(c){return c.teacher_id===t.user_id&&!c.shared}).length, me=t.user_id===S.user.id, a='';
+      if(!me&&!t.is_admin){
+        if(S.ttab==='w') a='<button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button><button class="btn d s" type="button" data-ok="0" data-u="'+t.user_id+'">Reddet</button>';
+        else if(S.ttab==='ok') a='<button class="btn d s" type="button" data-ok="0" data-u="'+t.user_id+'">Askıya al</button>';
+        else a='<button class="btn s" type="button" data-ok="1" data-u="'+t.user_id+'">Onayla</button><button class="btn d s" type="button" data-rm="'+t.user_id+'" data-n="'+esc(t.username)+'">Hesabı sil</button>';
+      }
+      return '<tr><td class="t-nm"><b>'+esc(t.full_name||t.username)+'</b>'+(t.is_admin?' <span class="tag">süper admin</span>':'')+'<small class="mob mute"> · @'+esc(t.username)+' · '+trDate(t.created_at)+'</small></td><td class="hid">@'+esc(t.username)+'</td><td class="hid">'+n+'</td><td class="hid">'+trDate(t.created_at)+'</td><td class="t-ac"><div class="acts">'+a+'</div></td></tr>';
+    }).join(''):'<tr><td colspan="5" class="mute">Bu listede kimse yok.</td></tr>')+'</tbody></table></div>'+
+    '<p class="mute sm" style="margin-top:12px">Onayladığın öğretmen hemen kullanmaya başlar. Reddedilen ya da askıya alınan öğretmen giriş yapsa da verilerine ulaşamaz.</p>'+
+    '<div class="row"><button class="btn g s" type="button" id="bkp">Yedeği indir</button></div><p class="msg" id="admMsg" role="alert"></p>';
+  var pane=$('#pane'); pane.innerHTML=h; var msg=$('#admMsg');
+  $$('[data-tt]',pane).forEach(function(b){b.addEventListener('click',function(){S.ttab=b.dataset.tt; paneTeachers()})});
+  $$('[data-ok]',pane).forEach(function(b){b.addEventListener('click',function(){ b.disabled=true;
+    sb.rpc('sozlu_set',{p_user:b.dataset.u,p_ok:b.dataset.ok==='1'}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
+  $$('[data-rm]',pane).forEach(function(b){b.addEventListener('click',function(){
+    if(!confirm('“'+b.dataset.n+'” hesabı, sınıfları ve bütün kayıtlarıyla birlikte silinsin mi? Bu işlem geri alınamaz.')) return; b.disabled=true;
+    sb.rpc('sozlu_remove',{p_user:b.dataset.rm}).then(function(q){ if(q.error){b.disabled=false; msg.textContent=errTr(q.error); return} viewClasses() }) })});
+  $('#bkp').addEventListener('click',function(){ var b=this; busy(b,true,'Hazırlanıyor…');
+    Promise.all([sb.from('sozlu_students').select('*'),loadMarks(null,null)]).then(function(q){
+      if(q[0].error) throw q[0].error;
+      var t=JSON.stringify({uygulama:'Atapedia Sözlü Takip',tarih:new Date().toISOString(),ogretmenler:all,siniflar:S.classes,ogrenciler:q[0].data||[],kayitlar:q[1]},null,1);
+      var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/json'})); a.download='sozlu-yedek-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove()},500); busy(b,false);
+    }).catch(function(e){busy(b,false); msg.textContent=errTr(e)});
   });
 }
 
 /* ---------- tek sınıf ---------- */
-function loadMarks(ids){
+function loadMarks(ids,who){
   if(ids&&!ids.length) return Promise.resolve([]);
   var all=[];
   function page(from){
-    var q=sb.from('sozlu_marks').select('*'); if(ids) q=q.in('student_id',ids);
+    var q=sb.from('sozlu_marks').select('*'); if(ids) q=q.in('student_id',ids); if(who) q=q.eq('teacher_id',who);
     return q.order('id').range(from,from+999).then(function(r){
       if(r.error) throw r.error; all=all.concat(r.data||[]);
       return (r.data||[]).length===1000?page(from+1000):all;
@@ -203,19 +219,16 @@ function viewClass(id){
     S.cls=r.data;
     return sb.from('sozlu_students').select('*').eq('class_id',id).then(function(q){
       if(q.error) throw q.error; S.students=(q.data||[]).sort(sortStu);
-      return loadMarks(S.students.map(function(s){return s.id}));
-    }).then(function(m){ S.marks=m; S.owner=null;
-      if(S.cls.teacher_id===S.user.id) return drawClass();
-      return sb.from('sozlu_teachers').select('*').eq('user_id',S.cls.teacher_id).maybeSingle().then(function(t){ S.owner=t.data; drawClass() });
-    });
+      return loadMarks(S.students.map(function(s){return s.id}),S.user.id);
+    }).then(function(m){ S.marks=m; drawClass() });
   }).catch(fail);
 }
 function drawClass(){
-  var c=S.cls, own=S.owner?(S.owner.full_name||S.owner.username):''; sub.textContent=c.name+' · '+S.students.length+' öğrenci'+(own?' · Öğretmen: '+own:'');
-  var h='<div class="card noprint"><div class="row sp"><div><a class="mute sm" href="#">← Sınıflarım</a><h2 style="margin-top:4px">'+esc(c.name)+'</h2></div>'+
+  var c=S.cls, can=c.teacher_id===S.user.id||!!S.profile.is_admin; S.can=can; sub.textContent=c.name+' · '+S.students.length+' öğrenci'+(c.shared?' · ortak liste':'');
+  var h='<div class="card noprint"><div class="row sp"><div><a class="mute sm" href="#">← Sınıflar</a><h2 style="margin-top:4px">'+esc(c.name)+'</h2></div>'+
     '<div class="row"><select id="per" aria-label="Dönem" style="width:auto"><option value="all">Bütün zamanlar</option><option value="month">Bu ay</option><option value="week">Bu hafta</option></select>'+
-    '<button class="btn s" id="addS" type="button">+ Öğrenci ekle</button><button class="btn g s" id="csv" type="button">CSV indir</button><button class="btn g s" id="prt" type="button">Yazdır</button><button class="btn d s" id="delC" type="button">Sınıfı sil</button></div></div></div>';
-  if(!S.students.length) h+='<div class="card empty">Bu sınıfta öğrenci yok. “Öğrenci ekle” ile listeni yapıştır.</div>';
+    (can?'<button class="btn s" id="addS" type="button">+ Öğrenci ekle</button>':'')+'<button class="btn g s" id="csv" type="button">CSV indir</button><button class="btn g s" id="prt" type="button">Yazdır</button>'+(can?'<button class="btn d s" id="delC" type="button">Sınıfı sil</button>':'')+'</div></div></div>';
+  if(!S.students.length) h+='<div class="card empty">'+(can?'Bu sınıfta öğrenci yok. “Öğrenci ekle” ile listeni yapıştır.':'Bu ortak listede henüz öğrenci yok; yönetici ekleyecek.')+'</div>';
   else{
     h+='<div class="card"><table><thead><tr><th>No</th><th>Öğrenci</th><th>Not</th><th>Artı / Eksi</th><th class="noprint"></th></tr></thead><tbody>'+S.students.map(function(s){
       var l=marksOf(s.id), p=l.filter(function(m){return m.sign>0}).length, n=l.length-p, sc=score(l);
@@ -227,10 +240,10 @@ function drawClass(){
   }
   app.innerHTML=h;
   $('#per').value=S.period; $('#per').addEventListener('change',function(){S.period=this.value; drawClass()});
-  $('#addS').addEventListener('click',addStudents);
+  if(can) $('#addS').addEventListener('click',addStudents);
   $('#csv').addEventListener('click',csv);
   $('#prt').addEventListener('click',function(){window.print()});
-  $('#delC').addEventListener('click',delClass);
+  if(can) $('#delC').addEventListener('click',delClass);
   $$('[data-mk]').forEach(function(b){b.addEventListener('click',function(){markDlg(b.dataset.id,+b.dataset.mk)})});
   $$('[data-st]').forEach(function(b){b.addEventListener('click',function(){histDlg(b.dataset.st)})});
 }
@@ -256,7 +269,7 @@ function histDlg(id){
   var s=stu(id), l=S.marks.filter(function(m){return m.student_id===id}).sort(function(a,b){return a.day<b.day?1:a.day>b.day?-1:b.id-a.id}), sc=score(l);
   var d=dlg('<div class="row sp"><h3>'+esc(s.full_name)+'</h3><span class="sc" style="--c:'+scoreColor(sc)+'">'+sc+'</span></div><p class="mute sm">'+(s.no?'No: '+esc(s.no)+' · ':'')+'Bütün zamanlar · '+l.length+' kayıt</p>'+
     (l.length?'<ul class="hist">'+l.map(function(m){var v=pts(m);return '<li><i class="'+(m.sign>0?'p':'n')+'">'+(m.sign>0?'+':'−')+'</i><div>'+esc(m.reason)+'<small>'+trDate(m.day)+' · '+(v>0?'+':'−')+Math.abs(v)+' puan</small></div><button class="x" type="button" data-del="'+m.id+'">Sil</button></li>'}).join('')+'</ul>':'<p class="empty">Henüz kayıt yok.</p>')+
-    '<p class="msg" role="alert"></p><div class="row sp" style="margin-top:14px"><button class="btn d s" type="button" id="delS">Öğrenciyi sil</button><button class="btn g" type="button" data-x>Kapat</button></div>');
+    '<p class="msg" role="alert"></p><div class="row sp" style="margin-top:14px">'+(S.can?'<button class="btn d s" type="button" id="delS">Öğrenciyi sil</button>':'<span></span>')+'<button class="btn g" type="button" data-x>Kapat</button></div>');
   $$('[data-del]',d).forEach(function(b){b.addEventListener('click',function(){
     if(!confirm('Bu kayıt silinsin mi?')) return; b.disabled=true;
     sb.from('sozlu_marks').delete().eq('id',+b.dataset.del).then(function(r){
@@ -264,7 +277,7 @@ function histDlg(id){
       S.marks=S.marks.filter(function(m){return m.id!==+b.dataset.del}); d.close(); drawClass(); histDlg(id);
     });
   })});
-  $('#delS',d).addEventListener('click',function(){
+  if(S.can) $('#delS',d).addEventListener('click',function(){
     if(!confirm(s.full_name+' ve bütün sözlü kayıtları silinsin mi? Bu işlem geri alınamaz.')) return;
     sb.from('sozlu_students').delete().eq('id',id).then(function(r){
       if(r.error){$('.msg',d).textContent=errTr(r.error); return}
