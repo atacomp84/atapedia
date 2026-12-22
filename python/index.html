@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-scTd+fnHwyxfeF3b79S+SBhR6Y/FNMMm4Tcc3FGY4MI=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8oBWTujV3KtE+1MTd8MSpsXT5n0tENtsacjMEAeR3V4=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -622,7 +622,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 30</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 31</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1585,9 +1585,10 @@ async function studentPage(id){
     var x=await ACC.sb.rpc('approve_student',{p_user:id,p_ok:ok}); if(x.error){toast(errTr(x.error)); return} toast(ok?'Öğrenci onaylandı':'Öğrenci sınıftan çıkarıldı'); if(ok) studentPage(id); else go(adm?'yonetim':'sinifim') })});
 }
 /* ---------- sözlü artı / eksi ---------- */
-var MKQ={p:['Derse aktif katıldı','Ödevini yaptı','Soruyu doğru cevapladı','Arkadaşına yardım etti','Derse hazırlıklı geldi'],n:['Ödevini yapmadı','Disiplinsiz hareket','Derse hazırlıksız geldi','Dersi dinlemedi','Soruyu cevaplayamadı']};
+var MK20=/^\s*(disiplinsiz|(derste\s+)?oyun\s+oyn)/i;
+var MKQ={p:['Derse aktif katıldı','Ödevini yaptı','Soruyu doğru cevapladı','Arkadaşına yardım etti','Derse hazırlıklı geldi'],n:['Ödevini yapmadı','Disiplinsiz hareket','Derste oyun oynadı','Derse hazırlıksız geldi','Dersi dinlemedi','Soruyu cevaplayamadı']};
 function mkErr(e){ var s=(e&&(e.message||''))+' '+(e&&e.code||''); return /marks|42P01|PGRST205/.test(s)?'Sözlü için veritabanı güncellemesi gerekli (migrations/2026-12-18-sozlu-arti-eksi.sql)':errTr(e) }
-function mkPts(m){ return m.sign>0?10:(/^\s*disiplinsiz/i.test(m.reason||'')?-20:-10) }
+function mkPts(m){ return m.sign>0?10:(MK20.test(m.reason||'')?-20:-10) }
 function mkTip(m){ var v=mkPts(m); return (m.sign>0?'+ Artı':'− Eksi')+' ('+(v>0?'+':'−')+Math.abs(v)+' puan) · '+fmtDate(m.created_at)+'\n'+m.reason }
 function mkCount(l){ var p=0,n=0; (l||[]).forEach(function(m){ if(m.sign>0) p++; else n++ }); return {p:p,n:n} }
 function mkMini(l){ l=l||[]; if(!l.length) return ''; var c=mkCount(l), t=l.slice(0,8).map(function(m){return mkTip(m).replace('\n',': ')}).join('\n')+(l.length>8?'\n… ve '+(l.length-8)+' kayıt daha (Karne’de)':''); return '<span class="mkmini" title="'+esc(t)+'"><span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span></span>' }
@@ -1596,9 +1597,9 @@ function mkBadges(l,max){ l=l||[]; if(!l.length) return '<span class="sk-mut" st
   return '<span class="mks">'+s.map(function(m){ return '<button type="button" class="mk '+(m.sign>0?'p':mkPts(m)<-10?'n x':'n')+'" data-tip="'+esc(mkTip(m))+'" aria-label="'+esc(mkTip(m))+'">'+(m.sign>0?'+':'−')+'</button>' }).join('')+(s.length<l.length?'<small class="sk-mut"> +'+(l.length-s.length)+'</small>':'')+'</span>' }
 function mkScore(l){ return Math.max(0,(l||[]).reduce(function(s,m){return s+mkPts(m)},100)) }
 function mkScoreColor(s){ return s>100?'#7c3aed':s>=85?'#16a34a':s>=70?'#0a7eae':s>=50?'#d97706':'#dc2626' }
-function mkSum(l){ var c=mkCount(l), s=mkScore(l); return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu: 100’den başlar; her artı +10, her eksi −10, disiplinsiz hareket −20">'+s+'</span><span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span>' }
+function mkSum(l){ var c=mkCount(l), s=mkScore(l); return '<span class="mkscore" style="--c:'+mkScoreColor(s)+'" title="Sözlü notu: 100’den başlar; her artı +10, her eksi −10, disiplinsiz hareket ve derste oyun oynama −20">'+s+'</span><span class="mkc p">+'+c.p+'</span><span class="mkc n">−'+c.n+'</span>' }
 function mkScoreCard(l){ var c=mkCount(l), s=mkScore(l), col=mkScoreColor(s);
-  return '<div class="cls mksc" style="--c:'+col+'"><div class="ring" style="--p:'+Math.min(100,s)+'"><b>'+s+'</b></div><div><h3 style="margin:0 0 4px">Sözlü notum</h3><p style="margin:0 0 8px" class="sk-mut">100 puandan başlar; her <b style="color:#16a34a">artı +10</b>, her <b style="color:#dc2626">eksi −10</b>, <b style="color:#7f1d1d">disiplinsiz hareket −20</b>. Teslim edilmeyen ödevler otomatik eksi (−10) sayılır.</p>'
+  return '<div class="cls mksc" style="--c:'+col+'"><div class="ring" style="--p:'+Math.min(100,s)+'"><b>'+s+'</b></div><div><h3 style="margin:0 0 4px">Sözlü notum</h3><p style="margin:0 0 8px" class="sk-mut">100 puandan başlar; her <b style="color:#16a34a">artı +10</b>, her <b style="color:#dc2626">eksi −10</b>, <b style="color:#7f1d1d">disiplinsiz hareket ve derste oyun oynama −20</b>. Teslim edilmeyen ödevler otomatik eksi (−10) sayılır.</p>'
    +'<span class="mkc p">+'+c.p+' artı</span><span class="mkc n">−'+c.n+' eksi</span>'+(l.length?'<div style="margin-top:8px">'+mkBadges(l)+'</div><p class="sk-mut" style="font-size:12.5px;margin:6px 0 0">Tarihini ve gerekçesini görmek için işaretin üzerine gel ya da dokun. En yenisi solda.</p>':'')+'</div></div>' }
 async function mkLoad(ids,clsOf){ if(!ids.length) return {}; var hv=clsOf?hwVirtual(ids,clsOf).catch(function(){return null}):null; var r=await ACC.sb.from('marks').select('id,student_id,teacher_id,sign,reason,created_at').in('student_id',ids).order('created_at',{ascending:false});
   if(r.error){ console.warn('marks',r.error); return null } var o={}; (r.data||[]).forEach(function(m){ (o[m.student_id]=o[m.student_id]||[]).push(m) });
@@ -1622,7 +1623,7 @@ function mkDialog(st,sign,done){
   var d=document.createElement('div'); d.className='gpop mkpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','mkT');
   d.innerHTML='<form class="gbox" style="border-top-color:'+(pos?'#16a34a':'#dc2626')+'"><h3 id="mkT"><span class="mk '+(pos?'p':'n')+'" style="cursor:default">'+(pos?'+':'−')+'</span> '+esc(st.name)+' · '+(pos?'artı':'eksi')+' ver</h3>'
    +'<p class="sk-mut" style="font-size:13.5px">Gerekçe öğrenciye de görünür. Hazır gerekçelerden birine dokunabilir ya da kendin yazabilirsin.</p>'
-   +'<div class="mkq">'+q.map(function(x){return '<button type="button" data-r="'+esc(x)+'"'+(/^Disiplinsiz/.test(x)?' class="x"':'')+'>'+esc(x)+(pos?' (+10)':/^Disiplinsiz/.test(x)?' (−20)':' (−10)')+'</button>'}).join('')+'</div>'
+   +'<div class="mkq">'+q.map(function(x){return '<button type="button" data-r="'+esc(x)+'"'+(MK20.test(x)?' class="x"':'')+'>'+esc(x)+(pos?' (+10)':MK20.test(x)?' (−20)':' (−10)')+'</button>'}).join('')+'</div>'
    +'<textarea id="mkR" maxlength="200" rows="3" placeholder="Gerekçe (en az 2 karakter)" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></textarea>'
    +'<div class="err" id="mkE"></div><div class="pbtns"><button class="pri" type="submit" style="background:'+(pos?'#16a34a':'#dc2626')+';border-color:transparent">'+(pos?'+ Artı ver':'− Eksi ver')+'</button><button type="button" data-x>Vazgeç</button></div></form>';
   document.body.appendChild(d); var ta=$('#mkR',d); ta.focus();
@@ -1728,14 +1729,14 @@ function rpSozlu(D0){ var X=rpSozluData(D0), R=X.R, L=X.L;
      +'<td><span class="mkscore" style="--c:'+mkScoreColor(x.score)+'">'+x.score+'</span></td><td style="white-space:nowrap"><span class="mkc p">+'+x.p+'</span><span class="mkc n">−'+x.n+'</span></td>'
      +'<td class="num" style="font-weight:800;color:'+(x.net>0?'#16a34a':x.net<0?'#dc2626':'var(--muted)')+'">'+(x.net>0?'+':'')+x.net+'</td>'
      +'<td>'+(x.list.length?mkBadges(x.list,14):'<span class="sk-mut" style="font-size:12.5px">bu dönemde kayıt yok</span>')+'</td></tr>' }).join('')+'</table></div>'
-   +'<p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sözlü notu 100’den başlar ve bütün zamanların toplamıdır: artı +10, eksi −10, disiplinsiz hareket −20, teslim edilmeyen ödev −10. “Dönem puanı” yalnız seçilen dönemdeki değişimdir. Word ve PDF çıktısında gerekçeler tarihleriyle yazılır.</p>';
+   +'<p class="sk-mut" style="font-size:12.5px;margin:8px 0 0">Sözlü notu 100’den başlar ve bütün zamanların toplamıdır: artı +10, eksi −10, disiplinsiz hareket ve derste oyun oynama −20, teslim edilmeyen ödev −10. “Dönem puanı” yalnız seçilen dönemdeki değişimdir. Word ve PDF çıktısında gerekçeler tarihleriyle yazılır.</p>';
   return h }
 function rpSozluBind(D0){
   $('#rpP').addEventListener('change',function(){ RP.per=this.value; rpRender() });
   var rc=$('#rpC'); if(rc) rc.addEventListener('change',function(){ RP.c=this.value; rpRender() });
   var cn=RP.c==='all'?'Bütün sınıflar':((D0.cls.filter(function(c){return c.id===RP.c})[0]||{}).name||'');
   expBind('rsEx',function(){ var X=rpSozluData(D0);
-    return {file:'pyusta-sozlu',title:'Python Usta — Sözlü notları',sub:cn+' · '+X.R.t+' · sözlü notu 100’den başlar: artı +10, eksi −10, disiplinsiz hareket −20',
+    return {file:'pyusta-sozlu',title:'Python Usta — Sözlü notları',sub:cn+' · '+X.R.t+' · sözlü notu 100’den başlar: artı +10, eksi −10, disiplinsiz hareket ve derste oyun oynama −20',
       head:['Sıra','Ad soyad','Sınıf','Sözlü notu','Dönemde artı','Dönemde eksi','Dönem puanı','Dönemdeki gerekçeler'],
       rows:X.L.map(function(x,i){ return [i+1,x.r.full_name||x.r.username,x.r.cls,x.score,x.p,x.n,(x.net>0?'+':'')+x.net,
         x.list.slice().reverse().map(function(m){ var v=mkPts(m); return new Date(m.created_at).toLocaleDateString('tr-TR')+' '+(v>0?'+':'−')+Math.abs(v)+' '+m.reason }).join('\n')] })} });
