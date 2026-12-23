@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-g4bgkVGLJ+dcCYJt0TI9iKm6eCzXemfwtGGWaJYsxFU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/AstuAd17/5ipQJ2oJK4EokaW8Nm2a69vLY+yB4WO2c=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -557,6 +557,12 @@ details.card>div{padding:0 16px 8px}
 @media print{.gpop{display:none!important}}
 .sk-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sk-k{min-width:0}.sk-k b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(19px,2vw,25px)}.sk-ring{min-width:0}.sk-ring>div{min-width:0}.supb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--lv-soft,rgba(10,126,174,.08));font-weight:700;font-size:14px}.supb button{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.supb button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.rbk{margin-top:16px}
 .rbh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.55}.rbh>summary{cursor:pointer;font-weight:800;color:var(--ink)}.rbh h4{margin:12px 0 4px}.rbh ol{margin:4px 0;padding-left:22px}.rbh li{margin:3px 0}.rbh p{margin:6px 0}
+.sf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 -2px}.sf-top .pill-btn{padding:6px 14px;font-size:13px}
+.sf-b{display:flex;align-items:center;gap:10px;min-height:40px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sf-b i{flex:none;width:9px;height:9px;margin:0 4px;border:solid var(--muted);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
+.kapali .sf-b i{transform:rotate(-45deg)}.sf-b:focus-visible{outline:3px solid var(--lv);outline-offset:3px;border-radius:6px}
+.sf-oz{font-weight:500;font-size:13px;color:var(--muted)}.sf-oz b{color:#b45309;margin-left:6px}
+.cls.sf.kapali{padding:8px 16px}.cls.sf.kapali h3{margin:0}.kapali>.cbody,.kapali>h3 .pill-btn{display:none!important}
 .cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
 .spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
 .tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
@@ -631,7 +637,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 69</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 70</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1441,6 +1447,7 @@ function pct(a,b){return b?Math.round(100*a/b):0}
 function nEx(){ return LESS.filter(function(x){return x.ex}).length }
 function hasEx(rows){ return rows.some(function(r){return r.ornek_done!=null}) }
 var NLESS=0;
+function sfAcik(){ try{return JSON.parse(localStorage.getItem('ptusta-sinif-acik')||'{}')||{}}catch(e){return {}} }
 async function classesPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Sınıflarım']]);
   var p=ACC.profile;
@@ -1451,12 +1458,19 @@ async function classesPage(){
   var r=await ACC.sb.from('classes').select('id,name,school,join_code,created_at').eq('teacher_id',ACC.user.id).order('created_at');
   if(r.error){ view.innerHTML+='<p class="err">'+esc(errTr(r.error))+'</p>'; return }
   var h='<header class="lhead"><h1>Sınıflarım</h1></header>';
-  if(ACC.pend) h+='<div class="cls" style="border-left:6px solid #d97706"><h3 style="margin:0">'+ACC.pend+' öğrenci onayını bekliyor</h3><p style="margin:6px 0 0">Aşağıda sınıfının altındaki “Onay bekleyen öğrenciler” listesinden <b>Onayla</b> ya da <b>Reddet</b>. Onaylayana kadar çalışmalarını göremezsin.</p></div>';
+  if(ACC.pend) h+='<div class="cls" style="border-left:6px solid #d97706"><h3 style="margin:0">'+ACC.pend+' öğrenci onayını bekliyor</h3><p style="margin:6px 0 0">Aşağıda “onay bekliyor” yazan sınıfı aç; “Onay bekleyen öğrenciler” listesinden <b>Onayla</b> ya da <b>Reddet</b>. Onaylayana kadar çalışmalarını göremezsin.</p></div>';
   if(r.data.length) h+='<p style="margin:-4px 0 12px;display:flex;flex-wrap:wrap;gap:8px"><a class="pill-btn" href="#odevler">Ödev ver ve teslimleri işaretle →</a><a class="pill-btn ghost" href="#rapor">Raporlar →</a></p>';
   h+='<form id="fCls" class="auth" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:6px"><label style="flex:1;min-width:180px">Yeni sınıf<input id="cName" placeholder="10/A Bilişim" maxlength="40"></label><div class="pbtns" style="margin:0"><button class="pri" type="submit">Sınıf aç</button></div></form>';
   if(!r.data.length) h+='<p class="hint" style="color:var(--muted)">Henüz sınıfın yok. Bir sınıf aç; sana verilen katılım kodunu öğrencilerine söyle, kayıt olurken yazsınlar.</p>';
-  r.data.forEach(function(c){ h+='<div class="cls" data-id="'+c.id+'"><h3>'+esc(c.name)+' <span class="code">'+esc(c.join_code)+'</span><button class="pill-btn ghost" type="button" data-copy="'+esc(c.join_code)+'" style="padding:4px 12px;font-size:13px">Kodu kopyala</button><button class="pill-btn ghost delc" type="button" data-del="'+c.id+'" data-name="'+esc(c.name)+'">Sınıfı sil</button></h3><div class="cbody"><p style="color:var(--muted);margin:4px 0">Yükleniyor…</p></div></div>' });
+  var AC=sfAcik(), cok=r.data.length>1;
+  if(cok) h+='<div class="sf-top"><b>'+r.data.length+' sınıf</b><button class="pill-btn ghost" type="button" id="sfHep"></button></div>';
+  r.data.forEach(function(c){ var ac=c.id in AC?!!AC[c.id]:!cok; h+='<div class="cls sf'+(ac?'':' kapali')+'" data-id="'+c.id+'"><h3><button type="button" class="sf-b" aria-expanded="'+ac+'" aria-controls="sf-'+c.id+'"><i aria-hidden="true"></i><span>'+esc(c.name)+'</span></button><small class="sf-oz"></small> <span class="code">'+esc(c.join_code)+'</span><button class="pill-btn ghost" type="button" data-copy="'+esc(c.join_code)+'" style="padding:4px 12px;font-size:13px">Kodu kopyala</button><button class="pill-btn ghost delc" type="button" data-del="'+c.id+'" data-name="'+esc(c.name)+'">Sınıfı sil</button></h3><div class="cbody" id="sf-'+c.id+'"><p style="color:var(--muted);margin:4px 0">Yükleniyor…</p></div></div>' });
   view.innerHTML=h;
+  var hep=$('#sfHep'), hepYaz=function(){ if(hep) hep.textContent=$('.sf:not(.kapali)',view)?'Hepsini kapat':'Hepsini aç' }; hepYaz();
+  var sfAyar=function(el,ac){ el.classList.toggle('kapali',!ac); $('.sf-b',el).setAttribute('aria-expanded',ac); AC[el.dataset.id]=ac?1:0 };
+  var sfYaz=function(){ try{localStorage.setItem('ptusta-sinif-acik',JSON.stringify(AC))}catch(e){} hepYaz() };
+  $$('.sf-b',view).forEach(function(b){b.addEventListener('click',function(){ var el=this.closest('.sf'); sfAyar(el,el.classList.contains('kapali')); sfYaz() })});
+  if(hep) hep.addEventListener('click',function(){ var ac=!$('.sf:not(.kapali)',view); $$('.sf',view).forEach(function(el){sfAyar(el,ac)}); sfYaz() });
   $('#fCls').addEventListener('submit',busyForm($('#fCls'),'Açılıyor…',async function(e){e.preventDefault(); var n=$('#cName').value.trim(); if(n.length<2) return; var x=await ACC.sb.rpc('create_class',{p_name:n}); if(x.error){toast(errTr(x.error)); return} CZR=null; toast('Sınıf açıldı · kod: '+x.data.join_code); classesPage()}));
   $$('[data-copy]',view).forEach(function(b){b.addEventListener('click',function(){copy(this.dataset.copy,'Katılım kodu kopyalandı')})});
   $$('[data-del]',view).forEach(function(b){b.addEventListener('click',async function(){ var nm=this.dataset.name, id=this.dataset.del, box=this.closest('.cls'), k=box?$$('.ctab tr,.ptab tr',box).length:0;
@@ -1519,6 +1533,7 @@ async function fillClass(c){
   if(s.error){ el.innerHTML='<p class="err">'+esc(errTr(s.error))+'</p>'; return }
   var all=s.data||[]; NLESS=LESS.filter(function(x){return x.num!=='7.0'}).length; var NF=Object.keys(FOY).length;
   var pend=all.filter(function(r){return r.approved===false}), rows=all.filter(function(r){return r.approved!==false});
+  var oz=$('.sf[data-id="'+c.id+'"] .sf-oz',view); if(oz) oz.innerHTML=rows.length+' öğrenci'+(pend.length?' <b>'+pend.length+' onay bekliyor</b>':'');
   var ph='';
   if(pend.length) ph='<div class="pendq"><h4 style="margin:6px 0">Onay bekleyen öğrenciler ('+pend.length+')</h4><table class="ptab">'+pend.map(function(r){return '<tr><td>'+esc(r.full_name||r.username)+'<br><small style="color:var(--muted)">@'+esc(r.username)+'</small></td><td style="text-align:right;white-space:nowrap"><button class="pill-btn" type="button" data-ap="'+r.user_id+'" style="padding:6px 14px;font-size:13px">Onayla</button> <button class="pill-btn ghost" type="button" data-rj="'+r.user_id+'" style="padding:6px 14px;font-size:13px">Reddet</button></td></tr>'}).join('')+'</table></div>';
   function bindAp(){
