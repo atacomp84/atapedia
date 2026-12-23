@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/AstuAd17/5ipQJ2oJK4EokaW8Nm2a69vLY+yB4WO2c=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yDqy3g04X/3sl1AxXRU8MNMVZDRD7F1TeShxcnueYBI=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -557,6 +557,7 @@ details.card>div{padding:0 16px 8px}
 @media print{.gpop{display:none!important}}
 .sk-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sk-k{min-width:0}.sk-k b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(19px,2vw,25px)}.sk-ring{min-width:0}.sk-ring>div{min-width:0}.supb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--lv-soft,rgba(10,126,174,.08));font-weight:700;font-size:14px}.supb button{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.supb button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.rbk{margin-top:16px}
 .rbh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.55}.rbh>summary{cursor:pointer;font-weight:800;color:var(--ink)}.rbh h4{margin:12px 0 4px}.rbh ol{margin:4px 0;padding-left:22px}.rbh li{margin:3px 0}.rbh p{margin:6px 0}
+.pinl{display:block;margin-top:10px;font-weight:700;font-size:14px}.pini{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;letter-spacing:.2em;-webkit-text-security:disc}
 .sf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 -2px}.sf-top .pill-btn{padding:6px 14px;font-size:13px}
 .sf-b{display:flex;align-items:center;gap:10px;min-height:40px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sf-b i{flex:none;width:9px;height:9px;margin:0 4px;border:solid var(--muted);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
@@ -637,7 +638,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 70</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 71</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1459,13 +1460,14 @@ async function classesPage(){
   if(r.error){ view.innerHTML+='<p class="err">'+esc(errTr(r.error))+'</p>'; return }
   var h='<header class="lhead"><h1>Sınıflarım</h1></header>';
   if(ACC.pend) h+='<div class="cls" style="border-left:6px solid #d97706"><h3 style="margin:0">'+ACC.pend+' öğrenci onayını bekliyor</h3><p style="margin:6px 0 0">Aşağıda “onay bekliyor” yazan sınıfı aç; “Onay bekleyen öğrenciler” listesinden <b>Onayla</b> ya da <b>Reddet</b>. Onaylayana kadar çalışmalarını göremezsin.</p></div>';
-  if(r.data.length) h+='<p style="margin:-4px 0 12px;display:flex;flex-wrap:wrap;gap:8px"><a class="pill-btn" href="#odevler">Ödev ver ve teslimleri işaretle →</a><a class="pill-btn ghost" href="#rapor">Raporlar →</a></p>';
+  if(r.data.length) h+='<p style="margin:-4px 0 12px;display:flex;flex-wrap:wrap;gap:8px"><a class="pill-btn" href="#odevler">Ödev ver ve teslimleri işaretle →</a><a class="pill-btn ghost" href="#rapor">Raporlar →</a><button class="pill-btn ghost" type="button" id="pinSet">🔒 Artı / eksi kodu</button></p>';
   h+='<form id="fCls" class="auth" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:6px"><label style="flex:1;min-width:180px">Yeni sınıf<input id="cName" placeholder="10/A Bilişim" maxlength="40"></label><div class="pbtns" style="margin:0"><button class="pri" type="submit">Sınıf aç</button></div></form>';
   if(!r.data.length) h+='<p class="hint" style="color:var(--muted)">Henüz sınıfın yok. Bir sınıf aç; sana verilen katılım kodunu öğrencilerine söyle, kayıt olurken yazsınlar.</p>';
   var AC=sfAcik(), cok=r.data.length>1;
   if(cok) h+='<div class="sf-top"><b>'+r.data.length+' sınıf</b><button class="pill-btn ghost" type="button" id="sfHep"></button></div>';
   r.data.forEach(function(c){ var ac=c.id in AC?!!AC[c.id]:!cok; h+='<div class="cls sf'+(ac?'':' kapali')+'" data-id="'+c.id+'"><h3><button type="button" class="sf-b" aria-expanded="'+ac+'" aria-controls="sf-'+c.id+'"><i aria-hidden="true"></i><span>'+esc(c.name)+'</span></button><small class="sf-oz"></small> <span class="code">'+esc(c.join_code)+'</span><button class="pill-btn ghost" type="button" data-copy="'+esc(c.join_code)+'" style="padding:4px 12px;font-size:13px">Kodu kopyala</button><button class="pill-btn ghost delc" type="button" data-del="'+c.id+'" data-name="'+esc(c.name)+'">Sınıfı sil</button></h3><div class="cbody" id="sf-'+c.id+'"><p style="color:var(--muted);margin:4px 0">Yükleniyor…</p></div></div>' });
   view.innerHTML=h;
+  if($('#pinSet')) $('#pinSet').addEventListener('click',function(){pinSetup()});
   var hep=$('#sfHep'), hepYaz=function(){ if(hep) hep.textContent=$('.sf:not(.kapali)',view)?'Hepsini kapat':'Hepsini aç' }; hepYaz();
   var sfAyar=function(el,ac){ el.classList.toggle('kapali',!ac); $('.sf-b',el).setAttribute('aria-expanded',ac); AC[el.dataset.id]=ac?1:0 };
   var sfYaz=function(){ try{localStorage.setItem('ptusta-sinif-acik',JSON.stringify(AC))}catch(e){} hepYaz() };
@@ -1636,7 +1638,7 @@ async function studentPage(id){
   if(p.data.role==='student'&&p.data.class_id&&p.data.approved!==false) h+='<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="pill-btn ghost" type="button" id="pwReset" style="padding:6px 14px;font-size:13px">Şifresini sıfırla</button><button class="pill-btn ghost" type="button" data-sap="0" style="padding:6px 14px;font-size:13px">Sınıftan çıkar</button></p><div class="cls" id="pwOut" hidden style="border-color:#16a34a"></div>';
   view.innerHTML=h;
   $$('#skMk [data-mk]',view).forEach(function(b){b.addEventListener('click',function(){ mkDialog({id:id,name:name},+this.dataset.mk,function(){studentPage(id)}) })});
-  $$('[data-mdel]',view).forEach(function(b){b.addEventListener('click',async function(){ if(!confirm('Bu kayıt silinsin mi?')) return; var x=await ACC.sb.from('marks').delete().eq('id',+this.dataset.mdel); if(x.error){toast(mkErr(x.error)); return} toast('Kayıt silindi'); studentPage(id) })});
+  $$('[data-mdel]',view).forEach(function(b){b.addEventListener('click',function(){ mkDelete(+this.dataset.mdel,function(){studentPage(id)}) })});
   var pwb=$('#pwReset',view); if(pwb) pwb.addEventListener('click',async function(){
     var a=new Uint32Array(1); crypto.getRandomValues(a); var sug=String(100000+a[0]%900000);
     var nm=p.data.full_name||p.data.username, pw=prompt(nm+' için yeni şifre (en az 6 karakter). Öneriyi kullanabilir ya da kendin yazabilirsin:',sug);
@@ -1684,6 +1686,33 @@ async function mkLoad(ids,clsOf){ if(!ids.length) return {}; var hv=clsOf?hwVirt
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.mk'); if(b){ if(cur===b&&e.detail) {} show(b) } else if(cur) hide() });
   addEventListener('scroll',hide,true); addEventListener('hashchange',hide);
 })();
+/* artı/eksi kodu: denetim veritabanında (göç 19); kod burada ya da cihazda saklanmaz */
+var PINM={yanlis:'Kod yanlış.',kilit:'Çok fazla yanlış deneme yapıldı. 5 dakika sonra yeniden dene.',yetki:'Bu işlem için yetkin yok.',bicim:'Kod 4 ile 8 rakam arasında olmalı.'};
+function pinHas(){ return ACC.sb.rpc('has_mark_pin').then(function(x){return x.error?null:!!x.data},function(){return null}) }
+function pinIn(id,l){ return '<label class="pinl" for="'+id+'">'+l+'<input id="'+id+'" class="pini" type="text" inputmode="numeric" autocomplete="off" maxlength="8" spellcheck="false"></label>' }
+function pinBox(o){ /* {title,html,btn,color,focus,send:async(kutu)->hata metni|''} */
+  var prev=document.activeElement, d=document.createElement('div'); d.className='gpop mkpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','pnT');
+  d.innerHTML='<form class="gbox"'+(o.color?' style="border-top-color:'+o.color+'"':'')+'><h3 id="pnT">'+esc(o.title)+'</h3>'+o.html+'<div class="err" id="pnE" role="alert"></div><div class="pbtns"><button class="pri" type="submit"'+(o.color?' style="background:'+o.color+';border-color:transparent"':'')+'>'+esc(o.btn)+'</button><button type="button" data-x>Vazgeç</button></div></form>';
+  document.body.appendChild(d); $('.pini',d).focus();
+  function close(){ if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown',onKey); if(prev&&prev.focus) try{prev.focus({preventScroll:true})}catch(e){} }
+  function onKey(e){ if(e.key==='Escape') close() }
+  document.addEventListener('keydown',onKey); d.addEventListener('click',function(e){ if(e.target===d) close() }); $('[data-x]',d).addEventListener('click',close);
+  $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var b=$('button.pri',d); b.disabled=true; var m; try{ m=await o.send(d) }catch(x){ m=errTr(x) } b.disabled=false; if(m) $('#pnE',d).textContent=m; else close() });
+}
+async function pinSetup(done){
+  var has=await pinHas(); if(has===null){ toast('Önce veritabanı güncellemesi (göç 19) çalıştırılmalı'); return }
+  pinBox({title:has?'Artı / eksi kodunu değiştir':'Artı / eksi kodu belirle',btn:'Kaydet',
+    html:'<p class="sk-mut" style="font-size:13.5px">Bu kodu belirledikten sonra artı ya da eksi verirken ve bir kaydı silerken her seferinde kod sorulur. PT Usta ve Python Usta’da aynı kod geçerlidir. Kodu öğrencilerin yanında yazma.</p>'+(has?pinIn('pnO','Şimdiki kod'):'')+pinIn('pnN','Yeni kod (4 ile 8 rakam)')+pinIn('pnR','Yeni kod, bir daha'),
+    send:async function(d){ var n=$('#pnN',d).value.trim(); if(!/^[0-9]{4,8}$/.test(n)) return PINM.bicim; if(n!==$('#pnR',d).value.trim()) return 'Yeni kodlar birbirini tutmuyor.';
+      var x=await ACC.sb.rpc('set_mark_pin',{p_old:has?$('#pnO',d).value.trim():'',p_new:n}); if(x.error) return errTr(x.error); if(x.data!=='ok') return x.data==='yanlis'?'Şimdiki kod yanlış.':PINM[x.data]||'Kaydedilemedi.';
+      toast('Kod kaydedildi'); if(done) done(); return '' }});
+}
+async function mkDelete(mid,done){
+  var has=await pinHas(), ok=function(){ toast('Kayıt silindi'); done() };
+  if(!has){ if(!confirm('Bu kayıt silinsin mi?')) return; var x=await ACC.sb.from('marks').delete().eq('id',mid); if(x.error){toast(mkErr(x.error)); return} ok(); return }
+  pinBox({title:'Bu kayıt silinsin mi?',btn:'Sil',color:'#dc2626',html:pinIn('pnD','Artı / eksi kodu'),
+    send:async function(d){ var x=await ACC.sb.rpc('delete_mark',{p_id:mid,p_pin:$('#pnD',d).value.trim()}); if(x.error) return errTr(x.error); if(x.data!=='ok') return PINM[x.data]||'Silinemedi.'; ok(); return '' }});
+}
 function mkDialog(st,sign,done){
   var pos=sign>0, prev=document.activeElement, q=pos?MKQ.p:MKQ.n;
   var d=document.createElement('div'); d.className='gpop mkpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','mkT');
@@ -1691,8 +1720,9 @@ function mkDialog(st,sign,done){
    +'<p class="sk-mut" style="font-size:13.5px">Gerekçe öğrenciye de görünür. Hazır gerekçelerden birine dokunabilir ya da kendin yazabilirsin.</p>'
    +'<div class="mkq">'+q.map(function(x){return '<button type="button" data-r="'+esc(x)+'"'+(MK20.test(x)?' class="x"':'')+'>'+esc(x)+(pos?' (+10)':MK20.test(x)?' (−20)':' (−10)')+'</button>'}).join('')+'</div>'
    +'<textarea id="mkR" maxlength="200" rows="3" placeholder="Gerekçe (en az 2 karakter)" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit"></textarea>'
-   +'<div class="err" id="mkE"></div><div class="pbtns"><button class="pri" type="submit" style="background:'+(pos?'#16a34a':'#dc2626')+';border-color:transparent">'+(pos?'+ Artı ver':'− Eksi ver')+'</button><button type="button" data-x>Vazgeç</button></div></form>';
-  document.body.appendChild(d); var ta=$('#mkR',d); ta.focus();
+   +'<div id="mkP" hidden>'+pinIn('mkPin','Artı / eksi kodu')+'</div>'
+   +'<div class="err" id="mkE" role="alert"></div><div class="pbtns"><button class="pri" type="submit" style="background:'+(pos?'#16a34a':'#dc2626')+';border-color:transparent">'+(pos?'+ Artı ver':'− Eksi ver')+'</button><button type="button" data-x>Vazgeç</button></div></form>';
+  document.body.appendChild(d); var ta=$('#mkR',d); ta.focus(); var hp=pinHas(); hp.then(function(v){ $('#mkP',d).hidden=!v });
   function close(){ if(d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown',onKey); if(prev&&prev.focus) try{prev.focus({preventScroll:true})}catch(e){} }
   function onKey(e){ if(e.key==='Escape') close() }
   document.addEventListener('keydown',onKey);
@@ -1701,7 +1731,8 @@ function mkDialog(st,sign,done){
   $$('.mkq button',d).forEach(function(b){ b.addEventListener('click',function(){ ta.value=this.dataset.r; ta.focus() }) });
   $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var r=ta.value.trim(); if(r.length<2){ $('#mkE',d).textContent='Gerekçe yaz'; return }
     var bt=$('button.pri',d); bt.disabled=true;
-    var x=await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
+    var pin=await hp, x=pin?await ACC.sb.rpc('give_mark',{p_student:st.id,p_sign:sign,p_reason:r,p_pin:$('#mkPin',d).value.trim()}):await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
+    if(pin&&!x.error&&x.data!=='ok'){ bt.disabled=false; $('#mkE',d).textContent=PINM[x.data]||'Kaydedilemedi.'; $('#mkPin',d).select(); return }
     if(x.error){ bt.disabled=false; $('#mkE',d).textContent=mkErr(x.error); return }
     close(); toast(st.name+(pos?' için artı kaydedildi':' için eksi kaydedildi')); if(done) done() });
 }
