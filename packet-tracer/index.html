@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a8Nq8JN9VIYXjmglx0c/V9fN9fWQYeYoZAk+aoyFAYU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q/YP38gTaI09enZOb9aueeQj4VDeck26Mn3F2JQ2Pyc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -639,7 +639,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 74</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 75</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1358,10 +1358,11 @@ function accPage(){
     if(p&&p.role==='student'&&p.approved===false) h+=ACC.cls?'<div class="cls"><h3>Kaydın öğretmeninin onayını bekliyor</h3><p><b>'+esc(ACC.cls.name)+'</b> sınıfının öğretmeni kaydını onayladığında çalışmaların öğretmenine görünür. Öğretmenine kaydolduğunu haber ver; bu sırada kitabı okuyabilirsin.</p><div class="pbtns"><button class="pri" type="button" id="aChk">Onay durumunu kontrol et</button></div></div>':'<div class="cls"><h3>Bir sınıfa katılman gerekiyor</h3><p>Hesabın bir sınıfa bağlı değil. Öğretmeninden aldığın katılım kodunu aşağıya yaz; öğretmenin onaylayınca çalışmaların ona görünür.</p></div>';
     h+='<p style="margin:4px 0 14px"><a class="pill-btn" href="#'+(p&&accActive()&&p.role!=='student'?accHome():'ana-sayfa')+'">'+(p&&accActive()&&p.role==='admin'?'Yönetim sayfası':p&&accActive()&&p.role==='teacher'?'Sınıflarım':'Kitaba dön')+'</a></p>';
     if(p&&p.role==='student'&&p.approved!==false&&ACC.cls) h+=mkStudentCard()+'<p style="margin:0 0 14px"><a class="pill-btn" href="#odevlerim">Ödevlerim →</a></p>';
+    if(p&&p.role==='teacher'&&accActive()) h+='<div class="cls" id="pinKart"><h3>🔒 Artı / eksi kodu</h3><p class="sk-mut" id="pinDrm">Yükleniyor…</p><div class="pbtns"><button class="pri" type="button" id="pinHes" hidden></button></div></div>';
     if(p&&p.role==='student') h+='<form id="fJoin"><label>'+(ACC.cls?'Başka bir sınıfa geç (yeni öğretmenin onaylayana kadar takip edilmezsin)':'Sınıfa katıl')+' — katılım kodu<input id="jCode" placeholder="ABC123" autocapitalize="characters" maxlength="8"></label><div class="err" id="jErr"></div><div class="pbtns"><button class="pri" type="submit">Katıl</button></div></form>';
     h+='<form id="fName" style="margin-top:18px"><label>Ad soyad<input id="nName" value="'+esc(p?p.full_name:'')+'" maxlength="60"></label><div class="pbtns"><button type="submit">Adımı güncelle</button></div></form>';
     h+='<p class="hint" style="margin-top:16px">İlerlemen: '+Object.keys(ST.done).length+' ders, '+Object.keys(ST.foy).length+' föy tamamlandı · '+(PROG.on?'bulutla eşitleniyor':'yalnızca bu cihazda')+'</p></div>';
-    view.innerHTML=h; view.className='view'; mkStudentFill();
+    view.innerHTML=h; view.className='view'; mkStudentFill(); pinKart();
     var fj=$('#fJoin'); if(fj) fj.addEventListener('submit',async function(e){e.preventDefault(); var code=$('#jCode').value.trim().toUpperCase(); if(!code) return; var r=await ACC.sb.rpc('join_class',{code:code}); if(r.error){$('#jErr').textContent=errTr(r.error); return} await accLoad(); toast(accActive()?r.data+' sınıfına katıldın':r.data+' sınıfına başvurdun; öğretmenin onaylayınca takip başlar'); go('hesap')});
     var ck=$('#aChk'); if(ck) ck.addEventListener('click',async function(){ await accLoad(); if(accActive()){ toast('Onaylandı, hoş geldin'); go(accHome()) } else { toast('Henüz onaylanmadı'); accPage() } });
     $('#fName').addEventListener('submit',async function(e){e.preventDefault(); var n=$('#nName').value.trim(); var r=await ACC.sb.from('profiles').update({full_name:n}).eq('id',ACC.user.id); if(r.error) toast(errTr(r.error)); else {toast('Ad güncellendi'); await accLoad(); accPage()}});
@@ -1701,6 +1702,11 @@ function pinBox(o){ /* {title,html,btn,color,focus,send:async(kutu)->hata metni|
   function onKey(e){ if(e.key==='Escape') close() }
   document.addEventListener('keydown',onKey); d.addEventListener('click',function(e){ if(e.target===d) close() }); $('[data-x]',d).addEventListener('click',close);
   $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var b=$('button.pri',d); b.disabled=true; var m; try{ m=await o.send(d) }catch(x){ m=errTr(x) } b.disabled=false; if(m) $('#pnE',d).textContent=m; else close() });
+}
+async function pinKart(){ /* öğretmen: Hesabım sayfasında kodu belirle / değiştir */
+  var d=$('#pinDrm'), b=$('#pinHes'); if(!d) return; var v=await pinHas();
+  d.textContent=v===null?'Kod durumu okunamadı. Sayfayı yenileyip yeniden dene.':v?'Kodun belirlenmiş. Artı ya da eksi verirken ve bir kaydı silerken sorulur. Değiştirmek için şimdiki kodunu bilmen gerekir.':'Henüz kodun yok; hesabın açıkken bilgisayara oturan herkes artı ya da eksi verebilir.';
+  b.hidden=v===null; b.textContent=v?'Kodu değiştir':'Kod belirle'; b.onclick=function(){ pinSetup(pinKart) };
 }
 async function pinSetup(done){
   var has=await pinHas(); if(has===null){ toast('Önce veritabanı güncellemesi (göç 19) çalıştırılmalı'); return }
