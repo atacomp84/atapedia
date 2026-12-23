@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m1R14VRYJ/UBaDmePaDuaPwDENmhuQM5nEbf33VQMxE=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dAL0y7yn6YzAHfn6maVGtREmUGRDMmqPa9Z2c8PWawk=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -640,7 +640,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 40</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 41</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1349,7 +1349,7 @@ async function accSignOut(){ try{ await ACC.sb.auth.signOut() }catch(e){} PROG.o
 function vUser(u){ return /^[a-z0-9._]{3,20}$/.test(u) }
 function accPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Hesabım']]);
-  if(!ACCOUNTS){ view.innerHTML='<header class="lhead"><h1>Hesabım</h1></header><p>Hesaplar yalnızca <a href="https://ptusta.netlify.app">ptusta.netlify.app</a> adresinde çalışır.</p>'; view.className='view'; return }
+  if(!ACCOUNTS){ view.innerHTML='<header class="lhead"><h1>Hesabım</h1></header><p>Hesaplar yalnızca <a href="https://atapedia.com">atapedia.com</a> adresinde çalışır.</p>'; view.className='view'; return }
   if(ACC.failed||!ACC.ready){ gatePage(); return }
   var p=ACC.profile;
   if(ACC.user){
