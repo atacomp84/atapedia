@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4ngfup6w0pYsDUMMmmpY4XjiybGFF4DJPrWv5QRMnZ0=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uFHy2WWi3utUW7TpxnesaWe80Q6t/Jszkj2uiCXI1hE=' 'sha256-v4sNAN2kDfHZlvxtVQanFIyXKbNtaxJKfcivx6HMK0k=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Python Usta — Python Eğitim Kitabı</title>
@@ -641,7 +641,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 42</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 43</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1691,6 +1691,8 @@ async function mkLoad(ids,clsOf){ if(!ids.length) return {}; var hv=clsOf?hwVirt
 })();
 /* artı/eksi kodu: denetim veritabanında (göç 19); kod burada ya da cihazda saklanmaz */
 var PINM={yanlis:'Kod yanlış.',kilit:'Çok fazla yanlış deneme yapıldı. 5 dakika sonra yeniden dene.',yetki:'Bu işlem için yetkin yok.',bicim:'Kod 4 ile 8 rakam arasında olmalı.'};
+/* tek OUT parametreli işlev PostgREST'ten {r:'ok'} olarak döner */
+async function pinRpc(f,a){ var x=await ACC.sb.rpc(f,a), d=x.data; if(Array.isArray(d)) d=d[0]; if(d&&typeof d==='object') d=d.r; return {error:x.error,data:d} }
 function pinHas(){ return ACC.sb.rpc('has_mark_pin').then(function(x){return x.error?null:!!x.data},function(){return null}) }
 function pinIn(id,l){ return '<label class="pinl" for="'+id+'">'+l+'<input id="'+id+'" class="pini" type="text" inputmode="numeric" autocomplete="off" maxlength="8" spellcheck="false"></label>' }
 function pinBox(o){ /* {title,html,btn,color,focus,send:async(kutu)->hata metni|''} */
@@ -1707,14 +1709,14 @@ async function pinSetup(done){
   pinBox({title:has?'Artı / eksi kodunu değiştir':'Artı / eksi kodu belirle',btn:'Kaydet',
     html:'<p class="sk-mut" style="font-size:13.5px">Bu kodu belirledikten sonra artı ya da eksi verirken ve bir kaydı silerken her seferinde kod sorulur. Kod yalnız bu kitaptaki hesabın için geçerlidir. Kodu öğrencilerin yanında yazma.</p>'+(has?pinIn('pnO','Şimdiki kod'):'')+pinIn('pnN','Yeni kod (4 ile 8 rakam)')+pinIn('pnR','Yeni kod, bir daha'),
     send:async function(d){ var n=$('#pnN',d).value.trim(); if(!/^[0-9]{4,8}$/.test(n)) return PINM.bicim; if(n!==$('#pnR',d).value.trim()) return 'Yeni kodlar birbirini tutmuyor.';
-      var x=await ACC.sb.rpc('set_mark_pin',{p_old:has?$('#pnO',d).value.trim():'',p_new:n}); if(x.error) return errTr(x.error); if(x.data!=='ok') return x.data==='yanlis'?'Şimdiki kod yanlış.':PINM[x.data]||'Kaydedilemedi.';
+      var x=await pinRpc('set_mark_pin',{p_old:has?$('#pnO',d).value.trim():'',p_new:n}); if(x.error) return errTr(x.error); if(x.data!=='ok') return x.data==='yanlis'?'Şimdiki kod yanlış.':PINM[x.data]||'Kaydedilemedi.';
       toast('Kod kaydedildi'); if(done) done(); return '' }});
 }
 async function mkDelete(mid,done){
   var has=await pinHas(), ok=function(){ toast('Kayıt silindi'); done() };
   if(!has){ if(!confirm('Bu kayıt silinsin mi?')) return; var x=await ACC.sb.from('marks').delete().eq('id',mid); if(x.error){toast(mkErr(x.error)); return} ok(); return }
   pinBox({title:'Bu kayıt silinsin mi?',btn:'Sil',color:'#dc2626',html:pinIn('pnD','Artı / eksi kodu'),
-    send:async function(d){ var x=await ACC.sb.rpc('delete_mark',{p_id:mid,p_pin:$('#pnD',d).value.trim()}); if(x.error) return errTr(x.error); if(x.data!=='ok') return PINM[x.data]||'Silinemedi.'; ok(); return '' }});
+    send:async function(d){ var x=await pinRpc('delete_mark',{p_id:mid,p_pin:$('#pnD',d).value.trim()}); if(x.error) return errTr(x.error); if(x.data!=='ok') return PINM[x.data]||'Silinemedi.'; ok(); return '' }});
 }
 function mkDialog(st,sign,done){
   var pos=sign>0, prev=document.activeElement, q=pos?MKQ.p:MKQ.n;
@@ -1736,7 +1738,7 @@ function mkDialog(st,sign,done){
   $$('.mkq button',d).forEach(function(b){ b.addEventListener('click',function(){ ta.value=this.dataset.r; ta.focus() }) });
   $('form',d).addEventListener('submit',async function(e){ e.preventDefault(); var r=ta.value.trim(); if(r.length<2){ $('#mkE',d).textContent='Gerekçe yaz'; return }
     var bt=$('button.pri',d); bt.disabled=true;
-    var pin=await hp, x=pin?await ACC.sb.rpc('give_mark',{p_student:st.id,p_sign:sign,p_reason:r,p_pin:$('#mkPin',d).value.trim()}):await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
+    var pin=await hp, x=pin?await pinRpc('give_mark',{p_student:st.id,p_sign:sign,p_reason:r,p_pin:$('#mkPin',d).value.trim()}):await ACC.sb.from('marks').insert({student_id:st.id,sign:sign,reason:r});
     if(pin&&!x.error&&x.data!=='ok'){ bt.disabled=false; $('#mkE',d).textContent=PINM[x.data]||'Kaydedilemedi.'; $('#mkPin',d).select(); return }
     if(x.error){ bt.disabled=false; $('#mkE',d).textContent=mkErr(x.error); return }
     close(); toast(st.name+(pos?' için artı kaydedildi':' için eksi kaydedildi')); if(done) done() });
