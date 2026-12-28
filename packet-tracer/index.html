@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jpP5OOVwtVuSqXaQ0RSquqWS7+Gmu5acvFsI/TrHIg0=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ctf+mR9w9BvmfTqrMDnB56hq83NDdA+XupxFCSphkVw=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -621,6 +621,13 @@ details.kkq{border:1px solid var(--task-b);background:var(--task);border-radius:
 details.kkq>summary{cursor:pointer;padding:9px 12px;line-height:1.5}details.kkq>summary b{color:var(--task-i)}
 details.kkq>div{padding:0 12px 10px;line-height:1.55}
 .kkq>.ogr-kilit{margin:0 12px 10px}details.kkq[open]>summary{border-bottom:1px solid var(--task-b);margin-bottom:9px}
+/* renkli başlık etiketleri (sürüm 79): rengi etiketRenk() yazının kendisine göre verir */
+.et,.kkh .kkb.et,.kg>span.et,details.kkq>summary b.et{--ec:#334155;display:inline-block;background:var(--ec);color:#fff;font:700 13.5px/1.35 var(--sat);letter-spacing:0;text-transform:none;border-radius:7px;padding:4px 10px;margin:0 7px 3px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.kkh .kkb.et{font-size:15px;font-weight:900;padding:5px 12px;margin:0}
+.et.e-komut{--ec:#c2410c!important}.et.e-neden{--ec:#7c3aed!important}.et.e-oku{--ec:#0f766e!important}.et.e-yer{--ec:#1d4ed8!important}.et.e-sonuc{--ec:#be185d!important}.et.e-kontrol{--ec:#15803d!important}.et.e-dikkat{--ec:#b91c1c!important}.et.e-sira{--ec:#a16207!important}
+.kk{border-top:0;overflow:hidden}.kkh{margin:-13px -16px 12px;padding:11px 16px;background:color-mix(in srgb,#c2410c 11%,var(--panel));border-bottom:2px solid #c2410c}.kkh>code{font-size:17px;font-weight:700}
+.kk table.kkp th{background:#334155;color:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media (max-width:640px){.kkh{margin:-12px -12px 11px;padding:10px 12px}}
 .kx.kxp{border-left-color:var(--life-i,#9a7b22);background:var(--life)}.kx.kxp>.kxh{color:var(--life-i,#9a7b22)}
 .kx .kxn{margin:4px 0 8px;font-size:.95em;line-height:1.55}
 .cli.pv{opacity:.92}.cli.pv .bar span{color:#e0c27a}
@@ -640,7 +647,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 78</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 79</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -765,7 +772,9 @@ document.addEventListener('click',async function(ev){ var t=ev.target.closest&&e
   (CZR.rel[g]=CZR.rel[g]||{}); if(on) CZR.rel[g][c]=1; else delete CZR.rel[g][c];
   $$('.czbar[data-g="'+g+'"]').forEach(function(b){b.innerHTML=czBarHtml(g)});
   toast(on?'Çözüm sınıfa açıldı':'Çözüm sınıfa kapatıldı') });
-function enhance(root){czFill(root);
+var ETK={'Yeni komut':'komut','Neden gerekli?':'neden','Senaryo:':'neden','Türkçe oku:':'oku','Nerede yazılır?':'yer','Hangi modda?':'yer','Amaç:':'yer','Yazınca ne olur?':'sonuc','Nasıl kontrol ederim?':'kontrol','Kontrol':'kontrol','Dikkat:':'dikkat','Sıra sende:':'sira'};
+function etiketRenk(root){ $$('.kkb,.kg>span,p>b:first-child,details.kkq>summary>b',root).forEach(function(b){ var k=ETK[b.textContent.trim()]||(b.parentNode.className==='kg'?'sonuc':''), o=b.previousSibling; if(k&&!(o&&o.textContent.trim())) b.classList.add('et','e-'+k) }) }
+function enhance(root){czFill(root); etiketRenk(root);
   $$('.cli',root).forEach(function(c){
     if($('.cp',c)) return; var b=document.createElement('button'); b.className='cp'; b.textContent='Kopyala'; b.type='button';
     b.addEventListener('click',function(){
