@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aaX3TmhJ0Cgwhg3XUlVByfchrMEtMry2eAin/pxaigM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HniENAm+mZoVMuBWx53FgrbzPFCPoWnY+ZkeUMbT9ks=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT Usta — Packet Tracer Eğitim Kitabı</title>
@@ -693,6 +693,17 @@ details.card>div{padding:0 16px 8px}
 .okuma .akis .quiz{margin:12px 0}
 .akis .basla,.okuma .akis .adim .adb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:8px 22px;margin-top:4px;border-radius:999px;background:var(--c);color:var(--uz);font:700 16px var(--sat)}
 .okuma .akis .adim .adb[aria-pressed="true"]{background:none;color:var(--c);padding-left:0}
+/* ---------- “Hepsi bir arada” yer işareti: sol menünün üstünde sabit satır ve “Bu derste” listesi ---------- */
+.hbau{position:sticky;top:0;z-index:3;display:block;padding:2px 14px 10px;background:var(--rack);text-decoration:none}
+.hbau[hidden]{display:none}
+.hbau .k{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid #33506a;background:#1f3242;box-shadow:inset 4px 0 0 var(--lv);color:#fff;font-size:14.5px;font-weight:700;line-height:1.25}
+.hbau:hover .k{background:#27405a}
+.hbau:focus-visible{outline:none}.hbau:focus-visible .k{outline:2.5px solid #fff;outline-offset:2px}
+.hbau svg{flex:none;color:#ffd166}
+.hbau small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#a9bccd}
+.icd li.ek button{padding-left:26px;font-size:13.5px}
+.icd li.ek button::before{content:"";display:inline-block;width:8px;height:11px;margin-right:7px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.c h3[tabindex="-1"]:focus:not(.kn-isik){outline:none}
 /* ---------- düz ders düzeni (pilot: Ders 2.4): her şey açık; renk, işin konusunu gösterir (`data-rk` 0-4) ---------- */
 .okuma{--mr:#6a4bb5;--kt:#b3261e;--uz:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .okuma{--mr:#b9a2f2;--kt:#f0958f;--uz:#10161e}}
@@ -785,10 +796,11 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <a class="brand" href="#ana-sayfa"><img src="icon-192.png" alt=""><span><b>PT Usta</b><small>Packet Tracer eğitim kitabı</small></span></a>
     <div class="acc" id="accBox"></div>
     <div class="sq"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sideq" type="search" placeholder="Kitapta ara" aria-label="Kitapta ara"></div>
+    <a class="hbau" id="hbaUst" href="#ana-sayfa" hidden><span class="k"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Hepsi bir arada<small></small></span></span></a>
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 91</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 92</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -836,6 +848,14 @@ function slug(num){return num.replace('.','-')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lvColor(L){document.documentElement.style.setProperty('--lv',L?L.color:'#0a7eae');}
 /* ---------- side nav ---------- */
+/* “Hepsi bir arada” yer işareti: bu bloğu olan bir derste (dersin ikinci örneğinde, föyünde de) sol menünün üstünde sabit durur; “Bu derste” listesinde de ayrı satırdır */
+var HBA=null;
+function hbaVar(x){ return x.html.indexOf('class="tum"')>=0||/<h3[^>]*>\s*Hepsi bir arada\s*<\/h3>/.test(x.html) }
+function hbaUst(num){ var a=$('#hbaUst'), x=num&&BYNUM[num]; if(!a) return; if(!x||!hbaVar(x)){ a.hidden=true; return } a.hidden=false; a.href='#ders-'+slug(x.num); $('small',a).textContent='Ders '+x.num+' · bütün komutlar' }
+function hbaBul(root){ return $$('h3',root).filter(function(h){return h.textContent.trim()==='Hepsi bir arada'})[0]||$('.tum',root) }
+function hbaGit(){ var e=hbaBul($('article',view)||view); if(!e) return; for(var d=e.parentElement;d;d=d.parentElement) if(d.tagName==='DETAILS') d.open=true;
+  var git=function(){ if(!e.isConnected) return; var t=$('.tabs'), pay=(t?parseFloat(getComputedStyle(t).top)+t.offsetHeight:66)+14; window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-pay)) };
+  git(); requestAnimationFrame(git); e.tabIndex=-1; e.focus({preventScroll:true}); e.classList.add('kn-isik'); setTimeout(function(){e.classList.remove('kn-isik')},3500) }
 function buildNav(){
   $('#navx').innerHTML=[['#ana-sayfa','Ana sayfa','home'],['#foyler','Atölye föyleri','foyler'],['#alistirmalar','Subnetting alıştırmaları','alistirmalar'],['#sinavlar','Sınavlar','sinavlar'],['#komutlar','Komut kütüphanesi','komutlar'],['#ekler','Hızlı başvuru ve ekler','ekler'],['#lab-kartlari','Lab kartları','lab-kartlari'],['#notlar','Notlarım','notlar'],['#hakkinda','Nasıl kullanılır?','hakkinda']].map(function(a){return '<a href="'+a[0]+'" data-r="'+a[2]+'">'+a[1]+'</a>'}).join('');
   $('#lvnav').innerHTML=D.levels.map(function(L){
@@ -848,6 +868,7 @@ function buildNav(){
 }
 function openLevel(g){$$('.lvg').forEach(function(x){var on=x===g; x.classList.toggle('open',on); $('.lvh',x).setAttribute('aria-expanded',on?'true':'false')}); if(g){var top=g.offsetTop-90, s=$('#side'); if(s.scrollTo&&(s.scrollTop>top||s.scrollTop+s.clientHeight<top+60)) s.scrollTo({top:Math.max(0,top),behavior:'smooth'})}}
 function markNav(route){
+  hbaUst(route.num);
   $$('#navx a,.bottom a').forEach(function(a){a.removeAttribute('aria-current'); if(a.getAttribute('data-r')===route.nav) a.setAttribute('aria-current','page')});
   var ba=$('#bAcc'); if(ba&&/^#(hesap|sinifim|sinif-|ogrenci-|cevap-|odevler|odev-ver|odevlerim|rapor|destek|yonetim)/.test(location.hash)) ba.setAttribute('aria-current','page');
   $$('#lvnav a').forEach(function(a){a.removeAttribute('aria-current')});
@@ -2482,6 +2503,7 @@ function route(){
   if(h==='ana-sayfa'||h==='hesap') starPut();
   var cp=document.createElement('p'); cp.className='copyr'; cp.textContent='© 2026 Atakan Üçler · Tüm hakları saklıdır.'; view.appendChild(cp);
   window.scrollTo(0,0); view.focus({preventScroll:true}); knRoute(h);
+  if(HBA){ var hb=HBA; HBA=null; if(hb===h) setTimeout(hbaGit,0) }
 }
 /* ---------- okuma ekranı ----------
    Kitap verisinde `pl:1` işareti olan derslerde ve ikinci örneklerinde çalışır. Kaldığı yer, yer işaretleri ve adım
@@ -2502,7 +2524,10 @@ function okumaKur(x,r){
   var ic=document.createElement('details'); ic.className='icd'; ic.innerHTML='<summary>Bu derste</summary><nav aria-label="Ders içindekiler"><ol></ol></nav><p class="ip"></p>';
   ic.open=matchMedia('(min-width:1280px)').matches; view.insertBefore(ic,art);
   H.forEach(function(h,i){ var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.addEventListener('click',function(){ if(!matchMedia('(min-width:1280px)').matches) ic.open=false; okuGit(i) }); li.appendChild(b); $('ol',ic).appendChild(li) });
-  function okuIc(){ $$('li button',ic).forEach(function(b,i){ b.innerHTML=esc(ad[i])+(v.i[i]?'<small>Yer işareti</small>':'') }); }
+  /* “Hepsi bir arada” bölüm (h2) değildir; yer işaretlerinin sıra numarası kaymasın diye listeye ayrı satır (li.ek) olarak girer */
+  var hbe=hbaBul(art); if(hbe){ var kb=-1, li2=document.createElement('li'), b2=document.createElement('button'), liste=$('ol',ic); H.forEach(function(h,i){ if(h.compareDocumentPosition(hbe)&4) kb=i });
+    li2.className='ek'; b2.type='button'; b2.textContent='Hepsi bir arada'; b2.addEventListener('click',function(){ if(!matchMedia('(min-width:1280px)').matches) ic.open=false; hbaGit() }); li2.appendChild(b2); liste.insertBefore(li2,liste.children[kb+1]||null) }
+  function okuIc(){ $$('li:not(.ek) button',ic).forEach(function(b,i){ b.innerHTML=esc(ad[i])+(v.i[i]?'<small>Yer işareti</small>':'') }); }
   okuIc(); if(H.length<3) ic.remove();
   /* araç satırı */
   var z=1; try{z=+localStorage.getItem('ptusta-yazi')||1}catch(e){} if(YAZ.indexOf(z)<0) z=1;
@@ -2559,7 +2584,7 @@ function okuBak(){
   if(!OKU) return; var O=OKU, y=window.pageYOffset, c=-1, a=O.art.getBoundingClientRect(), p=Math.max(0,Math.min(1,(90-a.top)/Math.max(1,a.height-innerHeight+90)));
   O.h.forEach(function(h,i){ if(h.getBoundingClientRect().top<140) c=i });
   var b=$('.okbar i'); if(b) b.style.width=(p*100).toFixed(1)+'%';
-  if(c!==O.cur){ O.cur=c; $$('.icd li button',view).forEach(function(e,i){ if(i===c) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current') }); var ip=$('.icd .ip',view); if(ip) ip.textContent=c<0?O.h.length+' bölüm':(c+1)+'. bölüm / '+O.h.length;
+  if(c!==O.cur){ O.cur=c; $$('.icd li:not(.ek) button',view).forEach(function(e,i){ if(i===c) e.setAttribute('aria-current','true'); else e.removeAttribute('aria-current') }); var ip=$('.icd .ip',view); if(ip) ip.textContent=c<0?O.h.length+' bölüm':(c+1)+'. bölüm / '+O.h.length;
     if(c>=0&&y>200){ okuVeri(O.r).s=c; _rawSave() } }
 }
 (function(){ var w=0; window.addEventListener('scroll',function(){ if(!OKU||w) return; w=1; requestAnimationFrame(function(){ w=0; okuBak() }) },{passive:true}); window.addEventListener('resize',okuBak) })();
@@ -2569,6 +2594,8 @@ function isaretListe(){ var o=ST.oku||{}, h=''; Object.keys(o).forEach(function(
 /* ---------- chrome ---------- */
 buildNav(); $$('.tmode input').forEach(function(i){i.checked=teacherOn(); i.addEventListener('change',function(){setTeacher(this.checked)})});
 window.addEventListener('hashchange',route);
+$('#hbaUst').addEventListener('click',function(e){ if(e.ctrlKey||e.metaKey||e.shiftKey) return; var r=this.getAttribute('href').slice(1);
+  if((location.hash||'').slice(1)===r){ e.preventDefault(); $('#side').classList.remove('open'); sideState(); hbaGit() } else HBA=r });
 setTimeout(cloudStart,0); setTimeout(accInit,0); renderAcc(); if(ACCOUNTS){ $$('.tmode').forEach(function(e){e.style.display='none'}); try{localStorage.removeItem('ptusta-teacher')}catch(e){} } else $$('.tmode').forEach(function(e){e.style.display=''});
 $('#zoom').addEventListener('click',function(){this.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape') $('#zoom').classList.remove('on')});
